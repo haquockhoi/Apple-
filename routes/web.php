@@ -84,6 +84,19 @@ Route::middleware(['auth', 'admin'])->group(function () {
         [\App\Http\Controllers\Admin\OrderReportController::class, 'export']
     )->name('admin.reports.orders.export');
 
+
+    Route::get('/admin/reports/suppliers',
+        [\App\Http\Controllers\Admin\SupplierReportController::class, 'index']
+    )->name('admin.reports.suppliers');
+
+    Route::get('/admin/reports/suppliers/data',
+        [\App\Http\Controllers\Admin\SupplierReportController::class, 'data']
+    )->name('admin.reports.suppliers.data');
+
+    Route::get('/admin/reports/suppliers/export',
+        [\App\Http\Controllers\Admin\SupplierReportController::class, 'export']
+    )->name('admin.reports.suppliers.export');
+
 Route::get('/admin/reports/end-of-day', [\App\Http\Controllers\Admin\ReportController::class, 'endOfDay'])
     ->name('admin.reports.end-of-day');
 

@@ -122,7 +122,7 @@
                                         Nhà cung cấp
                                     </div>
 
-                                    <a href="{{ route('admin.suppliers.index') }}" class="kiot-mega-item">
+                                    <a href="{{ route('admin.reports.suppliers') }}" class="kiot-mega-item">
                                         Nhà cung cấp
                                     </a>
 
@@ -243,7 +243,7 @@
         </div>
         <div class="kiot-mega-col">
             <div class="kiot-mega-title">&nbsp;</div>
-            <a href="#" class="kiot-mega-item">Nhà cung cấp</a>
+            <a href="{{ route('admin.reports.suppliers') }}" class="kiot-mega-item">Nhà cung cấp</a>
             <a href="#" class="kiot-mega-item">Nhân viên</a>
             <a href="#" class="kiot-mega-item">Kênh bán hàng</a>
             <a href="#" class="kiot-mega-item">Tài chính</a>
