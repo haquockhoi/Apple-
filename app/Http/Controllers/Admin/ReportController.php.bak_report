@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Carbon\Carbon;
+
+class ReportController extends Controller
+{
+    public function endOfDay(Request $request)
+    {
+        $date = $request->get('date', Carbon::now()->format('Y-m-d'));
+        $display = $request->get('display', 'vertical');
+
+        return view('admin.reports.end-of-day', compact('date', 'display'));
+    }
+
+    public function endOfDayData(Request $request)
+    {
+        return response()->json([
+            'html' => view('admin.reports.partials.end-of-day-report', [
+                'interest' => $request->get('interest', 'sales'),
+                'date' => $request->get('date', now()->format('d/m/Y')),
+            ])->render()
+        ]);
+    }
+}
