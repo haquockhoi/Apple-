@@ -547,5 +547,108 @@
     loadReport();
 })();
 </script>
+
+{{-- APPLE_SALES_FIXED_SIDEBAR_START --}}
+<style>
+/* Chỉ khóa cuộn tại trang Báo cáo bán hàng */
+body.apple-sales-page-lock {
+    overflow: hidden !important;
+}
+
+/* Khung chứa cột lọc và nội dung báo cáo */
+.apple-sales-scroll-layout {
+    min-height: 0 !important;
+    overflow: hidden !important;
+    align-items: stretch !important;
+}
+
+/* Cột bộ lọc bên trái */
+.apple-sales-fixed-sidebar {
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    position: relative !important;
+    top: auto !important;
+    align-self: stretch !important;
+    overscroll-behavior: contain;
+}
+
+/* Nội dung báo cáo bên phải */
+.apple-sales-scroll-main {
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: auto !important;
+    overscroll-behavior: contain;
+}
+
+/* Thanh cuộn cột trái */
+.apple-sales-fixed-sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.apple-sales-fixed-sidebar::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 999px;
+}
+
+.apple-sales-fixed-sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const sidebar = document.querySelector(
+        '.sr-sidebar, .sales-report-sidebar, .report-sidebar, .sales-sidebar, aside'
+    );
+
+    if (!sidebar) {
+        console.warn('Không tìm thấy cột bộ lọc Báo cáo bán hàng.');
+        return;
+    }
+
+    const layout = sidebar.parentElement;
+
+    const main =
+        layout.querySelector(
+            ':scope > .sr-main, ' +
+            ':scope > .sales-report-main, ' +
+            ':scope > .report-main, ' +
+            ':scope > .sales-main, ' +
+            ':scope > main, ' +
+            ':scope > section'
+        ) ||
+        Array.from(layout.children).find(function (element) {
+            return element !== sidebar;
+        });
+
+    if (!layout || !main) {
+        console.warn('Không xác định được khung nội dung Báo cáo bán hàng.');
+        return;
+    }
+
+    document.body.classList.add('apple-sales-page-lock');
+    layout.classList.add('apple-sales-scroll-layout');
+    sidebar.classList.add('apple-sales-fixed-sidebar');
+    main.classList.add('apple-sales-scroll-main');
+
+    function setSalesReportHeight() {
+        const top = Math.max(0, Math.round(layout.getBoundingClientRect().top));
+        const bottomGap = 0;
+
+        layout.style.height =
+            'calc(100vh - ' + (top + bottomGap) + 'px)';
+    }
+
+    setSalesReportHeight();
+
+    window.addEventListener('resize', setSalesReportHeight);
+});
+</script>
+{{-- APPLE_SALES_FIXED_SIDEBAR_END --}}
+
 @endsection
 

@@ -234,10 +234,12 @@
             <a href="{{ route('admin.reports.end-of-day') }}" class="kiot-mega-item">
                 Cuối ngày
             </a>
-            <a href="#" class="kiot-mega-item">Bán hàng</a>
-            <a href="#" class="kiot-mega-item">Đặt hàng</a>
-            <a href="#" class="kiot-mega-item">Hàng hóa</a>
-            <a href="#" class="kiot-mega-item">Khách hàng</a>
+            <a href="{{ route('admin.reports.sales') }}" class="kiot-mega-item">
+    Bán hàng
+</a>
+            <a href="{{ route('admin.reports.orders') }}" class="kiot-mega-item">Đặt hàng</a>
+            <a href="{{ route('admin.reports.products') }}" class="kiot-mega-item">Hàng hóa</a>
+            <a href="{{ route('admin.reports.customers') }}" class="kiot-mega-item">Khách hàng</a>
         </div>
         <div class="kiot-mega-col">
             <div class="kiot-mega-title">&nbsp;</div>

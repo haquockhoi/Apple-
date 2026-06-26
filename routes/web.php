@@ -46,7 +46,45 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::post('/admin/employee-groups/quick-store', [EmployeeController::class, 'quickStoreGroup'])
     ->name('admin.employee-groups.quick-store');
 
-    Route::get('/admin/reports/end-of-day', [\App\Http\Controllers\Admin\ReportController::class, 'endOfDay'])
+
+
+    Route::get('/admin/reports/customers',
+        [\App\Http\Controllers\Admin\CustomerReportController::class, 'index']
+    )->name('admin.reports.customers');
+
+    Route::get('/admin/reports/customers/data',
+        [\App\Http\Controllers\Admin\CustomerReportController::class, 'data']
+    )->name('admin.reports.customers.data');
+
+    Route::get('/admin/reports/customers/export',
+        [\App\Http\Controllers\Admin\CustomerReportController::class, 'export']
+    )->name('admin.reports.customers.export');
+
+    Route::get('/admin/reports/products',
+        [\App\Http\Controllers\Admin\ProductReportController::class, 'index']
+    )->name('admin.reports.products');
+
+    Route::get('/admin/reports/products/data',
+        [\App\Http\Controllers\Admin\ProductReportController::class, 'data']
+    )->name('admin.reports.products.data');
+
+    Route::get('/admin/reports/products/export',
+        [\App\Http\Controllers\Admin\ProductReportController::class, 'export']
+    )->name('admin.reports.products.export');
+
+    Route::get('/admin/reports/orders',
+        [\App\Http\Controllers\Admin\OrderReportController::class, 'index']
+    )->name('admin.reports.orders');
+
+    Route::get('/admin/reports/orders/data',
+        [\App\Http\Controllers\Admin\OrderReportController::class, 'data']
+    )->name('admin.reports.orders.data');
+
+    Route::get('/admin/reports/orders/export',
+        [\App\Http\Controllers\Admin\OrderReportController::class, 'export']
+    )->name('admin.reports.orders.export');
+
+Route::get('/admin/reports/end-of-day', [\App\Http\Controllers\Admin\ReportController::class, 'endOfDay'])
     ->name('admin.reports.end-of-day');
 
     Route::post('/admin/categories/quick-store', [CategoryController::class, 'quickStore'])
@@ -202,6 +240,20 @@ Route::post('/admin/employee-setup/payroll', [EmployeeSetupController::class, 's
         ->name('admin.sales.return');
     Route::get('/admin/reports/end-of-day/data', [\App\Http\Controllers\Admin\ReportController::class, 'endOfDayData'])
     ->name('admin.reports.end-of-day.data');
+
+
+    Route::get('/admin/reports/sales',
+        [\App\Http\Controllers\Admin\ReportController::class, 'salesReport']
+    )->name('admin.reports.sales');
+
+    Route::get('/admin/reports/sales/data',
+        [\App\Http\Controllers\Admin\ReportController::class, 'salesReportData']
+    )->name('admin.reports.sales.data');
+
+    Route::get('/admin/reports/sales/export',
+        [\App\Http\Controllers\Admin\ReportController::class, 'salesReportExport']
+    )->name('admin.reports.sales.export');
+
 
     Route::get('/admin/returns', [ReturnController::class, 'index'])->name('admin.returns.index');
     Route::get('/admin/returns/create', [ReturnController::class, 'create'])->name('admin.returns.create');
