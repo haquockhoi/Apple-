@@ -85,6 +85,24 @@ Route::middleware(['auth', 'admin'])->group(function () {
     )->name('admin.reports.orders.export');
 
 
+
+
+    Route::get('/admin/reports/sales-channels',
+        [\App\Http\Controllers\Admin\SalesChannelReportController::class, 'index']
+    )->name('admin.reports.sales-channels');
+
+    Route::get('/admin/reports/sales-channels/data',
+        [\App\Http\Controllers\Admin\SalesChannelReportController::class, 'data']
+    )->name('admin.reports.sales-channels.data');
+
+    Route::get('/admin/reports/sales-channels/export',
+        [\App\Http\Controllers\Admin\SalesChannelReportController::class, 'export']
+    )->name('admin.reports.sales-channels.export');
+
+    Route::get('/admin/reports/employees', [\App\Http\Controllers\Admin\EmployeeReportController::class, 'index'])->name('admin.reports.employees');
+    Route::get('/admin/reports/employees/data', [\App\Http\Controllers\Admin\EmployeeReportController::class, 'data'])->name('admin.reports.employees.data');
+    Route::get('/admin/reports/employees/export', [\App\Http\Controllers\Admin\EmployeeReportController::class, 'export'])->name('admin.reports.employees.export');
+
     Route::get('/admin/reports/suppliers',
         [\App\Http\Controllers\Admin\SupplierReportController::class, 'index']
     )->name('admin.reports.suppliers');

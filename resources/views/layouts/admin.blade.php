@@ -244,8 +244,8 @@
         <div class="kiot-mega-col">
             <div class="kiot-mega-title">&nbsp;</div>
             <a href="{{ route('admin.reports.suppliers') }}" class="kiot-mega-item">Nhà cung cấp</a>
-            <a href="#" class="kiot-mega-item">Nhân viên</a>
-            <a href="#" class="kiot-mega-item">Kênh bán hàng</a>
+            <a href="{{ route('admin.reports.employees') }}" class="kiot-mega-item">Nhân viên</a>
+            <a href="{{ route('admin.reports.sales-channels') }}" class="kiot-mega-item">Kênh bán hàng</a>
             <a href="#" class="kiot-mega-item">Tài chính</a>
         </div>
     </div>
