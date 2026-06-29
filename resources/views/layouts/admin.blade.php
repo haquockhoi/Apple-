@@ -220,7 +220,7 @@
                             </div>
                         </div>
 
-                        <a href="#" class="kiot-menu-link">
+                        <a href="{{ route('admin.cash-flow.index') }}" class="kiot-menu-link">
                             Sổ quỹ
                         </a>
 <div class="kiot-menu-dropdown">
@@ -2288,5 +2288,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 </script>
+    @include('partials.language-switcher')
 </body>
 </html>

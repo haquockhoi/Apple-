@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\PayrollSheetController;
 use App\Http\Controllers\Admin\SaleController;
 use App\Http\Controllers\Admin\ReturnController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\Admin\EmployeeSetupController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Admin\CashFlowController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -39,9 +41,11 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware(['auth', 'admin'])->group(function () {
-    Route::get('/admin/dashboard', function () {
-        return view('admin.dashboard');
-    })->name('admin.dashboard');
+  Route::get('/admin/dashboard', [DashboardController::class, 'index'])
+    ->name('admin.dashboard');
+
+Route::get('/admin/dashboard/data', [DashboardController::class, 'data'])
+    ->name('admin.dashboard.data');
 
     Route::post('/admin/employee-groups/quick-store', [EmployeeController::class, 'quickStoreGroup'])
     ->name('admin.employee-groups.quick-store');
@@ -339,6 +343,32 @@ Route::post('/admin/payroll-sheets/{sheet}/cancel', [PayrollSheetController::cla
 Route::get('/admin/payroll-sheets/{sheet}/export', [PayrollSheetController::class, 'export'])->name('admin.payroll-sheets.export');
 Route::get('/admin/payroll-sheets/export/all', [PayrollSheetController::class, 'exportAll'])
     ->name('admin.payroll-sheets.export-all');
+
+    // CASH FLOW MODULE ROUTES
+    Route::get('/admin/cash-flow', [CashFlowController::class, 'index'])
+        ->name('admin.cash-flow.index');
+
+    Route::get('/admin/cash-flow/data', [CashFlowController::class, 'data'])
+        ->name('admin.cash-flow.data');
+
+    Route::post('/admin/cash-flow/store', [CashFlowController::class, 'store'])
+        ->name('admin.cash-flow.store');
+
+    Route::get('/admin/cash-flow/parties', [CashFlowController::class, 'parties'])
+        ->name('admin.cash-flow.parties');
+
+    Route::post('/admin/cash-flow/parties', [CashFlowController::class, 'storeParty'])
+        ->name('admin.cash-flow.parties.store');
+
+    Route::get('/admin/cash-flow/export', [CashFlowController::class, 'export'])
+        ->name('admin.cash-flow.export');
+
+    Route::post('/admin/cash-flow/{cashFlow}/cancel', [CashFlowController::class, 'cancel'])
+        ->name('admin.cash-flow.cancel');
+
+    Route::get('/admin/cash-flow/{cashFlow}/print', [CashFlowController::class, 'print'])
+        ->name('admin.cash-flow.print');
+
 });
 
 Route::middleware(['auth', 'staff'])->group(function () {
@@ -360,3 +390,8 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+// APPLE_I18N_ROUTE
+Route::post('/locale/{locale}', [\App\Http\Controllers\LocaleController::class, 'switch'])
+    ->where('locale', 'vi|en')
+    ->name('locale.switch');

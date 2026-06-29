@@ -425,6 +425,66 @@
     .cr-layout{grid-template-columns:230px minmax(760px,1fr)}
     .cr-page{overflow:auto}
 }
+
+/* FIX_VISIBLE_CREATE_REPORT_BUTTON */
+
+/* Báo cáo khách hàng */
+#crRangePop .cr-range-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    overflow: visible !important;
+}
+
+#crRangePop .cr-range-actions-right {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    flex-wrap: nowrap !important;
+}
+
+#crRangeApply {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 120px !important;
+    height: 34px !important;
+    padding: 0 16px !important;
+    background: #0d75ed !important;
+    color: #ffffff !important;
+    border: 1px solid #0d75ed !important;
+    border-radius: 7px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Báo cáo đặt hàng */
+#orRangeModal .or-modal-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    flex-wrap: nowrap !important;
+    overflow: visible !important;
+}
+
+#orRangeApply {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 120px !important;
+    height: 34px !important;
+    padding: 0 16px !important;
+    background: #0d75ed !important;
+    color: #ffffff !important;
+    border: 1px solid #0d75ed !important;
+    border-radius: 7px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
 </style>
 
 <div class="cr-page">

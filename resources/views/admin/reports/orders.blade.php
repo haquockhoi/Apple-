@@ -92,6 +92,94 @@
     box-shadow:0 0 0 2px rgba(13,117,237,.12);
 }
 
+
+/* FIX_VISIBLE_CREATE_REPORT_BUTTON */
+
+/* Báo cáo khách hàng */
+#crRangePop .cr-range-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    overflow: visible !important;
+}
+
+#crRangePop .cr-range-actions-right {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    flex-wrap: nowrap !important;
+}
+
+#crRangeApply {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 120px !important;
+    height: 34px !important;
+    padding: 0 16px !important;
+    background: #0d75ed !important;
+    color: #ffffff !important;
+    border: 1px solid #0d75ed !important;
+    border-radius: 7px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Báo cáo đặt hàng */
+#orRangeModal .or-modal-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    flex-wrap: nowrap !important;
+    overflow: visible !important;
+}
+
+#orRangeApply {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 120px !important;
+    height: 34px !important;
+    padding: 0 16px !important;
+    background: #0d75ed !important;
+    color: #ffffff !important;
+    border: 1px solid #0d75ed !important;
+    border-radius: 7px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+
+/* FIX_ORDER_CALENDAR_CLICK */
+#orRangeModal {
+    pointer-events: auto !important;
+}
+
+#orRangeModal .or-calendar-wrap,
+#orRangeModal .or-days,
+#orRangeModal .or-day {
+    pointer-events: auto !important;
+}
+
+#orRangeModal .or-day {
+    position: relative;
+    z-index: 2;
+    cursor: pointer !important;
+}
+
+#orRangeModal .or-day.selected {
+    background: #0d75ed !important;
+    color: #ffffff !important;
+}
+
+#orRangeModal .or-day.range {
+    background: #dbeafe !important;
+    color: #0f172a !important;
+}
+
 </style>
 
 <div class="or-page">
@@ -410,40 +498,106 @@
         return [String(d.getDate()).padStart(2,'0'), String(d.getMonth()+1).padStart(2,'0'), d.getFullYear()].join('/');
     }
 
-    function renderMonth(container, title, monthDate) {
-        const year = monthDate.getFullYear(), month = monthDate.getMonth();
-        title.textContent = `Tháng ${month + 1} ${year}`;
+    function renderMonth(container, title, month) {
         container.innerHTML = '';
-        const first = new Date(year, month, 1);
-        const offset = (first.getDay() + 6) % 7;
-        const start = new Date(year, month, 1 - offset);
 
-        for (let i = 0; i < 42; i++) {
-            const d = new Date(start);
-            d.setDate(start.getDate() + i);
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'or-day' + (d.getMonth() !== month ? ' muted' : '');
-            btn.textContent = d.getDate();
-            btn.dataset.date = ymd(d);
+        const year = month.getFullYear();
+        const monthIndex = month.getMonth();
 
-            if (state.selectedStart && ymd(d) === ymd(state.selectedStart)) btn.classList.add('selected');
-            if (state.selectedEnd && ymd(d) === ymd(state.selectedEnd)) btn.classList.add('selected');
+        title.textContent = `Tháng ${monthIndex + 1} ${year}`;
 
-            btn.addEventListener('click', () => {
-                if (!state.selectedStart || (state.selectedStart && state.selectedEnd)) {
-                    state.selectedStart = d;
+        const firstDay = new Date(year, monthIndex, 1);
+
+        // Đổi Chủ nhật = 0 thành vị trí cuối tuần.
+        const mondayIndex = (firstDay.getDay() + 6) % 7;
+
+        const gridStart = new Date(year, monthIndex, 1 - mondayIndex);
+
+        for (let index = 0; index < 42; index++) {
+            const date = new Date(
+                gridStart.getFullYear(),
+                gridStart.getMonth(),
+                gridStart.getDate() + index
+            );
+
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'or-day';
+            button.textContent = date.getDate();
+
+            if (date.getMonth() !== monthIndex) {
+                button.classList.add('muted');
+            }
+
+            const currentTime = new Date(
+                date.getFullYear(),
+                date.getMonth(),
+                date.getDate()
+            ).getTime();
+
+            const startTime = state.selectedStart
+                ? new Date(
+                    state.selectedStart.getFullYear(),
+                    state.selectedStart.getMonth(),
+                    state.selectedStart.getDate()
+                ).getTime()
+                : null;
+
+            const endTime = state.selectedEnd
+                ? new Date(
+                    state.selectedEnd.getFullYear(),
+                    state.selectedEnd.getMonth(),
+                    state.selectedEnd.getDate()
+                ).getTime()
+                : null;
+
+            if (
+                currentTime === startTime ||
+                currentTime === endTime
+            ) {
+                button.classList.add('selected');
+            } else if (
+                startTime !== null &&
+                endTime !== null &&
+                currentTime > startTime &&
+                currentTime < endTime
+            ) {
+                button.classList.add('range');
+            }
+
+            button.addEventListener('click', event => {
+                event.preventDefault();
+                event.stopPropagation();
+
+                const clickedDate = new Date(
+                    date.getFullYear(),
+                    date.getMonth(),
+                    date.getDate()
+                );
+
+                /*
+                 * Lịch vừa mở đang có sẵn ngày hôm nay.
+                 * Click đầu tiên sẽ bắt đầu chọn lại khoảng thời gian.
+                 */
+                if (
+                    !state.selectedStart ||
+                    state.selectedEnd
+                ) {
+                    state.selectedStart = clickedDate;
                     state.selectedEnd = null;
-                } else if (d < state.selectedStart) {
-                    state.selectedEnd = state.selectedStart;
-                    state.selectedStart = d;
                 } else {
-                    state.selectedEnd = d;
+                    if (clickedDate < state.selectedStart) {
+                        state.selectedEnd = new Date(state.selectedStart);
+                        state.selectedStart = clickedDate;
+                    } else {
+                        state.selectedEnd = clickedDate;
+                    }
                 }
+
                 renderCalendars();
             });
 
-            container.appendChild(btn);
+            container.appendChild(button);
         }
     }
 
