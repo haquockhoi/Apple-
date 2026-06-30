@@ -55,32 +55,36 @@
                     </select>
                 </div>
 
-                <div class="filter-group">
+
+                {{-- CUSTOMER_KIOT_TIME_CREATED_BEGIN --}}
+                <div class="filter-group customer-date-filter" data-date-key="created">
                     <h3>Ngày tạo</h3>
 
-                    <label class="filter-radio-line">
+                    <button type="button" class="customer-date-trigger filter-radio-line" data-date-mode="quick">
                         <span>
-                            <input type="radio" name="created_date" checked>
-                            Toàn thời gian
+                            <i class="customer-date-radio active"></i>
+                            <span class="customer-date-quick-label">Toàn thời gian</span>
                         </span>
                         <b>›</b>
-                    </label>
+                    </button>
 
-                    <label class="filter-radio-line">
+                    <button type="button" class="customer-date-trigger filter-radio-line" data-date-mode="custom">
                         <span>
-                            <input type="radio" name="created_date" value="custom">
-                            Tùy chỉnh
+                            <i class="customer-date-radio"></i>
+                            <span>Tùy chỉnh</span>
                         </span>
-                        <b>📅</b>
-                    </label>
+                        <svg class="customer-date-calendar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                            <path d="M8 3V7M16 3V7M3 10H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                    </button>
 
-                    <div id="createdDateCustom" style="display:none; grid-template-columns:1fr; gap:6px; margin-top:6px;">
-                        <input type="date" class="filter-input" id="createdFrom">
-                        <input type="date" class="filter-input" id="createdTo">
-                    </div>
+                    <input type="hidden" id="createdFrom" value="">
+                    <input type="hidden" id="createdTo" value="">
                 </div>
+                {{-- CUSTOMER_KIOT_TIME_CREATED_END --}}
 
-                <div class="filter-group">
+<div class="filter-group">
                     <h3>Người tạo</h3>
                     <select class="filter-input" id="filterCreator">
                         <option value="">Tất cả người tạo</option>
@@ -110,57 +114,65 @@
                     </div>
                 </div>
 
-                <div class="filter-group">
+
+                {{-- CUSTOMER_KIOT_TIME_BIRTHDAY_BEGIN --}}
+                <div class="filter-group customer-date-filter" data-date-key="birthday">
                     <h3>Sinh nhật</h3>
 
-                    <label class="filter-radio-line">
+                    <button type="button" class="customer-date-trigger filter-radio-line" data-date-mode="quick">
                         <span>
-                            <input type="radio" name="birthday" checked>
-                            Toàn thời gian
+                            <i class="customer-date-radio active"></i>
+                            <span class="customer-date-quick-label">Toàn thời gian</span>
                         </span>
                         <b>›</b>
-                    </label>
+                    </button>
 
-                    <label class="filter-radio-line">
+                    <button type="button" class="customer-date-trigger filter-radio-line" data-date-mode="custom">
                         <span>
-                            <input type="radio" name="birthday" value="custom">
-                            Tùy chỉnh
+                            <i class="customer-date-radio"></i>
+                            <span>Tùy chỉnh</span>
                         </span>
-                        <b>📅</b>
-                    </label>
+                        <svg class="customer-date-calendar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                            <path d="M8 3V7M16 3V7M3 10H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                    </button>
 
-                    <div id="birthdayCustom" style="display:none; grid-template-columns:1fr; gap:6px; margin-top:6px;">
-                        <input type="date" class="filter-input" id="birthdayFrom">
-                        <input type="date" class="filter-input" id="birthdayTo">
-                    </div>
+                    <input type="hidden" id="birthdayFrom" value="">
+                    <input type="hidden" id="birthdayTo" value="">
                 </div>
+                {{-- CUSTOMER_KIOT_TIME_BIRTHDAY_END --}}
 
-                <div class="filter-group">
+
+                {{-- CUSTOMER_KIOT_TIME_TRANSACTION_BEGIN --}}
+                <div class="filter-group customer-date-filter" data-date-key="transaction">
                     <h3>Ngày giao dịch cuối</h3>
 
-                    <label class="filter-radio-line">
+                    <button type="button" class="customer-date-trigger filter-radio-line" data-date-mode="quick">
                         <span>
-                            <input type="radio" name="last_transaction" checked>
-                            Toàn thời gian
+                            <i class="customer-date-radio active"></i>
+                            <span class="customer-date-quick-label">Toàn thời gian</span>
                         </span>
                         <b>›</b>
-                    </label>
+                    </button>
 
-                    <label class="filter-radio-line">
+                    <button type="button" class="customer-date-trigger filter-radio-line" data-date-mode="custom">
                         <span>
-                           <input type="radio" name="last_transaction" value="custom">
-                            Tùy chỉnh
+                            <i class="customer-date-radio"></i>
+                            <span>Tùy chỉnh</span>
                         </span>
-                        <b>📅</b>
-                    </label>
+                        <svg class="customer-date-calendar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                            <path d="M8 3V7M16 3V7M3 10H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                    </button>
 
-                    <div id="transactionCustom" style="display:none; grid-template-columns:1fr; gap:6px; margin-top:6px;">
-                        <input type="date" class="filter-input" id="transactionFrom">
-                        <input type="date" class="filter-input" id="transactionTo">
-                    </div>
+                    <input type="hidden" id="transactionFrom" value="">
+                    <input type="hidden" id="transactionTo" value="">
                 </div>
+                {{-- CUSTOMER_KIOT_TIME_TRANSACTION_END --}}
 
-                <div class="filter-group">
+<div class="filter-group">
                     <h3>Tổng bán</h3>
                     <div class="filter-subtitle">Giá trị</div>
 
@@ -175,27 +187,48 @@
                     </div>
                 </div>
 
-                <div class="filter-group">
+
+                {{-- CUSTOMER_KIOT_TIME_SALES_BEGIN --}}
+                <div class="filter-group customer-date-filter" data-date-key="sales">
                     <h3>Thời gian</h3>
 
-                    <label class="filter-radio-line">
+                    <button type="button"
+                            class="customer-date-trigger filter-radio-line"
+                            data-date-mode="quick">
                         <span>
-                            <input type="radio" name="sale_time" checked>
-                            Toàn thời gian
+                            <i class="customer-date-radio active"></i>
+                            <span class="customer-date-quick-label">Toàn thời gian</span>
                         </span>
                         <b>›</b>
-                    </label>
+                    </button>
 
-                    <label class="filter-radio-line">
+                    <button type="button"
+                            class="customer-date-trigger filter-radio-line"
+                            data-date-mode="custom">
                         <span>
-                            <input type="radio" name="sale_time">
-                            Tùy chỉnh
+                            <i class="customer-date-radio"></i>
+                            <span>Tùy chỉnh</span>
                         </span>
-                        <b>📅</b>
-                    </label>
-                </div>
 
-                <div class="filter-group">
+                        <svg class="customer-date-calendar-icon"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="16" rx="2"
+                                  stroke="currentColor" stroke-width="1.8"/>
+                            <path d="M8 3V7M16 3V7M3 10H21"
+                                  stroke="currentColor"
+                                  stroke-width="1.8"
+                                  stroke-linecap="round"/>
+                        </svg>
+                    </button>
+
+                    <input type="hidden" id="saleFrom" value="">
+                    <input type="hidden" id="saleTo" value="">
+                </div>
+                {{-- CUSTOMER_KIOT_TIME_SALES_END --}}
+
+<div class="filter-group">
                     <h3>Nợ hiện tại</h3>
 
                     <div class="range-input">
@@ -3282,6 +3315,8 @@
         birthday_to: '',
         transaction_from: '',
         transaction_to: '',
+        sale_from: '',
+        sale_to: '',
         page: 1,
     };
 
@@ -3325,92 +3360,517 @@
         loadCustomers();
     });
 
-    // Sinh nhật (Tùy chỉnh)
-    const birthdayBox = document.getElementById('birthdayCustom');
-    document.querySelectorAll('.customer-filter input[name="birthday"]').forEach(function (r) {
-        r.addEventListener('change', function () {
-            const custom = this.value === 'custom';
-            if (birthdayBox) birthdayBox.style.display = custom ? 'grid' : 'none';
-            if (!custom) {
-                filterState.birthday_from = '';
-                filterState.birthday_to = '';
-                const f = document.getElementById('birthdayFrom');
-                const t = document.getElementById('birthdayTo');
-                if (f) f.value = '';
-                if (t) t.value = '';
-                filterState.page = 1;
-                loadCustomers();
-            }
-        });
-    });
-    document.getElementById('birthdayFrom')?.addEventListener('change', function () {
-        filterState.birthday_from = this.value;
-        filterState.page = 1;
-        loadCustomers();
-    });
-    document.getElementById('birthdayTo')?.addEventListener('change', function () {
-        filterState.birthday_to = this.value;
-        filterState.page = 1;
-        loadCustomers();
-    });
 
-    // Ngày giao dịch cuối (Tùy chỉnh)
-    const transactionBox = document.getElementById('transactionCustom');
-    document.querySelectorAll('.customer-filter input[name="last_transaction"]').forEach(function (r) {
-        r.addEventListener('change', function () {
-            const custom = this.value === 'custom';
-            if (transactionBox) transactionBox.style.display = custom ? 'grid' : 'none';
-            if (!custom) {
-                filterState.transaction_from = '';
-                filterState.transaction_to = '';
-                const f = document.getElementById('transactionFrom');
-                const t = document.getElementById('transactionTo');
-                if (f) f.value = '';
-                if (t) t.value = '';
-                filterState.page = 1;
-                loadCustomers();
+    // ===== CUSTOMER_KIOT_TIME_FILTER_V2_BEGIN =====
+    (function initCustomerKiotTimeFilters() {
+        const configs = {
+            created: {
+                group: 'created',
+                fromState: 'created_from',
+                toState: 'created_to',
+                fromInput: 'createdFrom',
+                toInput: 'createdTo',
+                kind: 'past'
+            },
+            birthday: {
+                group: 'birthday',
+                fromState: 'birthday_from',
+                toState: 'birthday_to',
+                fromInput: 'birthdayFrom',
+                toInput: 'birthdayTo',
+                kind: 'future'
+            },
+            transaction: {
+                group: 'transaction',
+                fromState: 'transaction_from',
+                toState: 'transaction_to',
+                fromInput: 'transactionFrom',
+                toInput: 'transactionTo',
+                kind: 'past'
+            },
+            sales: {
+                group: 'sales',
+                fromState: 'sale_from',
+                toState: 'sale_to',
+                fromInput: 'saleFrom',
+                toInput: 'saleTo',
+                kind: 'past'
             }
-        });
-    });
-    document.getElementById('transactionFrom')?.addEventListener('change', function () {
-        filterState.transaction_from = this.value;
-        filterState.page = 1;
-        loadCustomers();
-    });
-    document.getElementById('transactionTo')?.addEventListener('change', function () {
-        filterState.transaction_to = this.value;
-        filterState.page = 1;
-        loadCustomers();
-    });
+        };
 
-    // Ngày tạo (Tùy chỉnh)
-    const createdDateBox = document.getElementById('createdDateCustom');
-    document.querySelectorAll('.customer-filter input[name="created_date"]').forEach(function (r) {
-        r.addEventListener('change', function () {
-            const custom = this.value === 'custom';
-            if (createdDateBox) createdDateBox.style.display = custom ? 'grid' : 'none';
-            if (!custom) {
-                filterState.created_from = '';
-                filterState.created_to = '';
-                const f = document.getElementById('createdFrom');
-                const t = document.getElementById('createdTo');
-                if (f) f.value = '';
-                if (t) t.value = '';
-                filterState.page = 1;
-                loadCustomers();
+        const states = {
+            created: { mode: 'quick', preset: 'all', label: 'Toàn thời gian', from: '', to: '' },
+            birthday: { mode: 'quick', preset: 'all', label: 'Toàn thời gian', from: '', to: '' },
+            transaction: { mode: 'quick', preset: 'all', label: 'Toàn thời gian', from: '', to: '' },
+            sales: { mode: 'quick', preset: 'all', label: 'Toàn thời gian', from: '', to: '' }
+        };
+
+        const style = document.createElement('style');
+        style.id = 'customer-kiot-time-filter-style';
+        style.textContent = `
+            .customer-date-trigger{
+                width:100%; min-height:36px; margin-top:6px; padding:7px 10px;
+                border:1px solid #d5deea; border-radius:6px; background:#fff;
+                color:#334155; font:inherit; cursor:pointer; box-sizing:border-box;
+                display:flex; align-items:center; justify-content:space-between;
             }
+            .customer-date-trigger:hover,
+            .customer-date-trigger.is-open{border-color:var(--app-primary,#a855c7);}
+            .customer-date-trigger>span{display:flex;align-items:center;gap:8px;min-width:0;}
+            .customer-date-trigger b{font-size:19px;font-weight:400;line-height:1;color:#475569;}
+            .customer-date-radio{
+                width:16px;height:16px;flex:0 0 16px;border:1.5px solid #94a3b8;
+                border-radius:50%;background:#fff;position:relative;box-sizing:border-box;
+            }
+            .customer-date-radio.active{border-color:var(--app-primary,#a855c7);}
+            .customer-date-radio.active:after{
+                content:"";position:absolute;inset:3px;border-radius:50%;
+                background:var(--app-primary,#a855c7);
+            }
+            .customer-date-calendar-icon{width:17px;height:17px;display:block;}
+            .customer-date-popup{
+                position:fixed;z-index:1000000;display:none;background:#fff;
+                border:1px solid #e2e8f0;border-radius:10px;
+                box-shadow:0 18px 45px rgba(15,23,42,.22);
+                color:#1f2937;
+            }
+            .customer-date-popup.open{display:block;}
+            #customerDateQuickPopup{width:710px;max-width:calc(100vw - 24px);padding:18px 16px 12px;}
+            .customer-date-quick-grid{
+                display:grid;grid-template-columns:repeat(5,minmax(105px,1fr));gap:20px;
+            }
+            .customer-date-quick-col h4{margin:0 0 12px;font-size:14px;font-weight:700;}
+            .customer-date-preset{
+                display:block;width:max-content;max-width:100%;margin:0 0 8px;
+                padding:6px 13px;border:1px solid #d7dde6;border-radius:18px;
+                background:#fff;color:#475569;font:inherit;font-size:13px;
+                white-space:nowrap;cursor:pointer;
+            }
+            .customer-date-preset:hover,
+            .customer-date-preset.selected{
+                border-color:var(--app-primary,#a855c7);
+                background:var(--app-primary,#a855c7);color:#fff;
+            }
+            #customerDateCalendarPopup{
+                width:610px;max-width:calc(100vw - 24px);overflow:hidden;
+            }
+            .customer-date-summary{padding:15px 16px 8px;color:#64748b;font-size:13px;}
+            .customer-date-summary strong{color:#1f2937;}
+            .customer-date-months{
+                display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+                padding:4px 14px 10px;
+            }
+            .customer-date-month{padding:0 10px;}
+            .customer-date-month+.customer-date-month{border-left:1px solid #edf0f4;}
+            .customer-date-month-head{
+                min-height:42px;display:grid;grid-template-columns:34px 1fr 34px;
+                align-items:center;border-bottom:1px solid #e5e7eb;
+            }
+            .customer-date-month-head strong{text-align:center;font-size:14px;}
+            .customer-date-nav{
+                width:30px;height:30px;border:0;border-radius:6px;background:transparent;
+                color:#475569;font-size:22px;cursor:pointer;
+            }
+            .customer-date-nav:hover{background:#f1f5f9;}
+            .customer-date-week,.customer-date-days{
+                display:grid;grid-template-columns:repeat(7,1fr);
+            }
+            .customer-date-week span{
+                padding:10px 0 6px;text-align:center;color:#94a3b8;font-size:12px;
+            }
+            .customer-date-day{
+                width:34px;height:34px;justify-self:center;margin:1px 0;padding:0;
+                border:0;border-radius:50%;background:transparent;color:#1f2937;
+                font-size:13px;cursor:pointer;
+            }
+            .customer-date-day:hover{background:#f3e8ff;color:var(--app-primary,#a855c7);}
+            .customer-date-day.other{color:#a0aec0;}
+            .customer-date-day.in-range{border-radius:0;background:#f3e8ff;color:#7e22ce;}
+            .customer-date-day.start,.customer-date-day.end{
+                border-radius:50%;background:var(--app-primary,#a855c7);
+                color:#fff;font-weight:700;
+            }
+            .customer-date-footer{
+                min-height:60px;padding:10px 16px;border-top:1px solid #e5e7eb;
+                display:flex;align-items:center;gap:8px;
+            }
+            .customer-date-footer .spacer{flex:1;}
+            .customer-date-today{border:0;background:transparent;color:var(--app-primary,#a855c7);font:inherit;cursor:pointer;}
+            .customer-date-cancel,.customer-date-apply{
+                min-height:38px;padding:0 16px;border-radius:7px;font:inherit;
+                font-weight:600;cursor:pointer;
+            }
+            .customer-date-cancel{border:1px solid #cbd5e1;background:#fff;color:#334155;}
+            .customer-date-apply{
+                border:1px solid var(--app-primary,#a855c7);
+                background:var(--app-primary,#a855c7);color:#fff;
+            }
+            .customer-date-apply:disabled{opacity:.45;cursor:not-allowed;}
+            @media(max-width:820px){
+                #customerDateQuickPopup{width:calc(100vw - 20px);max-height:70vh;overflow:auto;}
+                .customer-date-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+                #customerDateCalendarPopup{width:calc(100vw - 20px);max-height:78vh;overflow:auto;}
+                .customer-date-months{grid-template-columns:1fr;}
+                .customer-date-month+.customer-date-month{display:none;}
+            }
+        `;
+        document.head.appendChild(style);
+
+        document.body.insertAdjacentHTML('beforeend', `
+            <div id="customerDateQuickPopup" class="customer-date-popup">
+                <div id="customerDateQuickGrid" class="customer-date-quick-grid"></div>
+            </div>
+            <div id="customerDateCalendarPopup" class="customer-date-popup">
+                <div class="customer-date-summary">
+                    Từ ngày: <strong id="customerDateFromText">--/--/----</strong>
+                    &nbsp;-&nbsp; Đến ngày: <strong id="customerDateToText">--/--/----</strong>
+                </div>
+                <div class="customer-date-months">
+                    <div id="customerDateMonthLeft" class="customer-date-month"></div>
+                    <div id="customerDateMonthRight" class="customer-date-month"></div>
+                </div>
+                <div class="customer-date-footer">
+                    <button type="button" id="customerDateToday" class="customer-date-today">Hôm nay</button>
+                    <span class="spacer"></span>
+                    <button type="button" id="customerDateCancel" class="customer-date-cancel">Bỏ qua</button>
+                    <button type="button" id="customerDateApply" class="customer-date-apply">Áp dụng</button>
+                </div>
+            </div>
+        `);
+
+        const quickPopup = document.getElementById('customerDateQuickPopup');
+        const quickGrid = document.getElementById('customerDateQuickGrid');
+        const calendarPopup = document.getElementById('customerDateCalendarPopup');
+        let activeKey = null;
+        let activeMode = null;
+        let visibleMonth = null;
+        let draftFrom = null;
+        let draftTo = null;
+
+        const weekNames = ['T2','T3','T4','T5','T6','T7','CN'];
+        const monthNames = ['Tháng 1','Tháng 2','Tháng 3','Tháng 4','Tháng 5','Tháng 6','Tháng 7','Tháng 8','Tháng 9','Tháng 10','Tháng 11','Tháng 12'];
+
+        const quickSets = {
+            past: [
+                ['Theo ngày', [['today','Hôm nay'],['yesterday','Hôm qua']]],
+                ['Theo tuần', [['this_week','Tuần này'],['last_week','Tuần trước'],['last_7_days','7 ngày qua']]],
+                ['Theo tháng', [['this_month','Tháng này'],['last_month','Tháng trước'],['last_30_days','30 ngày qua']]],
+                ['Theo quý', [['this_quarter','Quý này'],['last_quarter','Quý trước']]],
+                ['Theo năm', [['this_year','Năm nay'],['last_year','Năm trước'],['all','Toàn thời gian']]]
+            ],
+            future: [
+                ['Theo ngày', [['today','Hôm nay'],['yesterday','Hôm qua'],['tomorrow','Ngày mai']]],
+                ['Theo tuần', [['this_week','Tuần này'],['last_week','Tuần trước'],['next_week','Tuần sau']]],
+                ['Theo tháng', [['this_month','Tháng này'],['last_month','Tháng trước'],['next_month','Tháng tới']]],
+                ['Theo quý', [['this_quarter','Quý này'],['last_quarter','Quý trước'],['next_quarter','Quý sau']]],
+                ['Theo năm', [['this_year','Năm nay'],['next_year','Năm sau'],['all','Toàn thời gian']]]
+            ]
+        };
+
+        function cloneDate(date) {
+            return date ? new Date(date.getFullYear(), date.getMonth(), date.getDate()) : null;
+        }
+        function addDays(date, amount) {
+            const result = cloneDate(date);
+            result.setDate(result.getDate() + amount);
+            return result;
+        }
+        function parseIso(value) {
+            if (!value) return null;
+            const parts = String(value).split('-').map(Number);
+            if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
+            return new Date(parts[0], parts[1] - 1, parts[2]);
+        }
+        function toIso(date) {
+            if (!date) return '';
+            return [
+                date.getFullYear(),
+                String(date.getMonth() + 1).padStart(2,'0'),
+                String(date.getDate()).padStart(2,'0')
+            ].join('-');
+        }
+        function toDisplay(date) {
+            if (!date) return '--/--/----';
+            return [
+                String(date.getDate()).padStart(2,'0'),
+                String(date.getMonth() + 1).padStart(2,'0'),
+                date.getFullYear()
+            ].join('/');
+        }
+        function sameDate(a,b) {
+            return !!a && !!b &&
+                a.getFullYear() === b.getFullYear() &&
+                a.getMonth() === b.getMonth() &&
+                a.getDate() === b.getDate();
+        }
+        function between(date, from, to) {
+            if (!date || !from || !to) return false;
+            const value = cloneDate(date).getTime();
+            return value > cloneDate(from).getTime() && value < cloneDate(to).getTime();
+        }
+        function startOfWeek(date) {
+            const result = cloneDate(date);
+            result.setDate(result.getDate() - ((result.getDay() + 6) % 7));
+            return result;
+        }
+        function startOfMonth(date) {
+            return new Date(date.getFullYear(), date.getMonth(), 1);
+        }
+        function endOfMonth(date) {
+            return new Date(date.getFullYear(), date.getMonth() + 1, 0);
+        }
+        function startOfQuarter(date) {
+            return new Date(date.getFullYear(), Math.floor(date.getMonth()/3)*3, 1);
+        }
+        function endOfQuarter(date) {
+            const start = startOfQuarter(date);
+            return new Date(start.getFullYear(), start.getMonth() + 3, 0);
+        }
+        function presetRange(preset) {
+            const today = new Date();
+            today.setHours(0,0,0,0);
+            switch (preset) {
+                case 'today': return [today,today];
+                case 'yesterday': { const d=addDays(today,-1); return [d,d]; }
+                case 'tomorrow': { const d=addDays(today,1); return [d,d]; }
+                case 'this_week': { const d=startOfWeek(today); return [d,addDays(d,6)]; }
+                case 'last_week': { const d=addDays(startOfWeek(today),-7); return [d,addDays(d,6)]; }
+                case 'next_week': { const d=addDays(startOfWeek(today),7); return [d,addDays(d,6)]; }
+                case 'last_7_days': return [addDays(today,-6),today];
+                case 'this_month': return [startOfMonth(today),endOfMonth(today)];
+                case 'last_month': {
+                    const d=new Date(today.getFullYear(),today.getMonth()-1,1);
+                    return [startOfMonth(d),endOfMonth(d)];
+                }
+                case 'next_month': {
+                    const d=new Date(today.getFullYear(),today.getMonth()+1,1);
+                    return [startOfMonth(d),endOfMonth(d)];
+                }
+                case 'last_30_days': return [addDays(today,-29),today];
+                case 'this_quarter': return [startOfQuarter(today),endOfQuarter(today)];
+                case 'last_quarter': {
+                    const d=new Date(today.getFullYear(),today.getMonth()-3,1);
+                    return [startOfQuarter(d),endOfQuarter(d)];
+                }
+                case 'next_quarter': {
+                    const d=new Date(today.getFullYear(),today.getMonth()+3,1);
+                    return [startOfQuarter(d),endOfQuarter(d)];
+                }
+                case 'this_year': return [new Date(today.getFullYear(),0,1),new Date(today.getFullYear(),11,31)];
+                case 'last_year': return [new Date(today.getFullYear()-1,0,1),new Date(today.getFullYear()-1,11,31)];
+                case 'next_year': return [new Date(today.getFullYear()+1,0,1),new Date(today.getFullYear()+1,11,31)];
+                default: return [null,null];
+            }
+        }
+
+        function groupElement(key) {
+            return document.querySelector(`.customer-date-filter[data-date-key="${key}"]`);
+        }
+        function renderGroup(key, previewMode = null) {
+            const group = groupElement(key);
+            if (!group) return;
+            const state = states[key];
+            const mode = previewMode || state.mode;
+            group.querySelector('[data-date-mode="quick"] .customer-date-radio')?.classList.toggle('active', mode === 'quick');
+            group.querySelector('[data-date-mode="custom"] .customer-date-radio')?.classList.toggle('active', mode === 'custom');
+            const label = group.querySelector('.customer-date-quick-label');
+            if (label) label.textContent = state.label;
+            group.querySelectorAll('.customer-date-trigger').forEach(btn => btn.classList.remove('is-open'));
+            if (previewMode) group.querySelector(`[data-date-mode="${previewMode}"]`)?.classList.add('is-open');
+        }
+        function renderAllGroups() {
+            Object.keys(configs).forEach(key => renderGroup(key));
+        }
+        function positionPopup(popup, trigger, preferredWidth) {
+            popup.style.visibility = 'hidden';
+            popup.classList.add('open');
+            popup.style.width = Math.min(preferredWidth, window.innerWidth - 24) + 'px';
+            const rect = trigger.getBoundingClientRect();
+            const width = popup.offsetWidth;
+            const height = popup.offsetHeight;
+            let left = rect.right + 10;
+            let top = rect.top - 8;
+            if (left + width > window.innerWidth - 12) left = Math.max(12, rect.left);
+            if (top + height > window.innerHeight - 12) top = Math.max(12, window.innerHeight - height - 12);
+            popup.style.left = left + 'px';
+            popup.style.top = top + 'px';
+            popup.style.visibility = 'visible';
+        }
+        function closePopups() {
+            quickPopup.classList.remove('open');
+            calendarPopup.classList.remove('open');
+            activeKey = null;
+            activeMode = null;
+            renderAllGroups();
+        }
+        function applyRange(key, mode, preset, label, from, to) {
+            const config = configs[key];
+            const state = states[key];
+            state.mode = mode;
+            state.preset = preset;
+            state.label = label;
+            state.from = toIso(from);
+            state.to = toIso(to);
+            filterState[config.fromState] = state.from;
+            filterState[config.toState] = state.to;
+            const fromInput = document.getElementById(config.fromInput);
+            const toInput = document.getElementById(config.toInput);
+            if (fromInput) fromInput.value = state.from;
+            if (toInput) toInput.value = state.to;
+            filterState.page = 1;
+            renderGroup(key);
+            loadCustomers();
+        }
+        function renderQuick(key) {
+            const kind = configs[key].kind;
+            const selected = states[key].preset;
+            quickGrid.innerHTML = quickSets[kind].map(column => `
+                <div class="customer-date-quick-col">
+                    <h4>${column[0]}</h4>
+                    ${column[1].map(item => `
+                        <button type="button"
+                            class="customer-date-preset ${selected === item[0] ? 'selected' : ''}"
+                            data-preset="${item[0]}">${item[1]}</button>
+                    `).join('')}
+                </div>
+            `).join('');
+        }
+        function monthHtml(monthDate, side) {
+            const year = monthDate.getFullYear();
+            const month = monthDate.getMonth();
+            const first = new Date(year,month,1);
+            const start = addDays(first,-((first.getDay()+6)%7));
+            let days = '';
+            for (let i=0;i<42;i++) {
+                const date = addDays(start,i);
+                const classes = ['customer-date-day'];
+                if (date.getMonth() !== month) classes.push('other');
+                if (between(date,draftFrom,draftTo)) classes.push('in-range');
+                if (sameDate(date,draftFrom)) classes.push('start');
+                if (sameDate(date,draftTo)) classes.push('end');
+                days += `<button type="button" class="${classes.join(' ')}" data-date="${toIso(date)}">${date.getDate()}</button>`;
+            }
+            return `
+                <div class="customer-date-month-head">
+                    ${side === 'left' ? '<button type="button" class="customer-date-nav" data-move="-1">‹</button>' : '<span></span>'}
+                    <strong>${monthNames[month]} ${year}</strong>
+                    ${side === 'right' ? '<button type="button" class="customer-date-nav" data-move="1">›</button>' : '<span></span>'}
+                </div>
+                <div class="customer-date-week">${weekNames.map(v => `<span>${v}</span>`).join('')}</div>
+                <div class="customer-date-days">${days}</div>
+            `;
+        }
+        function renderCalendar() {
+            const right = new Date(visibleMonth.getFullYear(),visibleMonth.getMonth()+1,1);
+            document.getElementById('customerDateMonthLeft').innerHTML = monthHtml(visibleMonth,'left');
+            document.getElementById('customerDateMonthRight').innerHTML = monthHtml(right,'right');
+            document.getElementById('customerDateFromText').textContent = toDisplay(draftFrom);
+            document.getElementById('customerDateToText').textContent = toDisplay(draftTo);
+            document.getElementById('customerDateApply').disabled = !draftFrom || !draftTo;
+        }
+
+        document.querySelectorAll('.customer-date-trigger').forEach(trigger => {
+            trigger.addEventListener('click', function(event) {
+                event.preventDefault();
+                event.stopPropagation();
+                const group = this.closest('.customer-date-filter');
+                const key = group?.dataset.dateKey;
+                const mode = this.dataset.dateMode;
+                if (!key || !configs[key]) return;
+
+                const alreadyOpen = activeKey === key && activeMode === mode &&
+                    (mode === 'quick' ? quickPopup.classList.contains('open') : calendarPopup.classList.contains('open'));
+                if (alreadyOpen) {
+                    closePopups();
+                    return;
+                }
+
+                closePopups();
+                activeKey = key;
+                activeMode = mode;
+                renderGroup(key, mode);
+
+                if (mode === 'quick') {
+                    renderQuick(key);
+                    positionPopup(quickPopup,this,710);
+                } else {
+                    const state = states[key];
+                    const today = new Date();
+                    today.setHours(0,0,0,0);
+                    draftFrom = parseIso(state.from) || cloneDate(today);
+                    draftTo = parseIso(state.to) || cloneDate(today);
+                    visibleMonth = new Date(draftFrom.getFullYear(),draftFrom.getMonth(),1);
+                    renderCalendar();
+                    positionPopup(calendarPopup,this,610);
+                }
+            });
         });
-    });
-    document.getElementById('createdFrom')?.addEventListener('change', function () {
-        filterState.created_from = this.value;
-        filterState.page = 1;
-        loadCustomers();
-    });
-    document.getElementById('createdTo')?.addEventListener('change', function () {
-        filterState.created_to = this.value;
-        filterState.page = 1;
-        loadCustomers();
-    });
+
+        quickPopup.addEventListener('click', function(event) {
+            event.stopPropagation();
+            const button = event.target.closest('[data-preset]');
+            if (!button || !activeKey) return;
+            const preset = button.dataset.preset;
+            const label = button.textContent.trim();
+            const range = presetRange(preset);
+            applyRange(activeKey,'quick',preset,label,range[0],range[1]);
+            closePopups();
+        });
+
+        calendarPopup.addEventListener('click', function(event) {
+            event.stopPropagation();
+            const move = event.target.closest('[data-move]');
+            if (move) {
+                visibleMonth = new Date(visibleMonth.getFullYear(),visibleMonth.getMonth()+Number(move.dataset.move),1);
+                renderCalendar();
+                return;
+            }
+            const day = event.target.closest('[data-date]');
+            if (!day) return;
+            const selected = parseIso(day.dataset.date);
+            if (!draftFrom || (draftFrom && draftTo)) {
+                draftFrom = selected;
+                draftTo = null;
+            } else if (selected.getTime() < draftFrom.getTime()) {
+                draftTo = draftFrom;
+                draftFrom = selected;
+            } else {
+                draftTo = selected;
+            }
+            renderCalendar();
+        });
+
+        document.getElementById('customerDateToday').addEventListener('click', function(event) {
+            event.stopPropagation();
+            const today = new Date();
+            today.setHours(0,0,0,0);
+            draftFrom = cloneDate(today);
+            draftTo = cloneDate(today);
+            visibleMonth = new Date(today.getFullYear(),today.getMonth(),1);
+            renderCalendar();
+        });
+        document.getElementById('customerDateCancel').addEventListener('click', function(event) {
+            event.stopPropagation();
+            closePopups();
+        });
+        document.getElementById('customerDateApply').addEventListener('click', function(event) {
+            event.stopPropagation();
+            if (!activeKey || !draftFrom || !draftTo) return;
+            applyRange(activeKey,'custom','custom','Toàn thời gian',draftFrom,draftTo);
+            closePopups();
+        });
+        document.addEventListener('click', function(event) {
+            if (!quickPopup.contains(event.target) && !calendarPopup.contains(event.target) &&
+                !event.target.closest('.customer-date-trigger')) closePopups();
+        });
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') closePopups();
+        });
+        window.addEventListener('resize', closePopups);
+        renderAllGroups();
+    })();
+    // ===== CUSTOMER_KIOT_TIME_FILTER_V2_END =====
+
 
     document.getElementById('filterCreator')?.addEventListener('change', function () {
         filterState.created_by = this.value;
@@ -3437,6 +3897,8 @@
         if (filterState.birthday_to)   params.set('birthday_to', filterState.birthday_to);
         if (filterState.transaction_from) params.set('transaction_from', filterState.transaction_from);
         if (filterState.transaction_to)   params.set('transaction_to', filterState.transaction_to);
+        if (filterState.sale_from) params.set('sale_from', filterState.sale_from);
+        if (filterState.sale_to)   params.set('sale_to', filterState.sale_to);
         if (filterState.province)      params.set('province', filterState.province);
         if (filterState.created_by)    params.set('created_by', filterState.created_by);
         if (filterState.page > 1)      params.set('page', filterState.page);
@@ -3999,3 +4461,109 @@ async function saveCustomerGroup() {
         }
     </script>
 @endsection
+
+{{-- CUSTOMER_CREATE_MODAL_WIDE_BEGIN --}}
+@push('styles')
+<style>
+/*
+ * Chỉ chỉnh popup Tạo/Thêm khách hàng.
+ * Không ảnh hưởng popup sửa khách hàng, AJAX, controller hoặc database.
+ */
+#customerCreateModal .customer-edit-dialog {
+    width: min(1240px, calc(100vw - 56px)) !important;
+    max-width: 1240px !important;
+    min-width: 900px !important;
+    max-height: 88vh !important;
+    border-radius: 10px !important;
+}
+
+/* Phần đầu: hai cột thông tin + ảnh đại diện */
+#customerCreateModal .customer-edit-top-grid {
+    grid-template-columns:
+        minmax(0, 1.2fr)
+        minmax(0, 1.2fr)
+        180px !important;
+    column-gap: 18px !important;
+    row-gap: 14px !important;
+    align-items: start !important;
+}
+
+/* Các hàng hai cột bên dưới */
+#customerCreateModal .customer-edit-grid.two-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 18px !important;
+    row-gap: 14px !important;
+}
+
+/* Nội dung có khoảng thở giống Kiot */
+#customerCreateModal .customer-edit-body {
+    padding: 18px 24px 24px !important;
+}
+
+/* Header và footer thẳng hàng với nội dung */
+#customerCreateModal .customer-edit-header,
+#customerCreateModal .customer-edit-footer {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+}
+
+/* Ảnh đại diện lớn và cân đối hơn */
+#customerCreateModal .customer-edit-avatar-box {
+    width: 170px !important;
+    min-width: 170px !important;
+    height: 170px !important;
+    justify-self: end !important;
+}
+
+/* Các khối Địa chỉ, Nhóm KH, Xuất hóa đơn */
+#customerCreateModal .customer-edit-section {
+    margin-top: 16px !important;
+    padding: 14px 16px 16px !important;
+    border-radius: 8px !important;
+}
+
+/* Ô nhập liệu cân đối */
+#customerCreateModal .form-field input:not([type="radio"]):not([type="checkbox"]),
+#customerCreateModal .form-field select,
+#customerCreateModal .form-field textarea {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+/* Màn hình nhỏ vẫn không bị tràn */
+@media (max-width: 1100px) {
+    #customerCreateModal .customer-edit-dialog {
+        width: calc(100vw - 24px) !important;
+        min-width: 0 !important;
+        max-height: 92vh !important;
+    }
+
+    #customerCreateModal .customer-edit-top-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    #customerCreateModal .customer-edit-avatar-box {
+        grid-column: 1 / -1;
+        justify-self: center !important;
+    }
+}
+
+@media (max-width: 700px) {
+    #customerCreateModal .customer-edit-top-grid,
+    #customerCreateModal .customer-edit-grid.two-cols {
+        grid-template-columns: 1fr !important;
+    }
+
+    #customerCreateModal .customer-edit-body {
+        padding: 14px 16px 18px !important;
+    }
+
+    #customerCreateModal .customer-edit-header,
+    #customerCreateModal .customer-edit-footer {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+}
+</style>
+@endpush
+{{-- CUSTOMER_CREATE_MODAL_WIDE_END --}}

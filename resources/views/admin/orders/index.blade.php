@@ -103,16 +103,109 @@
                 </div>
 
                 {{-- 6. Thời gian giao hàng --}}
-                <div class="filter-group">
+                <div class="filter-group orderDelivery-kiot-time-filter">
                     <h3>Thời gian giao hàng</h3>
-                    <label class="kiot-radio-line">
-                        <span><input type="radio" name="delivery_time" checked> Toàn thời gian</span>
+
+                    <input
+                        type="radio"
+                        id="orderDeliveryTimeAll"
+                        name="orderDelivery_time"
+                        value="all"
+                        hidden
+                        checked
+                    >
+
+                    <input
+                        type="radio"
+                        id="orderDeliveryTimeCustom"
+                        name="orderDelivery_time"
+                        value="custom"
+                        hidden
+                    >
+
+                    <button
+                        type="button"
+                        id="orderDeliveryQuickTimeButton"
+                        class="kiot-radio-line orderDelivery-time-button"
+                        onclick="orderDeliveryOpenQuickTime(event)"
+                    >
+                        <span>
+                            <i
+                                id="orderDeliveryQuickTimeDot"
+                                class="orderDelivery-time-dot active"
+                            ></i>
+
+                            <span id="orderDeliveryQuickTimeLabel">
+                                Toàn thời gian
+                            </span>
+                        </span>
+
                         <b>›</b>
-                    </label>
-                    <label class="kiot-radio-line">
-                        <span><input type="radio" name="delivery_time"> Tùy chỉnh</span>
-                        <b>📅</b>
-                    </label>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="orderDeliveryCustomTimeButton"
+                        class="kiot-radio-line orderDelivery-time-button"
+                        onclick="orderDeliveryOpenCustomCalendar(event)"
+                    >
+                        <span>
+                            <i
+                                id="orderDeliveryCustomTimeDot"
+                                class="orderDelivery-time-dot"
+                            ></i>
+
+                            <span>Tùy chỉnh</span>
+                        </span>
+
+                        <span
+                            class="orderDelivery-calendar-icon"
+                            aria-hidden="true"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="18"
+                                height="18"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <rect
+                                    x="3"
+                                    y="5"
+                                    width="18"
+                                    height="16"
+                                    rx="2"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                />
+                                <path
+                                    d="M8 3V7M16 3V7M3 10H21"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                />
+                                <path
+                                    d="M8 14H8.01M12 14H12.01M16 14H16.01
+                                       M8 17H8.01M12 17H12.01M16 17H16.01"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                />
+                            </svg>
+                        </span>
+                    </button>
+
+                    <input
+                        type="hidden"
+                        id="orderDeliveryDateFrom"
+                        value=""
+                    >
+
+                    <input
+                        type="hidden"
+                        id="orderDeliveryDateTo"
+                        value=""
+                    >
                 </div>
 
                 {{-- 7. Khu vực giao hàng --}}
@@ -1425,20 +1518,7 @@
             document.querySelectorAll('input[name="order_type[]"], input[name="order_status[]"]').forEach(function (cb) {
                 cb.addEventListener('change', applyOrderFilters);
             });
-            // Thời gian (radio + ngày tùy chỉnh)
-            document.querySelectorAll('input[name="order_time"]').forEach(function (rd) {
-                rd.addEventListener('change', function () {
-                    const customBox = document.getElementById('orderTimeCustom');
-                    if (customBox) {
-                        customBox.style.display = (this.value === 'custom') ? 'block' : 'none';
-                    }
-                    applyOrderFilters();
-                });
-            });
-            ['orderDateFrom', 'orderDateTo'].forEach(function (id) {
-                const el = document.getElementById(id);
-                if (el) el.addEventListener('change', applyOrderFilters);
-            });
+
           // Người tạo + Người bán
             ['orderCreatorFilter', 'orderSellerFilter'].forEach(function (id) {
                 const el = document.getElementById(id);
@@ -1457,6 +1537,66 @@
                 .map(function (cb) { return cb.value; });
         }
 
+        // APPLE_ORDER_DELIVERY_FILTER_HELPER_BEGIN
+        function parseOrderDeliveryFilterDate(value) {
+            if (!value) {
+                return null;
+            }
+
+            if (value instanceof Date) {
+                return isNaN(value.getTime())
+                    ? null
+                    : new Date(value.getTime());
+            }
+
+            if (typeof value === 'number') {
+                const numericDate = new Date(value);
+
+                return isNaN(numericDate.getTime())
+                    ? null
+                    : numericDate;
+            }
+
+            const text = String(value).trim();
+
+            if (!text) {
+                return null;
+            }
+
+            // Dạng YYYY-MM-DD hoặc YYYY-MM-DD HH:mm:ss.
+            let match = text.match(
+                /^(\d{4})-(\d{1,2})-(\d{1,2})/
+            );
+
+            if (match) {
+                return new Date(
+                    Number(match[1]),
+                    Number(match[2]) - 1,
+                    Number(match[3])
+                );
+            }
+
+            // Dạng DD/MM/YYYY hoặc DD-MM-YYYY.
+            match = text.match(
+                /^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})/
+            );
+
+            if (match) {
+                return new Date(
+                    Number(match[3]),
+                    Number(match[2]) - 1,
+                    Number(match[1])
+                );
+            }
+
+            const fallback = new Date(text);
+
+            return isNaN(fallback.getTime())
+                ? null
+                : fallback;
+        }
+        // APPLE_ORDER_DELIVERY_FILTER_HELPER_END
+
         function applyOrderFilters() {
             const keyword = (document.getElementById('orderSearchInput')?.value || '').trim().toLowerCase();
             const types = getCheckedOrderValues('order_type[]');
@@ -1466,6 +1606,41 @@
             const creatorVal = document.getElementById('orderCreatorFilter')?.value || '';
             const sellerVal = document.getElementById('orderSellerFilter')?.value || '';
             const channelVal = document.getElementById('orderChannelFilter')?.value || '';
+
+            // APPLE_ORDER_DELIVERY_FILTER_VARS_BEGIN
+            const deliveryDateFromValue =
+                document.getElementById(
+                    'orderDeliveryDateFrom'
+                )?.value || '';
+
+            const deliveryDateToValue =
+                document.getElementById(
+                    'orderDeliveryDateTo'
+                )?.value || '';
+
+            const deliveryDateFromObject =
+                parseOrderDeliveryFilterDate(
+                    deliveryDateFromValue
+                );
+
+            const deliveryDateToObject =
+                parseOrderDeliveryFilterDate(
+                    deliveryDateToValue
+                );
+
+            if (deliveryDateFromObject) {
+                deliveryDateFromObject.setHours(
+                    0, 0, 0, 0
+                );
+            }
+
+            if (deliveryDateToObject) {
+                deliveryDateToObject.setHours(
+                    23, 59, 59, 999
+                );
+            }
+            // APPLE_ORDER_DELIVERY_FILTER_VARS_END
+
 
             if (typeof showAppLoading === 'function') showAppLoading();
 
@@ -1488,6 +1663,52 @@
                 if (creatorVal && String(order.user_id ?? '') !== creatorVal) return false;
                 if (sellerVal && String(order.user_id ?? '') !== sellerVal) return false;
                 if (channelVal && String(order.sale_type ?? '') !== channelVal) return false;
+                // APPLE_ORDER_DELIVERY_FILTER_CONDITION_BEGIN
+                if (
+                    deliveryDateFromObject ||
+                    deliveryDateToObject
+                ) {
+                    /*
+                     * Ưu tiên thời gian giao hàng.
+                     * Nếu dữ liệu chưa có thì dùng ngày bán.
+                     */
+                    const rawDeliveryDate =
+                        order.delivery_date
+                        ?? order.delivery_at
+                        ?? order.delivered_at
+                        ?? order.shipped_at
+                        ?? order.order_date
+                        ?? order.sale_date
+                        ?? order.created_at
+                        ?? order.date;
+
+                    const orderDeliveryDate =
+                        parseOrderDeliveryFilterDate(
+                            rawDeliveryDate
+                        );
+
+                    if (!orderDeliveryDate) {
+                        return false;
+                    }
+
+                    if (
+                        deliveryDateFromObject &&
+                        orderDeliveryDate <
+                            deliveryDateFromObject
+                    ) {
+                        return false;
+                    }
+
+                    if (
+                        deliveryDateToObject &&
+                        orderDeliveryDate >
+                            deliveryDateToObject
+                    ) {
+                        return false;
+                    }
+                }
+                // APPLE_ORDER_DELIVERY_FILTER_CONDITION_END
+
                 return true;
             });
 
@@ -2451,5 +2672,1246 @@
             }
         }
     </script>
+
+
+<!-- APPLE_ORDER_DELIVERY_TIME_BEGIN -->
+<style>
+.orderDelivery-kiot-time-filter {
+    position: relative;
+}
+
+.orderDelivery-time-button {
+    width: 100%;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.orderDelivery-time-button > span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.orderDelivery-time-dot {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    display: inline-block;
+    border: 1.5px solid #94a3b8;
+    border-radius: 50%;
+    background: #fff;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.orderDelivery-time-dot.active {
+    border-color: var(--app-primary, #a855c7);
+}
+
+.orderDelivery-time-dot.active::after {
+    content: "";
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    top: 2.5px;
+    left: 2.5px;
+    border-radius: 50%;
+    background: var(--app-primary, #a855c7);
+}
+
+.orderDelivery-calendar-icon {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #334155;
+    flex: 0 0 24px;
+}
+
+.orderDelivery-calendar-icon svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+}
+
+.orderDelivery-time-popup {
+    position: fixed;
+    display: none;
+    z-index: 999999;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow:
+        0 18px 45px rgba(15, 23, 42, .18),
+        0 4px 12px rgba(15, 23, 42, .08);
+    color: #1e293b;
+}
+
+.orderDelivery-time-popup.open {
+    display: block;
+}
+
+/* Bảng chọn nhanh */
+#orderDeliveryQuickTimePopup {
+    width: 710px;
+    max-width: calc(100vw - 24px);
+    padding: 20px 18px 16px;
+}
+
+.orderDelivery-quick-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(100px, .85fr)
+        minmax(105px, .95fr)
+        minmax(150px, 1.35fr)
+        minmax(105px, .95fr)
+        minmax(120px, 1.05fr);
+    gap: 28px;
+}
+
+.orderDelivery-quick-column h4 {
+    margin: 0 0 13px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.orderDelivery-quick-column button {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    min-height: 33px;
+    margin: 0 0 8px;
+    padding: 6px 13px;
+    border: 1px solid #d5dce5;
+    border-radius: 18px;
+    background: #fff;
+    color: #475569;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.orderDelivery-quick-column button:hover {
+    border-color: var(--app-primary, #a855c7);
+    color: var(--app-primary, #a855c7);
+    background: #faf5ff;
+}
+
+.orderDelivery-quick-column button.selected {
+    color: #fff;
+    border-color: var(--app-primary, #a855c7);
+    background: var(--app-primary, #a855c7);
+    font-weight: 700;
+}
+
+/* Lịch hai tháng */
+#orderDeliveryCustomCalendarPopup {
+    width: 610px;
+    max-width: calc(100vw - 24px);
+    overflow: hidden;
+}
+
+.orderDelivery-calendar-summary {
+    padding: 15px 17px 9px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.orderDelivery-calendar-summary strong {
+    color: #1e293b;
+}
+
+.orderDelivery-calendar-months {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    padding: 4px 14px 10px;
+}
+
+.orderDelivery-calendar-month {
+    padding: 0 10px;
+}
+
+.orderDelivery-calendar-month + .orderDelivery-calendar-month {
+    border-left: 1px solid #edf0f4;
+}
+
+.orderDelivery-calendar-header {
+    min-height: 42px;
+    display: grid;
+    grid-template-columns: 34px 1fr 34px;
+    align-items: center;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.orderDelivery-calendar-header strong {
+    text-align: center;
+    font-size: 14px;
+}
+
+.orderDelivery-calendar-nav {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #475569;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.orderDelivery-calendar-nav:hover {
+    background: #f1f5f9;
+}
+
+.orderDelivery-calendar-weekdays,
+.orderDelivery-calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+}
+
+.orderDelivery-calendar-weekdays span {
+    padding: 11px 0 6px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.orderDelivery-calendar-day {
+    width: 34px;
+    height: 34px;
+    justify-self: center;
+    margin: 1px 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #1e293b;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.orderDelivery-calendar-day:hover {
+    background: #f3e8ff;
+    color: var(--app-primary, #a855c7);
+}
+
+.orderDelivery-calendar-day.other-month {
+    color: #a0aec0;
+}
+
+.orderDelivery-calendar-day.in-range {
+    border-radius: 0;
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+.orderDelivery-calendar-day.range-start,
+.orderDelivery-calendar-day.range-end {
+    border-radius: 50%;
+    background: var(--app-primary, #a855c7);
+    color: #fff;
+    font-weight: 700;
+}
+
+.orderDelivery-calendar-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 60px;
+    padding: 10px 16px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.orderDelivery-calendar-today {
+    border: 0;
+    background: transparent;
+    color: var(--app-primary, #a855c7);
+    font: inherit;
+    cursor: pointer;
+}
+
+.orderDelivery-calendar-footer-spacer {
+    flex: 1;
+}
+
+.orderDelivery-calendar-cancel,
+.orderDelivery-calendar-apply {
+    min-height: 38px;
+    padding: 0 16px;
+    border-radius: 7px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.orderDelivery-calendar-cancel {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+}
+
+.orderDelivery-calendar-apply {
+    border: 1px solid var(--app-primary, #a855c7);
+    background: var(--app-primary, #a855c7);
+    color: #fff;
+}
+
+.orderDelivery-calendar-apply:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+@media (max-width: 820px) {
+    #orderDeliveryQuickTimePopup {
+        width: calc(100vw - 20px);
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+
+    .orderDelivery-quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    #orderDeliveryCustomCalendarPopup {
+        width: calc(100vw - 20px);
+        max-height: 75vh;
+        overflow-y: auto;
+    }
+
+    .orderDelivery-calendar-months {
+        grid-template-columns: 1fr;
+    }
+
+    .orderDelivery-calendar-month + .orderDelivery-calendar-month {
+        display: none;
+    }
+}
+</style>
+
+<div
+    id="orderDeliveryQuickTimePopup"
+    class="orderDelivery-time-popup"
+    onclick="event.stopPropagation()"
+>
+    <div class="orderDelivery-quick-grid">
+        <div class="orderDelivery-quick-column">
+            <h4>Theo ngày</h4>
+
+            <button
+                type="button"
+                data-preset="today"
+                onclick="orderDeliveryChoosePreset('today', 'Hôm nay')"
+            >
+                Hôm nay
+            </button>
+
+            <button
+                type="button"
+                data-preset="yesterday"
+                onclick="orderDeliveryChoosePreset('yesterday', 'Hôm qua')"
+            >
+                Hôm qua
+            </button>
+        </div>
+
+        <div class="orderDelivery-quick-column">
+            <h4>Theo tuần</h4>
+
+            <button
+                type="button"
+                data-preset="this_week"
+                onclick="orderDeliveryChoosePreset('this_week', 'Tuần này')"
+            >
+                Tuần này
+            </button>
+
+            <button
+                type="button"
+                data-preset="last_week"
+                onclick="orderDeliveryChoosePreset('last_week', 'Tuần trước')"
+            >
+                Tuần trước
+            </button>
+
+            <button
+                type="button"
+                data-preset="last_7_days"
+                onclick="orderDeliveryChoosePreset('last_7_days', '7 ngày qua')"
+            >
+                7 ngày qua
+            </button>
+        </div>
+
+        <div class="orderDelivery-quick-column">
+            <h4>Theo tháng</h4>
+
+            <button
+                type="button"
+                data-preset="this_month"
+                onclick="orderDeliveryChoosePreset('this_month', 'Tháng này')"
+            >
+                Tháng này
+            </button>
+
+            <button
+                type="button"
+                data-preset="last_month"
+                onclick="orderDeliveryChoosePreset('last_month', 'Tháng trước')"
+            >
+                Tháng trước
+            </button>
+
+            <button
+                type="button"
+                data-preset="last_30_days"
+                onclick="orderDeliveryChoosePreset('last_30_days', '30 ngày qua')"
+            >
+                30 ngày qua
+            </button>
+        </div>
+
+        <div class="orderDelivery-quick-column">
+            <h4>Theo quý</h4>
+
+            <button
+                type="button"
+                data-preset="this_quarter"
+                onclick="orderDeliveryChoosePreset('this_quarter', 'Quý này')"
+            >
+                Quý này
+            </button>
+
+            <button
+                type="button"
+                data-preset="last_quarter"
+                onclick="orderDeliveryChoosePreset('last_quarter', 'Quý trước')"
+            >
+                Quý trước
+            </button>
+        </div>
+
+        <div class="orderDelivery-quick-column">
+            <h4>Theo năm</h4>
+
+            <button
+                type="button"
+                data-preset="this_year"
+                onclick="orderDeliveryChoosePreset('this_year', 'Năm nay')"
+            >
+                Năm nay
+            </button>
+
+            <button
+                type="button"
+                data-preset="last_year"
+                onclick="orderDeliveryChoosePreset('last_year', 'Năm trước')"
+            >
+                Năm trước
+            </button>
+
+            <button
+                type="button"
+                class="selected"
+                data-preset="all"
+                onclick="orderDeliveryChoosePreset('all', 'Toàn thời gian')"
+            >
+                Toàn thời gian
+            </button>
+        </div>
+    </div>
+</div>
+
+<div
+    id="orderDeliveryCustomCalendarPopup"
+    class="orderDelivery-time-popup"
+    onclick="event.stopPropagation()"
+>
+    <div class="orderDelivery-calendar-summary">
+        Từ ngày:
+        <strong id="orderDeliveryCalendarFromText">--/--/----</strong>
+
+        &nbsp;-&nbsp; Đến ngày:
+        <strong id="orderDeliveryCalendarToText">--/--/----</strong>
+    </div>
+
+    <div class="orderDelivery-calendar-months">
+        <div
+            id="orderDeliveryCalendarMonthLeft"
+            class="orderDelivery-calendar-month"
+        ></div>
+
+        <div
+            id="orderDeliveryCalendarMonthRight"
+            class="orderDelivery-calendar-month"
+        ></div>
+    </div>
+
+    <div class="orderDelivery-calendar-footer">
+        <button
+            type="button"
+            class="orderDelivery-calendar-today"
+            onclick="orderDeliveryCalendarChooseToday()"
+        >
+            Hôm nay
+        </button>
+
+        <span class="orderDelivery-calendar-footer-spacer"></span>
+
+        <button
+            type="button"
+            class="orderDelivery-calendar-cancel"
+            onclick="orderDeliveryCloseTimePopups()"
+        >
+            Bỏ qua
+        </button>
+
+        <button
+            type="button"
+            id="orderDeliveryCalendarApplyButton"
+            class="orderDelivery-calendar-apply"
+            onclick="orderDeliveryApplyCustomCalendar()"
+        >
+            Áp dụng
+        </button>
+    </div>
+</div>
+
+<script>
+(() => {
+    const state = {
+        visibleMonth: null,
+        draftFrom: null,
+        draftTo: null,
+        originalFrom: null,
+        originalTo: null,
+        preset: 'all',
+        previousTimeMode: null,
+        previousDateFrom: '',
+        previousDateTo: ''
+    };
+
+    const monthNames = [
+        'Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4',
+        'Tháng 5', 'Tháng 6', 'Tháng 7', 'Tháng 8',
+        'Tháng 9', 'Tháng 10', 'Tháng 11', 'Tháng 12'
+    ];
+
+    const weekNames = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+
+    function cloneDate(date) {
+        return date
+            ? new Date(date.getFullYear(), date.getMonth(), date.getDate())
+            : null;
+    }
+
+    function normalizeDate(date) {
+        return new Date(
+            date.getFullYear(),
+            date.getMonth(),
+            date.getDate()
+        );
+    }
+
+    function parseIso(value) {
+        if (!value) return null;
+
+        const parts = value.split('-').map(Number);
+
+        if (parts.length !== 3 || parts.some(Number.isNaN)) {
+            return null;
+        }
+
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+    }
+
+    function toIso(date) {
+        if (!date) return '';
+
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+
+        return `${year}-${month}-${day}`;
+    }
+
+    function toDisplay(date) {
+        if (!date) return '--/--/----';
+
+        const day = String(date.getDate()).padStart(2, '0');
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+
+        return `${day}/${month}/${date.getFullYear()}`;
+    }
+
+    function sameDate(first, second) {
+        return first &&
+            second &&
+            first.getFullYear() === second.getFullYear() &&
+            first.getMonth() === second.getMonth() &&
+            first.getDate() === second.getDate();
+    }
+
+    function isBetween(date, from, to) {
+        if (!date || !from || !to) return false;
+
+        const value = normalizeDate(date).getTime();
+
+        return value > normalizeDate(from).getTime() &&
+            value < normalizeDate(to).getTime();
+    }
+
+    function addDays(date, amount) {
+        const result = cloneDate(date);
+        result.setDate(result.getDate() + amount);
+        return result;
+    }
+
+    function startOfWeek(date) {
+        const result = cloneDate(date);
+        const mondayOffset = (result.getDay() + 6) % 7;
+
+        result.setDate(result.getDate() - mondayOffset);
+
+        return result;
+    }
+
+    function endOfWeek(date) {
+        return addDays(startOfWeek(date), 6);
+    }
+
+    function startOfMonth(date) {
+        return new Date(date.getFullYear(), date.getMonth(), 1);
+    }
+
+    function endOfMonth(date) {
+        return new Date(date.getFullYear(), date.getMonth() + 1, 0);
+    }
+
+    function startOfQuarter(date) {
+        const quarterMonth = Math.floor(date.getMonth() / 3) * 3;
+
+        return new Date(date.getFullYear(), quarterMonth, 1);
+    }
+
+    function endOfQuarter(date) {
+        const start = startOfQuarter(date);
+
+        return new Date(start.getFullYear(), start.getMonth() + 3, 0);
+    }
+
+    function positionPopup(popup, trigger, preferredWidth) {
+        popup.style.visibility = 'hidden';
+        popup.classList.add('open');
+
+        const rect = trigger.getBoundingClientRect();
+        const width = Math.min(
+            preferredWidth,
+            window.innerWidth - 24
+        );
+
+        let left = rect.right + 10;
+        let top = rect.top - 6;
+
+        if (left + width > window.innerWidth - 12) {
+            left = Math.max(12, rect.left);
+        }
+
+        const popupHeight = popup.offsetHeight;
+
+        if (top + popupHeight > window.innerHeight - 12) {
+            top = Math.max(
+                12,
+                window.innerHeight - popupHeight - 12
+            );
+        }
+
+        popup.style.width = `${width}px`;
+        popup.style.left = `${left}px`;
+        popup.style.top = `${top}px`;
+        popup.style.visibility = 'visible';
+    }
+
+    function setVisualMode(mode) {
+        const quickDot =
+            document.getElementById('orderDeliveryQuickTimeDot');
+
+        const customDot =
+            document.getElementById('orderDeliveryCustomTimeDot');
+
+        quickDot?.classList.toggle('active', mode === 'quick');
+        customDot?.classList.toggle('active', mode === 'custom');
+    }
+
+    function updateSelectedPreset() {
+        document
+            .querySelectorAll('#orderDeliveryQuickTimePopup [data-preset]')
+            .forEach(button => {
+                button.classList.toggle(
+                    'selected',
+                    button.dataset.preset === state.preset
+                );
+            });
+    }
+
+    function hidePopup(id) {
+        document.getElementById(id)?.classList.remove('open');
+    }
+
+    window.orderDeliveryCloseTimePopups = function () {
+        const customPopup =
+            document.getElementById('orderDeliveryCustomCalendarPopup');
+
+        const customWasOpen =
+            customPopup?.classList.contains('open');
+
+        hidePopup('orderDeliveryQuickTimePopup');
+        hidePopup('orderDeliveryCustomCalendarPopup');
+
+        const allRadio =
+            document.getElementById('orderDeliveryTimeAll');
+
+        const customRadio =
+            document.getElementById('orderDeliveryTimeCustom');
+
+        const fromInput =
+            document.getElementById('orderDeliveryDateFrom');
+
+        const toInput =
+            document.getElementById('orderDeliveryDateTo');
+
+        /*
+         * Popup lịch đang mở nhưng chưa nhấn Áp dụng:
+         * khôi phục lựa chọn thật trước khi mở.
+         */
+        if (customWasOpen && state.previousTimeMode !== null) {
+            const restoreCustom =
+                state.previousTimeMode === 'custom';
+
+            if (allRadio) {
+                allRadio.checked = !restoreCustom;
+            }
+
+            if (customRadio) {
+                customRadio.checked = restoreCustom;
+            }
+
+            if (fromInput) {
+                fromInput.value = state.previousDateFrom || '';
+            }
+
+            if (toInput) {
+                toInput.value = state.previousDateTo || '';
+            }
+        }
+
+        state.previousTimeMode = null;
+        state.previousDateFrom = '';
+        state.previousDateTo = '';
+
+        const isCustom = customRadio?.checked === true;
+
+        setVisualMode(isCustom ? 'custom' : 'quick');
+    };
+
+    window.orderDeliveryOpenQuickTime = function (event) {
+        event?.preventDefault();
+        event?.stopPropagation();
+
+        const popup =
+            document.getElementById('orderDeliveryQuickTimePopup');
+
+        const trigger =
+            document.getElementById('orderDeliveryQuickTimeButton');
+
+        const wasOpen = popup.classList.contains('open');
+
+        orderDeliveryCloseTimePopups();
+
+        if (wasOpen) return;
+
+        setVisualMode('quick');
+        updateSelectedPreset();
+        positionPopup(popup, trigger, 710);
+    };
+
+    window.orderDeliveryOpenCustomCalendar = function (event) {
+        event?.preventDefault();
+        event?.stopPropagation();
+
+        const popup =
+            document.getElementById('orderDeliveryCustomCalendarPopup');
+
+        const trigger =
+            document.getElementById('orderDeliveryCustomTimeButton');
+
+        const allRadio =
+            document.getElementById('orderDeliveryTimeAll');
+
+        const customRadio =
+            document.getElementById('orderDeliveryTimeCustom');
+
+        const fromInput =
+            document.getElementById('orderDeliveryDateFrom');
+
+        const toInput =
+            document.getElementById('orderDeliveryDateTo');
+
+        const wasOpen =
+            popup?.classList.contains('open');
+
+        /*
+         * Nhấn lần hai:
+         * đóng popup và khôi phục dấu tick trước khi mở.
+         */
+        if (wasOpen) {
+            orderDeliveryCloseTimePopups();
+            return;
+        }
+
+        /*
+         * Đóng popup khác trước, sau đó mới ghi nhớ trạng thái.
+         */
+        orderDeliveryCloseTimePopups();
+
+        state.previousTimeMode =
+            customRadio?.checked ? 'custom' : 'quick';
+
+        state.previousDateFrom =
+            fromInput?.value || '';
+
+        state.previousDateTo =
+            toInput?.value || '';
+
+        /*
+         * Chuyển trạng thái radio thật sang Tùy chỉnh khi mở.
+         */
+        if (allRadio) {
+            allRadio.checked = false;
+        }
+
+        if (customRadio) {
+            customRadio.checked = true;
+        }
+
+        state.originalFrom =
+            parseIso(state.previousDateFrom);
+
+        state.originalTo =
+            parseIso(state.previousDateTo);
+
+        state.draftFrom =
+            cloneDate(state.originalFrom);
+
+        state.draftTo =
+            cloneDate(state.originalTo);
+
+        const baseDate =
+            state.draftFrom || new Date();
+
+        state.visibleMonth = new Date(
+            baseDate.getFullYear(),
+            baseDate.getMonth(),
+            1
+        );
+
+        setVisualMode('custom');
+        orderDeliveryRenderCalendars();
+        positionPopup(popup, trigger, 610);
+    };
+
+    function presetRange(preset) {
+        const today = normalizeDate(new Date());
+
+        switch (preset) {
+            case 'today':
+                return [today, today];
+
+            case 'yesterday': {
+                const yesterday = addDays(today, -1);
+                return [yesterday, yesterday];
+            }
+
+            case 'this_week':
+                return [startOfWeek(today), endOfWeek(today)];
+
+            case 'last_week': {
+                const lastWeek = addDays(startOfWeek(today), -7);
+                return [lastWeek, addDays(lastWeek, 6)];
+            }
+
+            case 'last_7_days':
+                return [addDays(today, -6), today];
+
+            case 'this_month':
+                return [startOfMonth(today), endOfMonth(today)];
+
+            case 'last_month': {
+                const lastMonth = new Date(
+                    today.getFullYear(),
+                    today.getMonth() - 1,
+                    1
+                );
+
+                return [
+                    startOfMonth(lastMonth),
+                    endOfMonth(lastMonth)
+                ];
+            }
+
+            case 'last_30_days':
+                return [addDays(today, -29), today];
+
+            case 'this_quarter':
+                return [startOfQuarter(today), endOfQuarter(today)];
+
+            case 'last_quarter': {
+                const previousQuarter = new Date(
+                    today.getFullYear(),
+                    today.getMonth() - 3,
+                    1
+                );
+
+                return [
+                    startOfQuarter(previousQuarter),
+                    endOfQuarter(previousQuarter)
+                ];
+            }
+
+            case 'this_year':
+                return [
+                    new Date(today.getFullYear(), 0, 1),
+                    new Date(today.getFullYear(), 11, 31)
+                ];
+
+            case 'last_year':
+                return [
+                    new Date(today.getFullYear() - 1, 0, 1),
+                    new Date(today.getFullYear() - 1, 11, 31)
+                ];
+
+            default:
+                return [null, null];
+        }
+    }
+
+    window.orderDeliveryChoosePreset = function (preset, label) {
+        const allRadio =
+            document.getElementById('orderDeliveryTimeAll');
+
+        const customRadio =
+            document.getElementById('orderDeliveryTimeCustom');
+
+        const fromInput =
+            document.getElementById('orderDeliveryDateFrom');
+
+        const toInput =
+            document.getElementById('orderDeliveryDateTo');
+
+        const labelElement =
+            document.getElementById('orderDeliveryQuickTimeLabel');
+
+        state.preset = preset;
+
+        if (labelElement) {
+            labelElement.textContent = label;
+        }
+
+        if (preset === 'all') {
+            allRadio.checked = true;
+            customRadio.checked = false;
+            fromInput.value = '';
+            toInput.value = '';
+        } else {
+            const [from, to] = presetRange(preset);
+
+            allRadio.checked = false;
+            customRadio.checked = true;
+            fromInput.value = toIso(from);
+            toInput.value = toIso(to);
+        }
+
+        setVisualMode('quick');
+        updateSelectedPreset();
+        orderDeliveryCloseTimePopups();
+
+        if (typeof window.applyOrderFilters === 'function') {
+            window.applyOrderFilters();
+        }
+    };
+
+    function monthHtml(monthDate, side) {
+        const year = monthDate.getFullYear();
+        const month = monthDate.getMonth();
+        const firstDay = new Date(year, month, 1);
+        const mondayIndex = (firstDay.getDay() + 6) % 7;
+        const gridStart = addDays(firstDay, -mondayIndex);
+
+        let days = '';
+
+        for (let index = 0; index < 42; index++) {
+            const date = addDays(gridStart, index);
+            const iso = toIso(date);
+
+            const classes = ['orderDelivery-calendar-day'];
+
+            if (date.getMonth() !== month) {
+                classes.push('other-month');
+            }
+
+            if (isBetween(date, state.draftFrom, state.draftTo)) {
+                classes.push('in-range');
+            }
+
+            if (sameDate(date, state.draftFrom)) {
+                classes.push('range-start');
+            }
+
+            if (sameDate(date, state.draftTo)) {
+                classes.push('range-end');
+            }
+
+            days += `
+                <button
+                    type="button"
+                    class="${classes.join(' ')}"
+                    data-date="${iso}"
+                    onclick="orderDeliveryCalendarPickDate('${iso}')"
+                >
+                    ${date.getDate()}
+                </button>
+            `;
+        }
+
+        const previousButton = side === 'left'
+            ? `
+                <button
+                    type="button"
+                    class="orderDelivery-calendar-nav"
+                    onclick="orderDeliveryCalendarMoveMonth(-1)"
+                    aria-label="Tháng trước"
+                >
+                    ‹
+                </button>
+            `
+            : '<span></span>';
+
+        const nextButton = side === 'right'
+            ? `
+                <button
+                    type="button"
+                    class="orderDelivery-calendar-nav"
+                    onclick="orderDeliveryCalendarMoveMonth(1)"
+                    aria-label="Tháng sau"
+                >
+                    ›
+                </button>
+            `
+            : '<span></span>';
+
+        return `
+            <div class="orderDelivery-calendar-header">
+                ${previousButton}
+
+                <strong>
+                    ${monthNames[month]} ${year}
+                </strong>
+
+                ${nextButton}
+            </div>
+
+            <div class="orderDelivery-calendar-weekdays">
+                ${weekNames.map(name => `<span>${name}</span>`).join('')}
+            </div>
+
+            <div class="orderDelivery-calendar-days">
+                ${days}
+            </div>
+        `;
+    }
+
+    window.orderDeliveryRenderCalendars = function () {
+        if (!state.visibleMonth) {
+            const today = new Date();
+
+            state.visibleMonth = new Date(
+                today.getFullYear(),
+                today.getMonth(),
+                1
+            );
+        }
+
+        const leftMonth = state.visibleMonth;
+        const rightMonth = new Date(
+            leftMonth.getFullYear(),
+            leftMonth.getMonth() + 1,
+            1
+        );
+
+        const left =
+            document.getElementById('orderDeliveryCalendarMonthLeft');
+
+        const right =
+            document.getElementById('orderDeliveryCalendarMonthRight');
+
+        if (left) left.innerHTML = monthHtml(leftMonth, 'left');
+        if (right) right.innerHTML = monthHtml(rightMonth, 'right');
+
+        const fromText =
+            document.getElementById('orderDeliveryCalendarFromText');
+
+        const toText =
+            document.getElementById('orderDeliveryCalendarToText');
+
+        const applyButton =
+            document.getElementById('orderDeliveryCalendarApplyButton');
+
+        if (fromText) {
+            fromText.textContent = toDisplay(state.draftFrom);
+        }
+
+        if (toText) {
+            toText.textContent = toDisplay(state.draftTo);
+        }
+
+        if (applyButton) {
+            applyButton.disabled = !state.draftFrom || !state.draftTo;
+        }
+    };
+
+    window.orderDeliveryCalendarMoveMonth = function (amount) {
+        state.visibleMonth = new Date(
+            state.visibleMonth.getFullYear(),
+            state.visibleMonth.getMonth() + amount,
+            1
+        );
+
+        orderDeliveryRenderCalendars();
+    };
+
+    window.orderDeliveryCalendarPickDate = function (iso) {
+        const selected = parseIso(iso);
+
+        if (
+            !state.draftFrom ||
+            (state.draftFrom && state.draftTo)
+        ) {
+            state.draftFrom = selected;
+            state.draftTo = null;
+        } else if (
+            selected.getTime() < state.draftFrom.getTime()
+        ) {
+            state.draftTo = state.draftFrom;
+            state.draftFrom = selected;
+        } else {
+            state.draftTo = selected;
+        }
+
+        orderDeliveryRenderCalendars();
+    };
+
+    window.orderDeliveryCalendarChooseToday = function () {
+        const today = normalizeDate(new Date());
+
+        state.draftFrom = today;
+        state.draftTo = today;
+        state.visibleMonth = new Date(
+            today.getFullYear(),
+            today.getMonth(),
+            1
+        );
+
+        orderDeliveryRenderCalendars();
+    };
+
+    window.orderDeliveryApplyCustomCalendar = function () {
+        if (!state.draftFrom || !state.draftTo) {
+            return;
+        }
+
+        const allRadio =
+            document.getElementById('orderDeliveryTimeAll');
+
+        const customRadio =
+            document.getElementById('orderDeliveryTimeCustom');
+
+        const fromInput =
+            document.getElementById('orderDeliveryDateFrom');
+
+        const toInput =
+            document.getElementById('orderDeliveryDateTo');
+
+        allRadio.checked = false;
+        customRadio.checked = true;
+        fromInput.value = toIso(state.draftFrom);
+        toInput.value = toIso(state.draftTo);
+
+        state.preset = 'custom';
+
+
+        /*
+         * Người dùng đã nhấn Áp dụng:
+         * xác nhận trạng thái Tùy chỉnh, không hoàn tác khi đóng.
+         */
+        state.previousTimeMode = null;
+        state.previousDateFrom = '';
+        state.previousDateTo = '';
+
+        setVisualMode('custom');
+        orderDeliveryCloseTimePopups();
+
+        if (typeof window.applyOrderFilters === 'function') {
+            window.applyOrderFilters();
+        }
+    };
+
+    document.addEventListener('click', event => {
+        const quickPopup =
+            document.getElementById('orderDeliveryQuickTimePopup');
+
+        const calendarPopup =
+            document.getElementById('orderDeliveryCustomCalendarPopup');
+
+        const quickButton =
+            document.getElementById('orderDeliveryQuickTimeButton');
+
+        const customButton =
+            document.getElementById('orderDeliveryCustomTimeButton');
+
+        if (
+            !quickPopup?.contains(event.target) &&
+            !calendarPopup?.contains(event.target) &&
+            !quickButton?.contains(event.target) &&
+            !customButton?.contains(event.target)
+        ) {
+            orderDeliveryCloseTimePopups();
+        }
+    });
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+            orderDeliveryCloseTimePopups();
+        }
+    });
+
+    window.addEventListener('resize', orderDeliveryCloseTimePopups);
+    window.addEventListener('scroll', orderDeliveryCloseTimePopups, true);
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const isCustom =
+            document.getElementById('orderDeliveryTimeCustom')?.checked;
+
+        state.preset = isCustom ? 'custom' : 'all';
+        setVisualMode(isCustom ? 'custom' : 'quick');
+        updateSelectedPreset();
+    });
+})();
+</script>
+<!-- APPLE_ORDER_DELIVERY_TIME_END -->
+
 @endsection
  

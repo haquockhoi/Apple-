@@ -395,3 +395,82 @@ require __DIR__.'/auth.php';
 Route::post('/locale/{locale}', [\App\Http\Controllers\LocaleController::class, 'switch'])
     ->where('locale', 'vi|en')
     ->name('locale.switch');
+
+// =========================================================
+// APPLE_ACCOUNT_SECURITY_ROUTES
+// =========================================================
+
+Route::middleware('auth')->group(function () {
+    Route::get(
+        '/account/two-factor-challenge',
+        [\App\Http\Controllers\Auth\AccountTwoFactorChallengeController::class, 'show']
+    )->name('account.two-factor.challenge');
+
+    Route::post(
+        '/account/two-factor-challenge',
+        [\App\Http\Controllers\Auth\AccountTwoFactorChallengeController::class, 'verify']
+    )->name('account.two-factor.verify');
+});
+
+Route::middleware([
+    'auth',
+    'admin',
+    \App\Http\Middleware\EnsureTwoFactorVerified::class
+])->group(function () {
+
+    Route::get(
+        '/admin/account',
+        [\App\Http\Controllers\Admin\AccountController::class, 'index']
+    )->name('admin.account.index');
+
+    Route::patch(
+        '/admin/account/profile',
+        [\App\Http\Controllers\Admin\AccountController::class, 'updateProfile']
+    )->name('admin.account.profile');
+
+    Route::put(
+        '/admin/account/password',
+        [\App\Http\Controllers\Admin\AccountController::class, 'changePassword']
+    )->name('admin.account.password');
+
+    Route::post(
+        '/admin/account/two-factor/prepare',
+        [\App\Http\Controllers\Admin\AccountController::class, 'prepareTwoFactor']
+    )->name('admin.account.two-factor.prepare');
+
+    Route::post(
+        '/admin/account/two-factor/enable',
+        [\App\Http\Controllers\Admin\AccountController::class, 'enableTwoFactor']
+    )->name('admin.account.two-factor.enable');
+
+    Route::delete(
+        '/admin/account/two-factor/disable',
+        [\App\Http\Controllers\Admin\AccountController::class, 'disableTwoFactor']
+    )->name('admin.account.two-factor.disable');
+
+    Route::get(
+        '/admin/account/addresses/provinces',
+        [\App\Http\Controllers\Admin\AccountAddressController::class, 'provinces']
+    )->name('admin.account.addresses.provinces');
+
+    Route::get(
+        '/admin/account/addresses/wards',
+        [\App\Http\Controllers\Admin\AccountAddressController::class, 'wards']
+    )->name('admin.account.addresses.wards');
+
+    Route::post(
+        '/admin/account/sessions/{session}/confirm',
+        [\App\Http\Controllers\Admin\AccountController::class, 'confirmSession']
+    )->name('admin.account.sessions.confirm');
+
+    Route::delete(
+        '/admin/account/sessions/{session}',
+        [\App\Http\Controllers\Admin\AccountController::class, 'revokeSession']
+    )->name('admin.account.sessions.revoke');
+
+    Route::delete(
+        '/admin/account/sessions',
+        [\App\Http\Controllers\Admin\AccountController::class, 'revokeOtherSessions']
+    )->name('admin.account.sessions.revoke-others');
+});
+

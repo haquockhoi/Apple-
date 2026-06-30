@@ -35,11 +35,17 @@ class User extends Authenticatable
         'address',
         'city_id',
         'ward_id',
+        // APPLE_ACCOUNT_SECURITY_FIELDS
+        'profile_note',
+        'account_province_code',
+        'account_ward_code',
     ];
 
     protected $hidden = [
         'password',
         'remember_token',
+        'two_factor_secret',
+        'two_factor_recovery_codes',
     ];
 
     public function isAdmin(): bool
@@ -82,6 +88,9 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'birthday' => 'date',
+            'two_factor_enabled' => 'boolean',
+            'two_factor_confirmed_at' => 'datetime',
         ];
     }
 }
