@@ -79,8 +79,8 @@
                                 </div>
                             </div>
 
-                            <a href="{{ route('profile.edit') }}" class="kiot-dropdown-item">
-                                Hồ sơ tài khoản
+                            <a class="kiot-dropdown-item" href="{{ url('/profile') }}">
+                                Hồ sơ cửa hàng
                             </a>
 
                             <form method="POST" action="{{ route('logout') }}">
@@ -122,7 +122,7 @@
                                         Nhà cung cấp
                                     </div>
 
-                                    <a href="{{ route('admin.reports.suppliers') }}" class="kiot-mega-item">
+                                    <a href="{{ url('/admin/suppliers') }}" class="kiot-mega-item">
                                         Nhà cung cấp
                                     </a>
 
@@ -2289,5 +2289,468 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
     @include('partials.language-switcher')
+
+<!-- APPLE_ACCOUNT_HEADER_LINK_START -->
+<style>
+    /*
+     * Hàng thông tin tài khoản nằm đầu menu avatar.
+     * JavaScript sẽ tự nhận diện hàng chứa tên và email người đăng nhập.
+     */
+    .apple-account-header-link {
+        position: relative !important;
+        cursor: pointer !important;
+        padding-right: 42px !important;
+        transition: background-color .15s ease !important;
+        box-sizing: border-box !important;
+    }
+
+    .apple-account-header-link:hover {
+        background: #f5f7fa !important;
+    }
+
+    .apple-account-header-link::after {
+        content: "›";
+        position: absolute;
+        right: 17px;
+        top: 50%;
+        transform: translateY(-52%);
+        color: #64748b;
+        font-size: 25px;
+        font-family: Arial, sans-serif;
+        font-weight: 400;
+        line-height: 1;
+    }
+
+    .apple-account-header-link:hover::after {
+        color: #9333ea;
+    }
+
+    .apple-account-header-link:focus {
+        outline: 2px solid rgba(147, 51, 234, .22);
+        outline-offset: -2px;
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const accountUrl = @json(route('admin.account.index'));
+    const accountEmail = @json(auth()->user()->email ?? '');
+    const accountName = @json(
+        auth()->user()->name
+        ?? auth()->user()->username
+        ?? ''
+    );
+
+    function cleanText(value) {
+        return String(value || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function isVisible(element) {
+        if (!element) return false;
+
+        const style = window.getComputedStyle(element);
+        const rect = element.getBoundingClientRect();
+
+        return style.display !== 'none'
+            && style.visibility !== 'hidden'
+            && rect.width > 0
+            && rect.height > 0;
+    }
+
+    function findAccountHeader() {
+        if (!accountEmail) return null;
+
+        const emailElements = Array.from(
+            document.querySelectorAll('body *')
+        ).filter(function (element) {
+            return element.children.length === 0
+                && cleanText(element.textContent) === cleanText(accountEmail)
+                && isVisible(element);
+        });
+
+        for (const emailElement of emailElements) {
+            let element = emailElement;
+
+            /*
+             * Đi ngược lên các thẻ cha để tìm khối có:
+             * - email;
+             * - tên người dùng;
+             * - chiều cao giống hàng đầu menu avatar.
+             */
+            for (let level = 0; level < 7 && element; level++) {
+                const rect = element.getBoundingClientRect();
+                const text = cleanText(element.textContent);
+
+                const containsEmail = text.includes(cleanText(accountEmail));
+                const containsName =
+                    !accountName || text.includes(cleanText(accountName));
+
+                const validSize =
+                    rect.width >= 190 &&
+                    rect.width <= 500 &&
+                    rect.height >= 48 &&
+                    rect.height <= 125;
+
+                if (
+                    containsEmail &&
+                    containsName &&
+                    validSize &&
+                    isVisible(element)
+                ) {
+                    return element;
+                }
+
+                element = element.parentElement;
+            }
+        }
+
+        return null;
+    }
+
+    function enhanceAccountHeader() {
+        const header = findAccountHeader();
+
+        if (!header || header.dataset.appleAccountHeaderReady === '1') {
+            return;
+        }
+
+        header.dataset.appleAccountHeaderReady = '1';
+        header.classList.add('apple-account-header-link');
+        header.setAttribute('role', 'link');
+        header.setAttribute('tabindex', '0');
+        header.setAttribute(
+            'aria-label',
+            'Mở trang quản lý tài khoản'
+        );
+
+        header.addEventListener('click', function (event) {
+            /*
+             * Không chặn nếu người dùng bấm vào liên kết hoặc nút con
+             * đã có chức năng riêng.
+             */
+            const interactive = event.target.closest(
+                'a, button, input, select, textarea'
+            );
+
+            if (interactive && interactive !== header) {
+                return;
+            }
+
+            window.location.href = accountUrl;
+        });
+
+        header.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                window.location.href = accountUrl;
+            }
+        });
+    }
+
+    enhanceAccountHeader();
+
+    /*
+     * Menu avatar thường chỉ xuất hiện sau khi bấm.
+     * Theo dõi giao diện để sửa ngay khi menu được mở.
+     */
+    const observer = new MutationObserver(function () {
+        enhanceAccountHeader();
+    });
+
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['class', 'style']
+    });
+
+    document.addEventListener('click', function () {
+        window.setTimeout(enhanceAccountHeader, 20);
+        window.setTimeout(enhanceAccountHeader, 150);
+    });
+});
+</script>
+<!-- APPLE_ACCOUNT_HEADER_LINK_END -->
+
+
+<!-- CUTE_NOTICE_V3_BEGIN -->
+<style>
+#appleCuteNotice[hidden]{display:none!important}
+#appleCuteNotice{
+    position:fixed;inset:0;z-index:999999;
+    display:grid;place-items:center;padding:20px
+}
+.apple-cute-backdrop{
+    position:absolute;inset:0;
+    background:rgba(25,27,38,.52);
+    backdrop-filter:blur(4px);
+    -webkit-backdrop-filter:blur(4px)
+}
+.apple-cute-card{
+    position:relative;width:min(430px,calc(100vw - 32px));
+    overflow:hidden;border-radius:22px;background:#fff;
+    box-shadow:0 28px 90px rgba(20,18,35,.34);
+    border:1px solid rgba(155,81,224,.14);
+    transform:translateY(16px) scale(.96);opacity:0;
+    transition:.24s ease
+}
+#appleCuteNotice.is-open .apple-cute-card{
+    transform:translateY(0) scale(1);opacity:1
+}
+.apple-cute-head{
+    min-height:155px;display:grid;place-items:center;
+    background:linear-gradient(135deg,#f6e9ff,#efe0ff 55%,#fff7fc);
+    position:relative;overflow:hidden
+}
+.apple-cute-head:before,.apple-cute-head:after{
+    content:"";position:absolute;border-radius:999px
+}
+.apple-cute-head:before{
+    width:130px;height:130px;left:-55px;top:-58px;
+    background:rgba(255,190,75,.20)
+}
+.apple-cute-head:after{
+    width:120px;height:120px;right:-42px;bottom:-58px;
+    background:rgba(85,190,255,.18)
+}
+.apple-cute-icon{
+    width:78px;height:78px;border-radius:24px;
+    display:grid;place-items:center;color:#fff;
+    font-size:40px;font-weight:900;
+    background:linear-gradient(145deg,#b267eb,#8740c9);
+    box-shadow:0 15px 30px rgba(135,64,201,.30);
+    transform:rotate(-4deg)
+}
+.apple-cute-spark{
+    position:absolute;color:#f5b82e;font-size:25px;
+    animation:appleCuteSpark 1.6s ease-in-out infinite
+}
+.apple-cute-spark.s1{transform:translate(-62px,-43px)}
+.apple-cute-spark.s2{transform:translate(62px,-34px);animation-delay:.35s}
+.apple-cute-spark.s3{transform:translate(59px,43px);color:#59b9f6;animation-delay:.7s}
+@keyframes appleCuteSpark{
+    0%,100%{opacity:.55;scale:.82}
+    50%{opacity:1;scale:1.18}
+}
+.apple-cute-close{
+    position:absolute;right:13px;top:12px;z-index:3;
+    width:36px;height:36px;border:0;border-radius:50%;
+    background:rgba(255,255,255,.82);font-size:23px;
+    color:#565d6d;cursor:pointer
+}
+.apple-cute-body{padding:27px 30px 29px;text-align:center}
+.apple-cute-title{
+    margin:0;color:#202739;font-size:22px;font-weight:800
+}
+.apple-cute-message{
+    margin:10px auto 0;max-width:345px;
+    color:#6d7588;font-size:15px;line-height:1.55
+}
+.apple-cute-button{
+    width:100%;min-height:47px;margin-top:22px;
+    border:0;border-radius:13px;color:#fff;
+    font-size:15px;font-weight:800;cursor:pointer;
+    background:linear-gradient(135deg,#a457df,#8135c3);
+    box-shadow:0 11px 24px rgba(129,53,195,.25)
+}
+.apple-cute-button:hover{transform:translateY(-1px)}
+body.apple-cute-open{overflow:hidden}
+</style>
+
+<div id="appleCuteNotice" hidden aria-hidden="true">
+    <div class="apple-cute-backdrop" data-apple-cute-close></div>
+
+    <section class="apple-cute-card"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="appleCuteTitle"
+             aria-describedby="appleCuteMessage">
+        <button type="button"
+                class="apple-cute-close"
+                aria-label="Đóng"
+                data-apple-cute-close>×</button>
+
+        <div class="apple-cute-head">
+            <span class="apple-cute-spark s1">✦</span>
+            <span class="apple-cute-spark s2">✦</span>
+            <span class="apple-cute-spark s3">✦</span>
+            <div class="apple-cute-icon">✓</div>
+        </div>
+
+        <div class="apple-cute-body">
+            <h3 class="apple-cute-title" id="appleCuteTitle">
+                Gửi góp ý thành công
+            </h3>
+
+            <p class="apple-cute-message" id="appleCuteMessage">
+                Cảm ơn anh đã góp ý. Ý kiến của anh đã được ghi nhận.
+            </p>
+
+            <button type="button"
+                    class="apple-cute-button"
+                    data-apple-cute-close>
+                Tuyệt vời ✨
+            </button>
+        </div>
+    </section>
+</div>
+
+<script>
+(function () {
+    const root = document.getElementById('appleCuteNotice');
+    if (!root) return;
+
+    const titleNode = document.getElementById('appleCuteTitle');
+    const messageNode = document.getElementById('appleCuteMessage');
+
+    let lastMessage = '';
+    let lastShownAt = 0;
+
+    function normalize(value) {
+        return String(value || '')
+            .replace(/\s+/g, ' ')
+            .replace(/^[✓✔☑✅•\-\s]+/, '')
+            .trim();
+    }
+
+    function openCuteNotice(message, title) {
+        const cleanMessage = normalize(message);
+        const now = Date.now();
+
+        if (!cleanMessage) return;
+        if (cleanMessage === lastMessage && now - lastShownAt < 1200) return;
+
+        lastMessage = cleanMessage;
+        lastShownAt = now;
+
+        titleNode.textContent = title || 'Gửi góp ý thành công';
+        messageNode.textContent = cleanMessage;
+
+        root.hidden = false;
+        root.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('apple-cute-open');
+
+        requestAnimationFrame(function () {
+            root.classList.add('is-open');
+        });
+    }
+
+    function closeCuteNotice() {
+        root.classList.remove('is-open');
+        root.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('apple-cute-open');
+
+        setTimeout(function () {
+            root.hidden = true;
+        }, 230);
+    }
+
+    window.showCuteNotice = function (message, options) {
+        options = options || {};
+        openCuteNotice(message, options.title || '');
+    };
+
+    root.querySelectorAll('[data-apple-cute-close]').forEach(function (node) {
+        node.addEventListener('click', closeCuteNotice);
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !root.hidden) {
+            closeCuteNotice();
+        }
+    });
+
+    function isVisible(element) {
+        if (!(element instanceof HTMLElement)) return false;
+
+        const style = window.getComputedStyle(element);
+
+        return style.display !== 'none'
+            && style.visibility !== 'hidden'
+            && style.opacity !== '0'
+            && element.getClientRects().length > 0;
+    }
+
+    function isFeedbackSuccess(text) {
+        const value = normalize(text).toLowerCase();
+
+        return value.includes('đã gửi góp ý')
+            || value.includes('gửi góp ý thành công')
+            || value.includes('cảm ơn bạn');
+    }
+
+    function convertElement(element) {
+        if (!(element instanceof HTMLElement)) return;
+        if (element.closest('#appleCuteNotice')) return;
+        if (!isVisible(element)) return;
+
+        const text = normalize(element.textContent);
+
+        if (!text || text.length > 180 || !isFeedbackSuccess(text)) return;
+
+        element.style.setProperty('display', 'none', 'important');
+        element.style.setProperty('visibility', 'hidden', 'important');
+        element.setAttribute('aria-hidden', 'true');
+
+        openCuteNotice(text, 'Gửi góp ý thành công');
+    }
+
+    function scan(rootNode) {
+        if (!(rootNode instanceof HTMLElement)) return;
+
+        convertElement(rootNode);
+
+        rootNode.querySelectorAll(
+            '.toast,.toast-message,.notification,.alert,.snackbar,' +
+            '[role="alert"],[role="status"],[class*="toast"],' +
+            '[class*="notification"],[class*="message"]'
+        ).forEach(convertElement);
+    }
+
+    function scanPage() {
+        document.querySelectorAll(
+            '.toast,.toast-message,.notification,.alert,.snackbar,' +
+            '[role="alert"],[role="status"],[class*="toast"],' +
+            '[class*="notification"],[class*="message"],' +
+            'body > div,body > aside,body > section'
+        ).forEach(convertElement);
+    }
+
+    const observer = new MutationObserver(function (mutations) {
+        mutations.forEach(function (mutation) {
+            mutation.addedNodes.forEach(function (node) {
+                if (node instanceof HTMLElement) scan(node);
+                if (node instanceof Text && node.parentElement) {
+                    convertElement(node.parentElement);
+                }
+            });
+
+            if (mutation.target instanceof HTMLElement) {
+                convertElement(mutation.target);
+            }
+        });
+    });
+
+    function start() {
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true,
+            characterData: true,
+            attributes: true,
+            attributeFilter: ['class','style','hidden','aria-hidden']
+        });
+
+        scanPage();
+        window.setInterval(scanPage, 650);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', start, { once: true });
+    } else {
+        start();
+    }
+})();
+</script>
+<!-- CUTE_NOTICE_V3_END -->
 </body>
 </html>
