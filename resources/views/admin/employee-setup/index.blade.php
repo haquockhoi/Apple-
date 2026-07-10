@@ -132,77 +132,7 @@
     </div>
 </div>
 
-<style>
-    .emp-setup-page { width: 100%; margin: 0; }
-
-    /* Full màn riêng trang Thiết lập nhân viên (giống KiotViet) */
-    body:has(.emp-setup-page) .kiot-topbar,
-    body:has(.emp-setup-page) .kiot-navbar,
-    main.kiot-admin-main:has(.emp-setup-page) {
-        max-width: none !important;
-        padding-left: 16px !important;
-        padding-right: 16px !important;
-    }
-    .emp-setup-head { margin-bottom: 10px; }
-    .emp-setup-head h1 { margin: 0; font-size: 20px; font-weight: 800; color: #0f172a; }
-
-    .emp-setup-layout {
-        display: grid;
-        grid-template-columns: 220px minmax(0, 1fr);
-        background: #fff;
-        border: 1px solid var(--kiot-border, #d6e1ef);
-        border-radius: 8px;
-        overflow: hidden;
-        min-height: calc(100vh - 190px);
-    }
-
-    .emp-setup-sidebar { border-right: 1px solid #eef2f7; padding: 16px 0; }
-    .emp-side-group { padding: 0 18px; margin: 16px 0 4px; color: #94a3b8; font-size: 13px; font-weight: 700; }
-    .emp-side-group:first-child { margin-top: 0; }
-    .emp-side-item {
-        display: flex; align-items: center; gap: 11px;
-        height: 44px; padding: 0 18px;
-        color: #334155; font-size: 14px; font-weight: 600;
-        text-decoration: none; cursor: pointer;
-    }
-    .emp-side-item:hover { background: #f8fafc; }
-    .emp-side-item.active { background: var(--app-primary-soft); color: var(--app-primary); }
-    .emp-side-ic { width: 18px; height: 18px; flex-shrink: 0; color: #94a3b8; display: inline-flex; }
-    .emp-side-item.active .emp-side-ic { color: var(--app-primary); }
-
-    .emp-setup-main { padding: 22px 26px; }
-    .emp-main-title { margin: 0 0 4px; font-size: 16px; font-weight: 800; color: #0f172a; }
-    .emp-main-sub { margin: 0 0 16px; font-size: 13px; color: #64748b; }
-
-    .emp-card {
-        display: flex; align-items: center; justify-content: space-between; gap: 16px;
-        padding: 16px 4px; border-bottom: 1px solid #f1f5f9;
-    }
-    .emp-card:last-child { border-bottom: none; }
-    .emp-card-left { display: flex; align-items: flex-start; gap: 14px; }
-    .emp-check {
-        width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; flex-shrink: 0;
-        border: 1.5px solid #cbd5e1; color: #cbd5e1;
-        display: inline-flex; align-items: center; justify-content: center;
-        font-size: 12px; font-weight: 900;
-    }
-    .emp-check.done { border-color: #22c55e; color: #22c55e; }
-    .emp-card-text h3 { margin: 0; font-size: 15px; font-weight: 700; color: #0f172a; }
-    .emp-card-text p { margin: 4px 0 0; font-size: 13px; color: #64748b; }
-    .emp-card-text p a { color: var(--app-primary); font-weight: 600; }
-    .emp-card-btn {
-        height: 38px; padding: 0 18px; flex-shrink: 0;
-        border: 1px solid var(--app-primary); border-radius: 7px;
-        background: #fff; color: var(--app-primary);
-        font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
-    .emp-card-btn:hover { background: var(--app-primary-soft); }
-
-    @media (max-width: 900px) {
-        .emp-setup-layout { grid-template-columns: 1fr; }
-        .emp-setup-sidebar { border-right: none; border-bottom: 1px solid #eef2f7; }
-    }
-</style>
+<link rel="stylesheet" href="{{ asset('assets/admin/employee-setup/index-style-1.css') }}?v=1">
 
 {{-- ===== Modal: Thêm nhân viên ===== --}}
 <div id="empStaffModal" class="emp-modal">
@@ -273,65 +203,7 @@
     </div>
 </template>
 
-<style>
-    .emp-modal { position: fixed; inset: 0; z-index: 100000; display: none; align-items: center; justify-content: center; padding: 20px; }
-    .emp-modal.open { display: flex; }
-    .emp-modal-backdrop { position: absolute; inset: 0; background: rgba(15,23,42,.55); }
-    .emp-modal-dialog { position: relative; z-index: 1; width: min(640px, calc(100vw - 32px)); max-height: calc(100vh - 80px); background: #fff; border-radius: 12px; box-shadow: 0 24px 60px rgba(15,23,42,.3); display: flex; flex-direction: column; overflow: hidden; }
-    .emp-modal-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid #e2e8f0; }
-    .emp-modal-head h3 { margin: 0; font-size: 18px; font-weight: 800; color: #0f172a; }
-    .emp-modal-x { width: 30px; height: 30px; border: none; background: transparent; font-size: 24px; line-height: 1; color: #94a3b8; cursor: pointer; border-radius: 6px; }
-    .emp-modal-x:hover { background: #f1f5f9; }
-    .emp-modal-body { padding: 18px 20px; overflow-y: auto; }
-    .emp-modal-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 13px 20px; border-top: 1px solid #e2e8f0; background: #f8fafc; }
-
-    .emp-staff-block { border: 1px solid #e8eef5; border-radius: 10px; padding: 16px; margin-bottom: 14px; }
-    .emp-staff-block-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .emp-staff-block-title { font-size: 15px; font-weight: 700; color: #0f172a; }
-    .emp-staff-del { width: 30px; height: 30px; border: none; background: transparent; color: #94a3b8; cursor: pointer; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; }
-    .emp-staff-del:hover { background: #fef2f2; color: #dc2626; }
-    .emp-staff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px; }
-    .emp-field { display: flex; flex-direction: column; gap: 6px; }
-    .emp-field label { font-size: 13px; color: #64748b; font-weight: 600; }
-    .emp-field input, .emp-field select { height: 38px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; color: #0f172a; background: #fff; outline: none; }
-    .emp-field input:focus, .emp-field select:focus { border-color: var(--app-primary); box-shadow: 0 0 0 1px var(--app-primary); }
-
-    .emp-staff-add { display: inline-flex; align-items: center; gap: 6px; border: none; background: transparent; color: var(--app-primary); font-size: 14px; font-weight: 600; cursor: pointer; padding: 4px 0; }
-    .emp-staff-add span { font-size: 18px; line-height: 1; }
-
-    .emp-btn-cancel { height: 38px; padding: 0 18px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #334155; font-size: 14px; font-weight: 700; cursor: pointer; }
-    .emp-btn-cancel:hover { background: #f1f5f9; }
-    .emp-btn-save { height: 38px; padding: 0 22px; border: 1px solid var(--app-primary); border-radius: 8px; background: var(--app-primary); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
-    .emp-btn-save:hover { background: var(--app-primary-dark); }
-    .emp-btn-save:disabled { opacity: .6; cursor: not-allowed; }
-
-    /* ====== Dropdown tài khoản custom (PHẦN BỊ THIẾU) ====== */
-    .emp-account-dd { position: relative; }
-    .emp-account-control { height: 38px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 7px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; color: #0f172a; background: #fff; cursor: pointer; }
-    .emp-account-control.placeholder .emp-account-text { color: #94a3b8; }
-    .emp-account-dd.open .emp-account-control { border-color: var(--app-primary); box-shadow: 0 0 0 1px var(--app-primary); }
-    .emp-account-caret { color: #94a3b8; font-size: 12px; }
-    .emp-account-panel { position: absolute; left: 0; right: 0; top: calc(100% + 6px); background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: 0 16px 40px rgba(15,23,42,.16); z-index: 50; display: none; overflow: hidden; }
-    .emp-account-dd.open .emp-account-panel { display: block; }
-    .emp-account-search { padding: 10px; border-bottom: 1px solid #f1f5f9; }
-    .emp-account-search input { width: 100%; height: 34px; padding: 0 12px; border: 1px solid #e2e8f0; border-radius: 7px; font-size: 14px; outline: none; }
-    .emp-account-search input:focus { border-color: var(--app-primary); }
-    .emp-account-list { max-height: 220px; overflow-y: auto; }
-    .emp-account-item { padding: 10px 14px; cursor: pointer; }
-    .emp-account-item:hover { background: #f8fafc; }
-    .emp-account-item.is-default { color: #64748b; background: var(--app-primary-soft); }
-    .emp-account-name { font-size: 14px; font-weight: 700; color: #0f172a; }
-    .emp-account-sub { font-size: 13px; color: #64748b; margin-top: 2px; }
-    .emp-account-add { padding: 12px 14px; border-top: 1px solid #f1f5f9; color: var(--app-primary); font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; }
-    .emp-account-add:hover { background: #f8fafc; }
-    .emp-account-add span { font-size: 17px; line-height: 1; }
-
-    /* Cho dropdown xổ ra không bị cắt trong modal Thêm nhân viên */
-    #empStaffModal .emp-modal-dialog,
-    #empStaffModal .emp-modal-body { overflow: visible; }
-    #empStaffModal .emp-modal-head { border-radius: 12px 12px 0 0; }
-    #empStaffModal .emp-modal-foot { border-radius: 0 0 12px 12px; }
-</style>
+<link rel="stylesheet" href="{{ asset('assets/admin/employee-setup/index-style-2.css') }}?v=2">
 
 <script>
 (function () {
@@ -524,18 +396,7 @@
     </div>
 </div>
 
-<style>
-    .emp-acc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .emp-pass-wrap { position: relative; }
-    .emp-pass-wrap input { width: 100%; padding-right: 38px; }
-    .emp-pass-eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: none; background: transparent; cursor: pointer; color: #94a3b8; display: inline-flex; }
-    .emp-acc-perm { border: 1px solid #e8eef5; border-radius: 10px; padding: 16px; margin-top: 16px; }
-    .emp-acc-perm-title { font-size: 15px; font-weight: 700; color: #0f172a; }
-    .emp-acc-perm-sub { font-size: 13px; color: #64748b; margin-top: 2px; }
-    .emp-acc-check { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; font-size: 14px; color: #334155; cursor: pointer; }
-    .emp-acc-check input { width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; accent-color: var(--app-primary); }
-    @media (max-width: 760px) { .emp-acc-grid { grid-template-columns: 1fr; } }
-</style>
+<link rel="stylesheet" href="{{ asset('assets/admin/employee-setup/index-style-3.css') }}?v=3">
 
 <script>
 (function () {
@@ -719,26 +580,7 @@
     </tr>
 </template>
 
-<style>
-    .emp-shift-info { font-size: 14px; color: #334155; margin-bottom: 12px; }
-    .emp-shift-info a { color: var(--app-primary); font-weight: 600; }
-    .emp-shift-existing { border: 1px solid #e8eef5; border-radius: 8px; padding: 6px 12px; margin-bottom: 14px; }
-    .emp-shift-exist-row { display: flex; align-items: center; gap: 12px; padding: 7px 0; font-size: 14px; border-bottom: 1px solid #f1f5f9; }
-    .emp-shift-exist-row:last-child { border-bottom: none; }
-    .emp-shift-exist-name { flex: 1; font-weight: 600; color: #0f172a; }
-    .emp-shift-exist-time { color: #64748b; }
-    .emp-shift-exist-total { color: #64748b; width: 48px; text-align: right; }
-    .emp-shift-table { width: 100%; border-collapse: collapse; }
-    .emp-shift-table th { text-align: left; font-size: 13px; font-weight: 600; color: #64748b; padding: 0 8px 8px; }
-    .emp-shift-table td { padding: 4px 8px; vertical-align: middle; }
-    .emp-shift-table input, .emp-shift-table select { width: 100%; height: 38px; padding: 0 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; color: #0f172a; background: #fff; outline: none; }
-    .emp-shift-table input:focus, .emp-shift-table select:focus { border-color: var(--app-primary); box-shadow: 0 0 0 1px var(--app-primary); }
-    .emp-shift-total { font-size: 14px; color: #334155; }
-    .emp-shift-del { width: 30px; height: 30px; border: none; background: transparent; color: #94a3b8; cursor: pointer; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; }
-    .emp-shift-del:hover { background: #fef2f2; color: #dc2626; }
-    .emp-shift-add { display: inline-flex; align-items: center; gap: 6px; border: none; background: transparent; color: var(--app-primary); font-size: 14px; font-weight: 600; cursor: pointer; padding: 10px 0 0; }
-    .emp-shift-add span { font-size: 18px; line-height: 1; }
-</style>
+<link rel="stylesheet" href="{{ asset('assets/admin/employee-setup/index-style-4.css') }}?v=4">
 
 <script>
 (function () {
@@ -921,65 +763,7 @@
     </div>
 </div>
 
-<style>
-    .emp-sched-dialog { width: min(1100px, calc(100vw - 32px)); }
-   .emp-sched-nav { display: flex; align-items: center; justify-content: flex-start; gap: 10px; margin-bottom: 14px; }
-    .emp-sched-navbtn { width: 32px; height: 32px; border: 1px solid #e2e8f0; border-radius: 7px; background: #fff; color: #334155; font-size: 18px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-    .emp-sched-navbtn:hover { background: #f8fafc; }
-    .emp-sched-weekbtn { height: 32px; padding: 0 16px; border: 1px solid #e2e8f0; border-radius: 7px; background: #fff; color: #0f172a; font-size: 14px; font-weight: 600; cursor: pointer; }
-    .emp-sched-weekbtn:hover { background: #f8fafc; }
-    .emp-sched-jump { position: fixed; left: -9999px; top: 0; opacity: 0; width: 1px; height: 1px; }
-
-    .emp-sched-gridwrap { overflow-x: auto; }
-    .emp-sched-table { width: 100%; border-collapse: collapse; min-width: 820px; }
-    .emp-sched-table th { padding: 8px; border: 1px solid #eef2f7; background: #f8fafc; font-size: 13px; font-weight: 700; color: #334155; text-align: center; }
-    .emp-sched-table th.emp-sched-corner { text-align: left; width: 150px; }
-    .emp-sched-dayname { color: #64748b; font-weight: 600; }
-    .emp-sched-daynum { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; border-radius: 999px; margin-left: 2px; }
-    .emp-sched-daynum.today { background: var(--app-primary); color: #fff; }
-    .emp-sched-shift { border: 1px solid #eef2f7; padding: 10px; vertical-align: top; width: 150px; }
-    .emp-sched-shift-name { font-size: 14px; font-weight: 700; color: #0f172a; }
-    .emp-sched-shift-time { font-size: 12px; color: #64748b; margin-top: 2px; }
-    .emp-sched-cell { border: 1px solid #eef2f7; padding: 6px; vertical-align: top; height: 70px; cursor: pointer; }
-    .emp-sched-cell:hover { background: #f8fbff; }
-    .emp-sched-chip { display: inline-flex; align-items: center; gap: 4px; background: var(--app-primary-soft); color: var(--app-primary); border-radius: 6px; padding: 3px 7px; font-size: 13px; font-weight: 600; margin: 0 4px 4px 0; }
-    .emp-sched-chip-x { border: none; background: transparent; color: var(--app-primary); cursor: pointer; font-size: 15px; line-height: 1; padding: 0; }
-    .emp-sched-add-hint { display: none; color: var(--app-primary); font-size: 13px; font-weight: 600; }
-    .emp-sched-cell:hover .emp-sched-add-hint { display: inline; }
-    .emp-sched-empty { text-align: center; color: #94a3b8; padding: 24px; border: 1px solid #eef2f7; }
-
-    .emp-sched-add-sub { font-size: 13px; color: #64748b; margin-top: 3px; }
-    .emp-sched-add-label { font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 10px; }
-    .emp-sched-search input { width: 100%; height: 38px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; outline: none; margin-bottom: 10px; }
-    .emp-sched-search input:focus { border-color: var(--app-primary); }
-    .emp-sched-emplist { max-height: 220px; overflow-y: auto; border: 1px solid #eef2f7; border-radius: 8px; padding: 6px; }
-    .emp-sched-emp { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 6px; cursor: pointer; }
-    .emp-sched-emp:hover { background: #f8fafc; }
-    .emp-sched-emp input { width: 16px; height: 16px; accent-color: var(--app-primary); }
-    .emp-sched-emp-info { display: flex; flex-direction: column; }
-    .emp-sched-emp-name { font-size: 14px; color: #0f172a; }
-    .emp-sched-emp-code { font-size: 12px; color: #94a3b8; }
-    .emp-sched-emp-empty { text-align: center; color: #94a3b8; padding: 16px; font-size: 13px; }
-
-    .emp-sched-repeat-row { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; font-size: 14px; font-weight: 600; color: #0f172a; }
-    .emp-sched-repeat-sub { font-size: 13px; color: #64748b; margin-top: 2px; }
-    .emp-switch { position: relative; display: inline-block; width: 42px; height: 24px; flex-shrink: 0; }
-    .emp-switch input { opacity: 0; width: 0; height: 0; }
-    .emp-switch-slider { position: absolute; inset: 0; background: #cbd5e1; border-radius: 999px; transition: .2s; cursor: pointer; }
-    .emp-switch-slider::before { content: ''; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .2s; }
-    .emp-switch input:checked + .emp-switch-slider { background: var(--app-primary); }
-    .emp-switch input:checked + .emp-switch-slider::before { transform: translateX(18px); }
-
-    .emp-sched-days { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
-    .emp-sched-days button { height: 32px; padding: 0 12px; border: 1px solid #d8e0ea; border-radius: 7px; background: #fff; color: #334155; font-size: 13px; font-weight: 600; cursor: pointer; }
-    .emp-sched-days button.on { background: var(--app-primary); border-color: var(--app-primary); color: #fff; }
-    .emp-sched-allday { color: var(--app-primary); font-size: 13px; font-weight: 600; cursor: pointer; margin-left: 4px; }
-    .emp-sched-end-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
-    .emp-sched-end-row label { font-size: 14px; color: #334155; }
-    .emp-sched-end-row input[type="date"] { height: 36px; padding: 0 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; }
-    .emp-sched-holiday { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
-    .emp-sched-holiday input { width: 16px; height: 16px; accent-color: var(--app-primary); }
-</style>
+<link rel="stylesheet" href="{{ asset('assets/admin/employee-setup/index-style-5.css') }}?v=5">
 
 <script>
 (function () {
@@ -1180,21 +964,7 @@
     </div>
 </div>
 
-<style>
-    .emp-att-option { padding: 14px 0; border-bottom: 1px solid #f1f5f9; }
-    .emp-att-option:last-child { border-bottom: none; }
-    .emp-att-main { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
-    .emp-att-main > input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: var(--app-primary); }
-    .emp-att-title { font-size: 15px; font-weight: 700; color: #0f172a; }
-    .emp-att-desc { font-size: 13px; color: #64748b; margin-top: 3px; }
-    .emp-att-steps { padding-left: 30px; margin-top: 10px; }
-    .emp-att-step { font-size: 13px; color: #475569; margin-bottom: 8px; }
-    .emp-att-step a { color: var(--app-primary); font-weight: 600; }
-    .emp-att-stepno { color: var(--app-primary); font-weight: 700; margin-right: 6px; }
-    .emp-att-subchecks { display: flex; gap: 28px; margin: 6px 0 10px; flex-wrap: wrap; }
-    .emp-att-sub { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #334155; cursor: pointer; }
-    .emp-att-sub input { width: 16px; height: 16px; accent-color: var(--app-primary); }
-</style>
+<link rel="stylesheet" href="{{ asset('assets/admin/employee-setup/index-style-6.css') }}?v=6">
 
 <script>
 (function () {
@@ -1305,25 +1075,7 @@
     </div>
 </div>
 
-<style>
-    .emp-sal-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
-    .emp-sal-hint { font-size: 13px; color: #64748b; }
-    .emp-sal-bulk { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #334155; }
-    .emp-sal-bulk select { height: 34px; padding: 0 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; background: #fff; }
-    .emp-sal-wrap { overflow-x: auto; border: 1px solid #eef2f7; border-radius: 8px; }
-    .emp-sal-table { width: 100%; border-collapse: collapse; min-width: 900px; }
-    .emp-sal-table th { position: sticky; top: 0; background: #f8fafc; padding: 10px 8px; font-size: 13px; font-weight: 700; color: #334155; text-align: right; white-space: nowrap; border-bottom: 1px solid #eef2f7; }
-    .emp-sal-table th:first-child, .emp-sal-table th:nth-child(2) { text-align: left; }
-    .emp-sal-table td { padding: 6px 8px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
-    .emp-sal-sticky { position: sticky; left: 0; background: #fff; z-index: 1; min-width: 160px; }
-    .emp-sal-table th.emp-sal-sticky { z-index: 2; background: #f8fafc; }
-    .emp-sal-name { font-size: 14px; font-weight: 600; color: #0f172a; }
-    .emp-sal-code { font-size: 12px; color: #94a3b8; }
-    .emp-sal-type { width: 100%; height: 36px; padding: 0 8px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 13px; background: #fff; outline: none; }
-    .emp-sal-money { width: 110px; height: 36px; padding: 0 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; text-align: right; outline: none; }
-    .emp-sal-money:focus, .emp-sal-type:focus { border-color: var(--app-primary); box-shadow: 0 0 0 1px var(--app-primary); }
-    .emp-sal-empty { text-align: center; color: #94a3b8; padding: 24px; }
-</style>
+<link rel="stylesheet" href="{{ asset('assets/admin/employee-setup/index-style-7.css') }}?v=7">
 
 <script>
 (function () {
@@ -1425,14 +1177,7 @@
     </div>
 </div>
 
-<style>
-    #empPayrollModal .emp-field { margin-bottom: 16px; }
-    #empPayrollModal select, #empPayrollModal input[type="date"] { width: 100%; height: 40px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; color: #0f172a; background: #fff; outline: none; }
-    #empPayrollModal select:focus, #empPayrollModal input[type="date"]:focus { border-color: var(--app-primary); box-shadow: 0 0 0 1px var(--app-primary); }
-    .emp-pay-lbl { display: flex; align-items: center; gap: 6px; }
-    .emp-pay-info { width: 16px; height: 16px; border-radius: 50%; border: 1px solid #94a3b8; color: #94a3b8; font-size: 11px; font-style: italic; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; cursor: help; }
-    .emp-pay-range { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-</style>
+<link rel="stylesheet" href="{{ asset('assets/admin/employee-setup/index-style-8.css') }}?v=8">
 
 <script>
 (function () {

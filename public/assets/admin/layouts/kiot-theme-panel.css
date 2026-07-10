@@ -1,0 +1,96 @@
+/* Theme topbar giống Kiot */
+.kiot-theme-group {
+    position: relative;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    color: #111827;
+    user-select: none;
+}
+
+.kiot-theme-group button {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    width: auto;
+    height: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #111827;
+}
+
+.kiot-theme-icon {
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.kiot-theme-icon circle {
+    fill: currentColor;
+    stroke: none;
+}
+
+.kiot-theme-popover {
+    position: fixed;
+    z-index: 99999;
+    min-width: 178px;
+    background: #fff;
+    border: 1px solid #dbe5f1;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, .16);
+    padding: 10px;
+    display: none;
+}
+
+.kiot-theme-popover.is-open {
+    display: block;
+}
+
+.kiot-theme-title {
+    font-weight: 700;
+    font-size: 13px;
+    color: #111827;
+    margin-bottom: 8px;
+}
+
+.kiot-theme-options {
+    display: grid;
+    gap: 7px;
+}
+
+.kiot-theme-option {
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    border-radius: 8px;
+    padding: 8px 9px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #334155;
+}
+
+.kiot-theme-option:hover {
+    background: #f8fafc;
+}
+
+.kiot-theme-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    display: inline-block;
+}
+
+.kiot-theme-dot.blue { background: #0070f4; }
+.kiot-theme-dot.green { background: #16a34a; }
+.kiot-theme-dot.red { background: #dc2626; }
+.kiot-theme-dot.dark { background: #111827; }

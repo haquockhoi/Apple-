@@ -1,0 +1,135 @@
+/* Tách từ resources/views/admin/products/index.blade.php */
+
+table { border-collapse: collapse; font-family: Arial, sans-serif; }
+                            th, td { border: 1px solid #999; padding: 6px 10px; mso-number-format:'\@'; }
+                            th { background: #dff3ee; font-weight: bold; }
+                        
+
+    /* ===== Kiot image placeholders + quick category modal polish ===== */
+    .kiot-default-image {
+        width: 100%;
+        height: 100%;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--app-primary-soft);
+        overflow: hidden;
+    }
+
+    .kiot-default-mountain {
+        width: 58%;
+        height: 44%;
+        background: var(--app-primary);
+        clip-path: polygon(0 100%, 35% 36%, 55% 68%, 72% 48%, 100% 100%);
+        position: relative;
+        display: block;
+    }
+
+    .kiot-default-mountain::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        background: var(--app-primary-light);
+        border-radius: 50%;
+        position: absolute;
+        top: -14px;
+        left: 6px;
+    }
+
+    .kiot-detail-image .kiot-default-mountain::before {
+        width: 18px;
+        height: 18px;
+        top: -25px;
+        left: 12px;
+    }
+
+    .image-upload-box {
+        background: #f8fafc !important;
+        border: 1px dashed #cbd5e1 !important;
+    }
+
+    .kiot-upload-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: #64748b;
+        text-align: center;
+    }
+
+    .kiot-upload-placeholder button {
+        height: 34px;
+        padding: 0 16px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background: #ffffff;
+        color: #0f172a;
+        font-weight: 800;
+        cursor: pointer;
+    }
+
+    .kiot-upload-placeholder small {
+        max-width: 95px;
+        line-height: 1.35;
+        font-size: 13px;
+        font-weight: 600;
+        color: #64748b;
+    }
+
+    .image-mini-placeholder,
+    .image-mini-list > div {
+        border: 1px dashed #cbd5e1 !important;
+        border-radius: 8px !important;
+        background: #f8fafc !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    .kiot-mini-image-icon {
+        width: 26px;
+        height: 22px;
+        border-radius: 4px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .kiot-mini-image-icon::before {
+        content: "";
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--app-primary-light);
+        left: 4px;
+        top: 2px;
+    }
+
+    .kiot-mini-image-icon span {
+        position: absolute;
+        left: 1px;
+        right: 1px;
+        bottom: 1px;
+        height: 15px;
+        background: var(--app-primary);
+        clip-path: polygon(0 100%, 35% 45%, 53% 70%, 70% 40%, 100% 100%);
+    }
+
+    .image-mini-add {
+        font-size: 26px !important;
+        color: #0f172a !important;
+        background: #fff !important;
+    }
+
+    .inline-create-link {
+        border: 0;
+        background: transparent;
+        padding: 0;
+        color: var(--app-primary);
+        font-weight: 700;
+        cursor: pointer;
+    }

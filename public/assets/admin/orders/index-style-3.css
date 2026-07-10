@@ -1,0 +1,317 @@
+/* Tách từ resources/views/admin/orders/index.blade.php */
+
+.orderDelivery-kiot-time-filter {
+    position: relative;
+}
+
+.orderDelivery-time-button {
+    width: 100%;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.orderDelivery-time-button > span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.orderDelivery-time-dot {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    display: inline-block;
+    border: 1.5px solid #94a3b8;
+    border-radius: 50%;
+    background: #fff;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.orderDelivery-time-dot.active {
+    border-color: var(--app-primary, #a855c7);
+}
+
+.orderDelivery-time-dot.active::after {
+    content: "";
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    top: 2.5px;
+    left: 2.5px;
+    border-radius: 50%;
+    background: var(--app-primary, #a855c7);
+}
+
+.orderDelivery-calendar-icon {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #334155;
+    flex: 0 0 24px;
+}
+
+.orderDelivery-calendar-icon svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+}
+
+.orderDelivery-time-popup {
+    position: fixed;
+    display: none;
+    z-index: 999999;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow:
+        0 18px 45px rgba(15, 23, 42, .18),
+        0 4px 12px rgba(15, 23, 42, .08);
+    color: #1e293b;
+}
+
+.orderDelivery-time-popup.open {
+    display: block;
+}
+
+/* Bảng chọn nhanh */
+#orderDeliveryQuickTimePopup {
+    width: 710px;
+    max-width: calc(100vw - 24px);
+    padding: 20px 18px 16px;
+}
+
+.orderDelivery-quick-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(100px, .85fr)
+        minmax(105px, .95fr)
+        minmax(150px, 1.35fr)
+        minmax(105px, .95fr)
+        minmax(120px, 1.05fr);
+    gap: 28px;
+}
+
+.orderDelivery-quick-column h4 {
+    margin: 0 0 13px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.orderDelivery-quick-column button {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    min-height: 33px;
+    margin: 0 0 8px;
+    padding: 6px 13px;
+    border: 1px solid #d5dce5;
+    border-radius: 18px;
+    background: #fff;
+    color: #475569;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.orderDelivery-quick-column button:hover {
+    border-color: var(--app-primary, #a855c7);
+    color: var(--app-primary, #a855c7);
+    background: #faf5ff;
+}
+
+.orderDelivery-quick-column button.selected {
+    color: #fff;
+    border-color: var(--app-primary, #a855c7);
+    background: var(--app-primary, #a855c7);
+    font-weight: 700;
+}
+
+/* Lịch hai tháng */
+#orderDeliveryCustomCalendarPopup {
+    width: 610px;
+    max-width: calc(100vw - 24px);
+    overflow: hidden;
+}
+
+.orderDelivery-calendar-summary {
+    padding: 15px 17px 9px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.orderDelivery-calendar-summary strong {
+    color: #1e293b;
+}
+
+.orderDelivery-calendar-months {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    padding: 4px 14px 10px;
+}
+
+.orderDelivery-calendar-month {
+    padding: 0 10px;
+}
+
+.orderDelivery-calendar-month + .orderDelivery-calendar-month {
+    border-left: 1px solid #edf0f4;
+}
+
+.orderDelivery-calendar-header {
+    min-height: 42px;
+    display: grid;
+    grid-template-columns: 34px 1fr 34px;
+    align-items: center;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.orderDelivery-calendar-header strong {
+    text-align: center;
+    font-size: 14px;
+}
+
+.orderDelivery-calendar-nav {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #475569;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.orderDelivery-calendar-nav:hover {
+    background: #f1f5f9;
+}
+
+.orderDelivery-calendar-weekdays,
+.orderDelivery-calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+}
+
+.orderDelivery-calendar-weekdays span {
+    padding: 11px 0 6px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.orderDelivery-calendar-day {
+    width: 34px;
+    height: 34px;
+    justify-self: center;
+    margin: 1px 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #1e293b;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.orderDelivery-calendar-day:hover {
+    background: #f3e8ff;
+    color: var(--app-primary, #a855c7);
+}
+
+.orderDelivery-calendar-day.other-month {
+    color: #a0aec0;
+}
+
+.orderDelivery-calendar-day.in-range {
+    border-radius: 0;
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+.orderDelivery-calendar-day.range-start,
+.orderDelivery-calendar-day.range-end {
+    border-radius: 50%;
+    background: var(--app-primary, #a855c7);
+    color: #fff;
+    font-weight: 700;
+}
+
+.orderDelivery-calendar-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 60px;
+    padding: 10px 16px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.orderDelivery-calendar-today {
+    border: 0;
+    background: transparent;
+    color: var(--app-primary, #a855c7);
+    font: inherit;
+    cursor: pointer;
+}
+
+.orderDelivery-calendar-footer-spacer {
+    flex: 1;
+}
+
+.orderDelivery-calendar-cancel,
+.orderDelivery-calendar-apply {
+    min-height: 38px;
+    padding: 0 16px;
+    border-radius: 7px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.orderDelivery-calendar-cancel {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+}
+
+.orderDelivery-calendar-apply {
+    border: 1px solid var(--app-primary, #a855c7);
+    background: var(--app-primary, #a855c7);
+    color: #fff;
+}
+
+.orderDelivery-calendar-apply:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+@media (max-width: 820px) {
+    #orderDeliveryQuickTimePopup {
+        width: calc(100vw - 20px);
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+
+    .orderDelivery-quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    #orderDeliveryCustomCalendarPopup {
+        width: calc(100vw - 20px);
+        max-height: 75vh;
+        overflow-y: auto;
+    }
+
+    .orderDelivery-calendar-months {
+        grid-template-columns: 1fr;
+    }
+
+    .orderDelivery-calendar-month + .orderDelivery-calendar-month {
+        display: none;
+    }
+}

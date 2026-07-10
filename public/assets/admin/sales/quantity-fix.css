@@ -7,8 +7,8 @@ input[id*="quantity"],
 .sales-page input[type="number"],
 .sale-page input[type="number"],
 table input[type="number"] {
-    width: 86px !important;
-    min-width: 86px !important;
+    width: 76px !important;
+    min-width: 76px !important;
     height: 38px !important;
     padding-left: 10px !important;
     padding-right: 10px !important;

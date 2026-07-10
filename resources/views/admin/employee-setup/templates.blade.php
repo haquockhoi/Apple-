@@ -101,29 +101,7 @@
     </div>
 </div>
 
-<style>
-    .tpl-row { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
-    .tpl-row-label { font-size: 14px; color: #334155; font-weight: 600; white-space: nowrap; }
-    .tpl-name { flex: 1; height: 40px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; outline: none; }
-    .tpl-name:focus { border-color: var(--app-primary); box-shadow: 0 0 0 1px var(--app-primary); }
-    .tpl-sec { border: 1px solid #e8eef5; border-radius: 10px; margin-bottom: 14px; overflow: hidden; }
-    .tpl-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 18px; }
-    .tpl-card-title { font-size: 15px; font-weight: 700; color: #0f172a; }
-    .tpl-card-sub { font-size: 13px; color: #64748b; margin-top: 3px; }
-    .tpl-sec-body { padding: 0 18px 16px; }
-    .tpl-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px; }
-    .emp-field select { height: 38px; padding: 0 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; background: #fff; outline: none; }
-    .tpl-tbl { width: 100%; border-collapse: collapse; }
-    .tpl-tbl th { text-align: left; font-size: 12px; font-weight: 700; color: #64748b; padding: 8px; background: #f8fafc; }
-    .tpl-tbl td { padding: 6px 8px; vertical-align: middle; }
-    .tpl-in, .tpl-tbl select { height: 36px; padding: 0 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; background: #fff; outline: none; width: 100%; }
-    .tpl-in:focus, .tpl-tbl select:focus { border-color: var(--app-primary); box-shadow: 0 0 0 1px var(--app-primary); }
-    .tpl-from { display: flex; align-items: center; gap: 6px; }
-    .tpl-from span { font-size: 13px; color: #94a3b8; white-space: nowrap; }
-    .tpl-addrow { display: inline-block; margin-top: 8px; color: var(--app-primary); font-size: 14px; font-weight: 600; cursor: pointer; }
-    .tpl-delrow { width: 30px; height: 30px; border: none; background: transparent; color: #94a3b8; cursor: pointer; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; }
-    .tpl-delrow:hover { background: #fef2f2; color: #dc2626; }
-</style>
+<link rel="stylesheet" href="{{ asset('assets/split-css/admin/employee-setup/templates.blade-style-1-aec1df09.css') }}?v=1">
 
 <script>
 const TPL_ALLOWANCES = @json($allowances);

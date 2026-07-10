@@ -178,88 +178,7 @@
     </div>
 </div>
 
-<style>
-.ps-page {
-    width:100%;
-    max-width:1360px;
-    margin:0 auto;
-}
-body:has(.ps-page) .kiot-topbar,
-body:has(.ps-page) .kiot-navbar,
-main.kiot-admin-main:has(.ps-page){
-    max-width:none!important;
-    padding-left:150px!important;
-    padding-right:140px!important;
-}
-.ps-title { font-size:18px; font-weight:800; margin:0 0 14px; }
-.ps-layout { display:grid; grid-template-columns:220px minmax(0,1fr); gap:12px; }
-.ps-filter { background:#fff; border-radius:8px; padding:14px; min-height:390px; position:relative; }
-.ps-filter-title { font-weight:800; margin-bottom:10px; }
-.ps-filter-title.mt { margin-top:26px; }
-.ps-filter label { display:block; margin:12px 0; color:#334155; font-size:14px; }
-.ps-filter input { accent-color:#476781; }
-.ps-select { height:36px; border:1px solid #cbd5e1; border-radius:7px; display:flex; align-items:center; justify-content:space-between; padding:0 10px; cursor:pointer; background:#fff; }
-.ps-menu { display:none; position:absolute; left:14px; top:72px; width:198px; background:#fff; border-radius:8px; box-shadow:0 14px 35px rgba(15,23,42,.22); z-index:10; overflow:hidden; }
-.ps-menu.open { display:block; }
-.ps-menu button { width:100%; height:40px; border:0; background:#fff; text-align:left; padding:0 14px; cursor:pointer; }
-.ps-menu button:hover { background:#eef3f8; }
-.ps-toolbar { display:flex; gap:8px; align-items:center; margin-bottom:12px; }
-.ps-spacer { flex:1; }
-.ps-search { position:relative; width:390px; }
-.ps-search > span { position:absolute; left:12px; top:8px; color:#64748b; }
-.ps-search input { width:100%; height:36px; border:1px solid #cbd5e1; border-radius:7px; padding:0 45px 0 36px; }
-.ps-search > button { position:absolute; right:4px; top:4px; height:28px; width:34px; border:0; background:#fff; cursor:pointer; }
-.ps-advanced { display:none; position:absolute; top:42px; left:0; width:390px; padding:14px; background:#fff; border-radius:8px; box-shadow:0 14px 35px rgba(15,23,42,.22); z-index:15; }
-.ps-advanced.open { display:block; }
-.ps-advanced input { margin-bottom:10px; padding:0 12px; }
-.ps-adv-actions { text-align:right; }
-.ps-adv-actions button { height:34px; padding:0 18px; background:#476781; color:#fff; border:0; border-radius:7px; font-weight:700; }
-.ps-btn,.ps-icon { height:36px; border:1px solid #cbd5e1; border-radius:7px; background:#fff; padding:0 14px; font-weight:700; color:#334155; text-decoration:none; display:inline-flex; align-items:center; cursor:pointer; }
-.ps-btn.primary-soft { border-color:#476781; color:#476781; }
-.ps-icon { width:36px; padding:0; justify-content:center; }
-.ps-table-wrap { background:#fff; overflow:auto; }
-.ps-table { width:100%; border-collapse:collapse; min-width:1050px; }
-.ps-table th { background:#eef3f8; height:38px; padding:0 12px; text-align:left; font-size:13px; border-bottom:1px solid #d5dee8; }
-.ps-table td { height:56px; padding:8px 12px; border-bottom:1px solid #e5e7eb; font-size:14px; }
-.ps-table .num { text-align:right; }
-.ps-summary td { height:42px; font-weight:800; }
-.ps-row:hover td { background:#f8fbff; cursor:pointer; }
-.empty { text-align:center; color:#64748b; padding:30px!important; }
-.ps-detail { border:2px solid #476781; margin:-8px -12px; background:#fff; }
-.ps-tabs { display:flex; gap:28px; border-bottom:1px solid #e5e7eb; padding:0 22px; height:40px; align-items:end; }
-.ps-tabs button { border:0; background:transparent; height:38px; cursor:pointer; color:#64748b; font-weight:700; }
-.ps-tabs button.active { color:#1f4f7a; border-bottom:2px solid #1f4f7a; }
-.ps-info-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; padding:20px 22px; }
-.ps-info-grid div { border-bottom:1px solid #e5e7eb; min-height:46px; }
-.ps-info-grid label { display:block; color:#64748b; font-size:13px; margin-bottom:6px; }
-.ps-info-grid b { font-weight:500; }
-.ps-info-grid .note { grid-column:span 2; color:#64748b; }
-.ps-detail-actions { display:flex; align-items:center; gap:14px; border-top:1px solid #e5e7eb; padding:12px 22px; }
-.ps-detail-actions span { margin-left:auto; color:#334155; }
-.ps-detail-actions button,.ps-detail-actions a { height:34px; padding:0 14px; border:1px solid #cbd5e1; border-radius:7px; background:#fff; color:#334155; display:inline-flex; align-items:center; text-decoration:none; cursor:pointer; font-weight:700; }
-.ps-detail-actions button:last-of-type { background:#476781; color:#fff; }
-.ps-paging { display:flex; align-items:center; gap:8px; padding:10px 0; font-size:13px; }
-.ps-paging select { height:30px; border:1px solid #cbd5e1; border-radius:7px; }
-
-.ps-modal { display:none; position:fixed; inset:0; z-index:9999; }
-.ps-modal.open { display:block; }
-.ps-backdrop { position:absolute; inset:0; background:rgba(0,0,0,.52); }
-.ps-create-box,.ps-cancel-box { position:relative; margin:70px auto; background:#fff; border-radius:10px; box-shadow:0 20px 60px rgba(0,0,0,.25); }
-.ps-create-box { width:570px; }
-.ps-cancel-box { width:390px; }
-.ps-modal-head { height:58px; display:flex; align-items:center; justify-content:space-between; padding:0 20px; }
-.ps-modal-head h2 { margin:0; font-size:18px; font-weight:800; }
-.ps-modal-head button { border:0; background:transparent; font-size:24px; cursor:pointer; }
-.ps-form { display:grid; grid-template-columns:130px 1fr; gap:14px; padding:12px 20px 22px; align-items:center; }
-.ps-form label { font-weight:700; }
-.ps-form select { height:36px; border:1px solid #cbd5e1; border-radius:7px; padding:0 10px; }
-.ps-radio-row { display:flex; gap:20px; }
-.ps-radio-row label { font-weight:500; }
-.ps-cancel-text { padding:18px 20px 28px; line-height:1.5; }
-.ps-modal-foot { height:58px; border-top:1px solid #e5e7eb; display:flex; justify-content:flex-end; align-items:center; gap:8px; padding:0 20px; }
-.ps-modal-foot button { height:36px; padding:0 16px; border:1px solid #cbd5e1; border-radius:7px; background:#fff; font-weight:700; cursor:pointer; }
-.ps-modal-foot button.primary { background:#476781; color:#fff; border-color:#476781; }
-</style>
+<link rel="stylesheet" href="{{ asset('assets/admin/payroll-sheets/index-style-1.css') }}?v=1">
 
 <script>
 (function(){
@@ -371,48 +290,6 @@ main.kiot-admin-main:has(.ps-page){
 })();
 </script>
 
-<style>
-/* FIX_PAYROLL_PAGE_SIZE_SELECT */
-
-/* Ô chọn số bản ghi */
-select[name="per_page"],
-#perPage,
-.per-page-select,
-.page-size-select,
-.pagination-size select,
-.table-pagination select,
-.payroll-pagination select {
-    height: 36px !important;
-    min-height: 36px !important;
-    line-height: normal !important;
-    padding: 0 34px 0 12px !important;
-    font-size: 14px !important;
-    vertical-align: middle !important;
-    overflow: visible !important;
-}
-
-/* Khung chứa phân trang không được cắt nội dung */
-.pagination,
-.table-pagination,
-.payroll-pagination,
-.pagination-bar,
-.page-size,
-.per-page {
-    min-height: 44px !important;
-    overflow: visible !important;
-    align-items: center !important;
-}
-
-/* Sửa cả ô select cuối bảng trong trường hợp chưa có class riêng */
-table + div select,
-.table-wrapper + div select,
-.payroll-table-wrap + div select {
-    height: 36px !important;
-    min-height: 36px !important;
-    line-height: normal !important;
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-}
-</style>
+<link rel="stylesheet" href="{{ asset('assets/admin/payroll-sheets/index-style-2.css') }}?v=2">
 
 @endsection

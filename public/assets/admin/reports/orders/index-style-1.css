@@ -1,0 +1,177 @@
+/* Tách từ resources/views/admin/reports/orders.blade.php */
+
+.or-page{margin:-2px auto 0;max-width:1540px;padding:0 14px}
+.or-heading{font-size:24px;font-weight:700;margin:0 0 14px}
+.or-shell{display:grid;grid-template-columns:242px minmax(0,1fr);gap:12px;height:calc(100vh - 246px);min-height:610px}
+.or-sidebar{background:#fff;border-radius:8px;padding:12px;overflow-y:auto;overflow-x:hidden}
+.or-main{background:#8e9aa6;overflow:auto;position:relative}
+.or-btn,.or-input,.or-select,.or-time-btn{width:100%;height:34px;border:1px solid #cfd8e3;border-radius:7px;background:#fff;padding:0 12px;font-size:14px;color:#172033}
+.or-export{display:flex;align-items:center;gap:7px;justify-content:flex-start;cursor:pointer}
+.or-label{display:block;font-weight:700;margin:14px 0 7px;font-size:14px}
+.or-line{border:0;border-top:1px solid #e5e7eb;margin:14px 0}
+.or-pills{display:flex;gap:8px}
+.or-pill{height:34px;padding:0 16px;border:1px solid #cfd8e3;border-radius:18px;background:#fff;cursor:pointer}
+.or-pill.active{background:#0d75ed;color:#fff;border-color:#0d75ed}
+.or-row{display:grid;grid-template-columns:16px 1fr;align-items:center;gap:8px;margin:8px 0}
+.or-row input[type=radio]{width:16px;height:16px;accent-color:#0d75ed;margin:0}
+.or-check{display:flex;align-items:center;gap:8px;margin:10px 0}
+.or-check input{width:15px;height:15px;accent-color:#0d75ed}
+.or-time-btn{display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-align:left}
+.or-pop{position:fixed;z-index:99999;background:#fff;border-radius:10px;box-shadow:0 14px 40px rgba(15,23,42,.25);display:none}
+.or-pop.show{display:block}
+.or-preset{width:710px;padding:20px}
+.or-preset-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.or-preset h4{margin:0 0 10px;font-size:14px}
+.or-preset button{display:block;margin:8px 0;padding:7px 12px;border:1px solid #d4dce6;border-radius:18px;background:#fff;cursor:pointer}
+.or-preset button.active{background:#0d75ed;color:#fff;border-color:#0d75ed}
+.or-modal{width:610px;padding:18px}
+.or-modal-head{font-size:14px;margin-bottom:15px}
+.or-calendar-wrap{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.or-calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.or-calendar-head button{border:1px solid #d5dde6;border-radius:7px;background:#fff;width:28px;height:28px;cursor:pointer}
+.or-calendar-title{font-weight:600}
+.or-week,.or-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.or-week span{font-size:12px;color:#94a3b8;padding:6px 0}
+.or-day{height:34px;border:0;background:#fff;border-radius:50%;cursor:pointer}
+.or-day.muted{color:#b6c0cc}
+.or-day.selected,.or-day.range{background:#0d75ed;color:#fff}
+.or-modal-actions{display:flex;justify-content:flex-end;gap:10px;border-top:1px solid #e5e7eb;margin:16px -18px -18px;padding:14px 18px}
+.or-modal-actions button{height:34px;border-radius:7px;padding:0 16px;border:1px solid #cfd8e3;background:#fff;cursor:pointer}
+.or-modal-actions .primary{background:#0d75ed;color:#fff;border-color:#0d75ed}
+.or-toolbar{height:42px;display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;position:sticky;top:0;background:#8e9aa6;z-index:5}
+.or-paper{background:#fff;margin:0 auto;min-height:760px;width:820px}
+.or-paper.horizontal{width:1120px;min-height:720px}
+.or-paper-body{padding:18px 14px 60px}
+.or-created{font-size:12px}
+.or-title{text-align:center;font-size:24px;font-weight:700;margin:4px 0 8px}
+.or-sub{text-align:center;line-height:1.8;font-size:13px;margin-bottom:28px}
+.or-table{width:100%;border-collapse:collapse;font-size:13px}
+.or-table th{background:#a9e0f7;border:1px solid #d9e2ea;padding:10px;text-align:center}
+.or-table td{border-bottom:1px solid #d7dde5;padding:10px;text-align:right}
+.or-table td:first-child,.or-table td:nth-child(2){text-align:left}
+.or-summary td{background:#fff8d8;font-weight:700}
+.or-empty{text-align:center!important;color:#64748b;padding:32px!important;font-style:italic}
+.or-chart-view{background:#fff;min-height:100%;padding:16px}
+.or-chart-title{text-align:center;font-size:16px;color:#475569;margin:4px 0 10px}
+.or-chart-box{height:470px;border-left:1px solid #cfd6de;border-bottom:1px solid #cfd6de;display:flex;align-items:flex-end;gap:34px;padding:0 30px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 68px,#dfe4e9 69px,#dfe4e9 70px)}
+.or-bar-wrap{height:100%;flex:1;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.or-bar{width:42px;background:#0d75ed;min-height:2px}
+.or-bar-label{position:absolute;bottom:-34px;font-size:12px;white-space:nowrap;max-width:100px;overflow:hidden;text-overflow:ellipsis}
+.or-hide{display:none!important}
+.or-loading{position:absolute;inset:42px 0 0;background:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;z-index:20}
+@media(max-width:1100px){.or-page{padding:0}.or-shell{grid-template-columns:230px minmax(0,1fr)}}
+
+/* ORDER_REPORT_ICON_FIX_V3 */
+.or-export svg,
+.or-time-btn svg{
+    width:17px;
+    height:17px;
+    flex:0 0 17px;
+    fill:none;
+    stroke:#475569;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+.or-export svg{
+    stroke:#334155;
+}
+.or-time-btn:hover,
+.or-export:hover{
+    border-color:#0d75ed;
+    background:#f8fbff;
+}
+.or-time-btn:focus,
+.or-export:focus{
+    outline:none;
+    border-color:#0d75ed;
+    box-shadow:0 0 0 2px rgba(13,117,237,.12);
+}
+
+
+/* FIX_VISIBLE_CREATE_REPORT_BUTTON */
+
+/* Báo cáo khách hàng */
+#crRangePop .cr-range-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    overflow: visible !important;
+}
+
+#crRangePop .cr-range-actions-right {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    flex-wrap: nowrap !important;
+}
+
+#crRangeApply {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 120px !important;
+    height: 34px !important;
+    padding: 0 16px !important;
+    background: #0d75ed !important;
+    color: #ffffff !important;
+    border: 1px solid #0d75ed !important;
+    border-radius: 7px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Báo cáo đặt hàng */
+#orRangeModal .or-modal-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    flex-wrap: nowrap !important;
+    overflow: visible !important;
+}
+
+#orRangeApply {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 120px !important;
+    height: 34px !important;
+    padding: 0 16px !important;
+    background: #0d75ed !important;
+    color: #ffffff !important;
+    border: 1px solid #0d75ed !important;
+    border-radius: 7px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+
+/* FIX_ORDER_CALENDAR_CLICK */
+#orRangeModal {
+    pointer-events: auto !important;
+}
+
+#orRangeModal .or-calendar-wrap,
+#orRangeModal .or-days,
+#orRangeModal .or-day {
+    pointer-events: auto !important;
+}
+
+#orRangeModal .or-day {
+    position: relative;
+    z-index: 2;
+    cursor: pointer !important;
+}
+
+#orRangeModal .or-day.selected {
+    background: #0d75ed !important;
+    color: #ffffff !important;
+}
+
+#orRangeModal .or-day.range {
+    background: #dbeafe !important;
+    color: #0f172a !important;
+}

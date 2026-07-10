@@ -84,7 +84,7 @@
                     </div>
                 </div>
 
-                <div class="bg-white ounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
                     <div class="px-6 py-4 border-b border-slate-200">
                         <h4 class="text-lg font-bold text-slate-800">Sản phẩm trong đơn</h4>
                     </div>

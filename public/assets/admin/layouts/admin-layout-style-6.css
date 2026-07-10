@@ -1,0 +1,18 @@
+/* Tách từ resources/views/layouts/admin.blade.php */
+
+.app-confirm-modal { position: fixed; inset: 0; z-index: 100000; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .app-confirm-modal.open { display: flex; }
+    .app-confirm-backdrop { position: absolute; inset: 0; background: rgba(15,23,42,.55); }
+    .app-confirm-dialog { position: relative; z-index: 1; width: min(440px, calc(100vw - 32px)); background: #fff; border-radius: 12px; box-shadow: 0 24px 60px rgba(15,23,42,.3); overflow: hidden; }
+    .app-confirm-header { display: flex; align-items: center; justify-content: space-between; padding: 15px 20px; border-bottom: 1px solid #e2e8f0; }
+    .app-confirm-header h3 { margin: 0; font-size: 18px; font-weight: 800; color: #0f172a; }
+    .app-confirm-close { width: 30px; height: 30px; border: none; background: transparent; color: #64748b; font-size: 22px; line-height: 1; cursor: pointer; border-radius: 6px; }
+    .app-confirm-close:hover { background: #f1f5f9; }
+    .app-confirm-body { padding: 20px; color: #334155; font-size: 14px; line-height: 1.5; }
+    .app-confirm-body p { margin: 0; }
+    .app-confirm-footer { display: flex; justify-content: flex-end; gap: 10px; padding: 13px 20px; border-top: 1px solid #e2e8f0; background: #f8fafc; }
+    .app-confirm-footer button { height: 38px; padding: 0 18px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .app-confirm-cancel { border: 1px solid #cbd5e1; background: #fff; color: #334155; }
+    .app-confirm-cancel:hover { background: #f1f5f9; }
+    .app-confirm-ok { border: 1px solid var(--app-primary); background: var(--app-primary); color: #fff; }
+    .app-confirm-ok:hover { background: var(--app-primary-dark); }

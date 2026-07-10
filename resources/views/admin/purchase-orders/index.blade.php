@@ -312,128 +312,7 @@
         </div>
     </div>
 
-    <style>
-        html { scroll-behavior: smooth; }
-        body { overflow-y: auto; }
-        .kiot-purchase-page { min-height: calc(100vh - 96px); padding-bottom: 40px; }
-        .kiot-page-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 10px; }
-        .kiot-page-header h1 { font-size: 24px; font-weight: 800; color: #0f172a; }
-        .kiot-page-header p { margin-top: 4px; font-size: 14px; color: #64748b; }
-        .kiot-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .kiot-btn-primary-outline, .kiot-btn-normal, .kiot-icon-btn { height: 38px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #334155; font-size: 14px; font-weight: 700; transition: .15s; }
-        .kiot-btn-primary-outline { display: inline-flex; align-items: center; padding: 0 16px; border-color: var(--app-primary); color: var(--app-primary); }
-        .kiot-btn-normal { padding: 0 14px; }
-        .kiot-icon-btn { width: 38px; }
-        .kiot-btn-primary-outline:hover, .kiot-btn-normal:hover, .kiot-icon-btn:hover { background: #f8fafc; }
-        .kiot-success { margin-bottom: 10px; padding: 10px 14px; border: 1px solid #bbf7d0; border-radius: 8px; background: #f0fdf4; color: #15803d; font-size: 14px; font-weight: 600; }
-        .kiot-page-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px; align-items: start; }
-        .kiot-filter-panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; position: sticky; top: 88px; max-height: calc(100vh - 110px); overflow-y: auto; }
-        .filter-group { margin-bottom: 16px; }
-        .filter-group h3 { margin-bottom: 8px; font-size: 14px; font-weight: 800; color: #0f172a; }
-        .kiot-input { width: 100%; height: 36px; border: 1px solid #cbd5e1; border-radius: 7px; padding: 0 10px; font-size: 13px; outline: none; color: #334155; background: #fff; }
-        .kiot-input:focus { border-color: var(--app-primary); box-shadow: 0 0 0 1px var(--app-primary); }
-        .kiot-check-line { display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 5px 8px; border-radius: 7px; font-size: 13px; color: #334155; cursor: pointer; }
-        .kiot-check-line:hover { background: #f8fafc; }
-        .kiot-check-line input { width: 16px; height: 16px; accent-color: var(--app-primary); }
-        .kiot-radio-line { min-height: 36px; margin-bottom: 8px; padding: 7px 10px; border: 1px solid #e2e8f0; border-radius: 7px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #334155; cursor: pointer; }
-        .kiot-radio-line span { display: flex; align-items: center; gap: 8px; }
-        .kiot-radio-line input { accent-color: var(--app-primary); }
-        .kiot-radio-line:hover { background: #f8fafc; }
-        .kiot-main-section { min-width: 0; }
-        .kiot-search-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
-        .kiot-search-box { flex: 1; min-width: 0; position: relative; }
-        .kiot-search-box span { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 13px; color: #94a3b8; }
-        .kiot-search-box input { width: 100%; height: 38px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0 42px 0 36px; font-size: 14px; outline: none; }
-        .kiot-search-box input:focus { border-color: var(--app-primary); box-shadow: 0 0 0 1px var(--app-primary); }
-        .kiot-search-box button { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 6px; }
-        .kiot-search-box button:hover { background: #f1f5f9; }
-        .kiot-total-text { white-space: nowrap; font-size: 14px; color: #64748b; }
-        .kiot-total-text strong { color: #0f172a; font-weight: 800; }
-        .kiot-table-card { overflow: hidden; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; }
-        .kiot-table-wrap { width: 100%; overflow-x: auto; }
-        .kiot-table { width: 100%; min-width: 900px; border-collapse: collapse; font-size: 13px; }
-        .kiot-table thead tr { background: var(--app-primary-soft); border-bottom: 1px solid var(--app-primary-border); }
-        .kiot-table th { height: 42px; padding: 8px 10px; color: #0f172a; font-weight: 800; white-space: nowrap; text-align: left; }
-        .kiot-table th.text-right { text-align: right; }
-        .kiot-table th.text-center { text-align: center; }
-        .kiot-table td { padding: 8px 10px; border-bottom: 1px solid #edf2f7; vertical-align: middle; }
-        .kiot-table td.text-right { text-align: right; }
-        .kiot-table td.text-center { text-align: center; }
-        .font-bold { font-weight: 800; }
-        .kiot-summary-row { background: #ffffff; font-weight: 700; }
-        .kiot-summary-row td { height: 38px; border-bottom: 1px solid #e2e8f0; }
-        .kiot-table tbody tr.kiot-purchase-row { cursor: pointer; }
-        .kiot-table tbody tr.kiot-purchase-row:hover { background: #f8fafc; }
-        .kiot-table tbody tr.kiot-purchase-row.active { background: var(--app-primary-soft); outline: 1px solid var(--app-primary); outline-offset: -1px; }
-        .check-col { width: 36px; }
-        .code-col { font-weight: 700; color: var(--app-primary); white-space: nowrap; }
-        .supplier-name-cell { display: flex; align-items: center; gap: 10px; }
-        .supplier-avatar { width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; background: var(--app-primary-soft); color: var(--app-primary-dark); display: flex; align-items: center; justify-content: center; font-weight: 800; }
-        .supplier-title { font-weight: 700; color: #0f172a; line-height: 1.3; }
-        .supplier-sub { margin-top: 2px; font-size: 12px; color: #64748b; }
-        .status-badge { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 999px; font-size: 12px; font-weight: 800; }
-        .status-badge.green { background: #f0fdf4; color: #15803d; }
-        .status-badge.yellow { background: #fefce8; color: #a16207; }
-        .status-badge.red { background: #fef2f2; color: #b91c1c; }
-        .kiot-purchase-detail-row.hidden { display: none; }
-        .kiot-purchase-detail-row td { padding: 0; border-bottom: 1px solid var(--app-primary); }
-        .kiot-detail-box { border: 2px solid var(--app-primary); border-top: none; background: #fff; }
-        .kiot-detail-tabs { height: 40px; display: flex; align-items: center; gap: 24px; padding: 0 18px; border-bottom: 1px solid #e2e8f0; }
-        .kiot-detail-tabs button { height: 40px; font-size: 13px; font-weight: 700; color: #334155; border-bottom: 2px solid transparent; }
-        .kiot-detail-tabs button.active { color: var(--app-primary); border-bottom-color: var(--app-primary); }
-        .kiot-detail-body { padding: 16px 18px; }
-        .pd-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-        .pd-head-left { display: flex; align-items: center; gap: 12px; }
-        .pd-code { font-size: 20px; font-weight: 800; color: #0f172a; }
-        .pd-branch { font-size: 13px; color: #64748b; }
-        .pd-info-row { display: flex; flex-wrap: wrap; gap: 8px 40px; margin-bottom: 10px; }
-        .pd-info-item { font-size: 13px; color: #334155; }
-        .pd-info-item label { color: #64748b; font-weight: 600; }
-        .pd-info-item strong { color: #0f172a; font-weight: 700; }
-        .pd-products { margin-top: 12px; }
-        .pd-bottom { display: flex; gap: 16px; margin-top: 16px; align-items: flex-start; }
-        .pd-note { flex: 1; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; min-height: 90px; }
-        .pd-note label { display: block; margin-bottom: 5px; font-size: 12px; color: #64748b; font-weight: 700; }
-        .pd-note p { font-size: 13px; color: #334155; line-height: 1.6; }
-        .pd-note-input { width: 100%; min-height: 56px; margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 6px; padding: 7px 9px; font-size: 13px; color: #334155; resize: vertical; font-family: inherit; }
-        .pd-note-input:focus { outline: none; border-color: var(--app-primary); box-shadow: 0 0 0 1px var(--app-primary); }
-        .pd-totals { width: 320px; flex-shrink: 0; }
-        .pd-total-line { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 13px; color: #475569; border-bottom: 1px dashed #eef2f7; }
-        .pd-total-line b { color: #0f172a; font-weight: 700; }
-        .pd-total-line.pd-grand { font-size: 15px; font-weight: 800; color: #0f172a; border-bottom: none; }
-        .pd-total-line.pd-grand b { color: var(--app-primary); font-size: 16px; }
-        .detail-products-table { width: 100%; min-width: 640px; border-collapse: collapse; background: #fff; font-size: 13px; }
-        .detail-products-table th { background: var(--app-primary-soft); padding: 8px; font-weight: 800; color: #0f172a; border-bottom: 1px solid var(--app-primary-soft); text-align: left; }
-        .detail-products-table th.text-right { text-align: right; }
-        .detail-products-table th.text-center { text-align: center; }
-        .detail-products-table td { padding: 8px; border-bottom: 1px solid #edf2f7; }
-        .detail-products-table td.text-right { text-align: right; }
-        .detail-products-table td.text-center { text-align: center; }
-        .kiot-detail-footer { min-height: 52px; padding: 10px 18px; border-top: 1px solid #e2e8f0; background: #f8fafc; display: flex; justify-content: space-between; align-items: center; }
-        .footer-left, .footer-right { display: flex; align-items: center; gap: 10px; }
-        .footer-delete, .footer-copy { font-size: 13px; font-weight: 700; color: #334155; }
-        .footer-delete { color: #b91c1c; }
-        .detail-print-btn, .detail-more-btn { height: 34px; border-radius: 7px; font-size: 13px; font-weight: 800; }
-        .detail-print-btn { display: inline-flex; align-items: center; padding: 0 14px; border: 1px solid #cbd5e1; background: #fff; color: #334155; }
-        .detail-more-btn { width: 34px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-size: 18px; }
-        .empty-state { padding: 48px 16px; text-align: center; }
-        .empty-state div { font-size: 48px; margin-bottom: 10px; }
-        .empty-state h3 { font-size: 16px; font-weight: 800; color: #0f172a; }
-        .empty-state p { margin-top: 5px; color: #64748b; font-size: 14px; }
-        .empty-state a { display: inline-flex; align-items: center; margin-top: 14px; height: 36px; padding: 0 14px; border-radius: 8px; background: var(--app-primary); color: #fff; font-size: 14px; font-weight: 800; }
-        .kiot-pagination-row { margin-top: 8px; display: flex; justify-content: space-between; align-items: center; color: #64748b; font-size: 13px; }
-        .kiot-pagination-row select { margin-left: 5px; height: 34px; border: 1px solid #cbd5e1; border-radius: 7px; padding: 0 8px; background: #fff; }
-        @media (max-width: 1200px) { .kiot-page-layout { grid-template-columns: 230px minmax(0, 1fr); } }
-        @media (max-width: 1024px) {
-            .kiot-page-header { align-items: flex-start; flex-direction: column; }
-            .kiot-page-layout { grid-template-columns: 1fr; }
-            .kiot-filter-panel { position: static; max-height: none; }
-            .kiot-search-row { flex-direction: column; align-items: stretch; }
-            .pd-bottom { flex-direction: column; }
-            .pd-totals { width: 100%; }
-            .kiot-detail-footer { align-items: flex-start; flex-direction: column; gap: 10px; }
-        }
-    </style>
+    <link rel="stylesheet" href="{{ asset('assets/admin/purchase-orders/index-style-1.css') }}?v=1">
 
     <script>
         function togglePurchaseDetail(purchaseId) {
@@ -523,24 +402,7 @@
         });
     </script>
 
-<style>
-.po-modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:1000;align-items:center;justify-content:center}
-.po-modal{background:#fff;border-radius:12px;width:560px;max-width:92vw;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.25)}
-.po-modal-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #e2e8f0}
-.po-modal-head h3{font-size:16px;font-weight:800;color:#0f172a}
-.po-modal-x{font-size:22px;color:#64748b;line-height:1;background:none;border:none;cursor:pointer}
-.po-modal-body{padding:14px 18px;overflow:auto}
-.po-modal-table{width:100%;border-collapse:collapse;font-size:13px}
-.po-modal-table th{text-align:left;padding:8px;border-bottom:1px solid #e2e8f0;color:#64748b;font-weight:700}
-.po-modal-table td{padding:8px;border-bottom:1px solid #f1f5f9}
-.po-modal-table .text-center{text-align:center}
-.po-modal-foot{display:flex;justify-content:flex-end;gap:10px;padding:14px 18px;border-top:1px solid #e2e8f0}
-.po-modal-btn{height:38px;padding:0 18px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;border:1px solid #cbd5e1}
-.po-modal-btn.ghost{background:#fff;color:#334155}
-.po-modal-btn.primary{background:var(--app-primary);border-color:var(--app-primary);color:#fff}
-.po-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#16a34a;color:#fff;padding:11px 20px;border-radius:8px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:1100}
-.po-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-</style>
+<link rel="stylesheet" href="{{ asset('assets/admin/purchase-orders/index-style-2.css') }}?v=2">
 
 <div id="poLabelModal" class="po-modal-overlay" style="display:none;">
     <div class="po-modal">
@@ -618,13 +480,7 @@ function printLabels(){
     const w = window.open('', '_blank');
     w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>In tem mã</title>' +
         '<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"><\/script>' +
-        '<style>*{box-sizing:border-box}body{margin:0;padding:14px;font-family:Arial,sans-serif;background:#fff}' +
-        '.sheet{display:flex;flex-wrap:wrap;gap:8px}' +
-        '.lbl{width:200px;border:1px solid #e2e8f0;border-radius:6px;padding:8px;text-align:center}' +
-        '.lbl-name{font-size:12px;font-weight:700;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
-        '.bc{width:100%;height:48px}.lbl-code{font-size:12px;letter-spacing:1px}.lbl-price{font-size:12px;font-weight:700;margin-top:2px}' +
-        '.bar{margin-bottom:12px;text-align:center}.bar button{padding:8px 16px;font-size:14px;cursor:pointer}' +
-        '@media print{.bar{display:none}}</style></head><body>' +
+        '<link rel="stylesheet" href="{{ asset('assets/admin/purchase-orders/index-style-3.css') }}?v=3"></head><body>' +
         '<div class="bar"><button onclick="window.print()">🖨 In</button></div>' +
         '<div class="sheet">' + cells + '</div>' +
         '<script>window.onload=function(){try{document.querySelectorAll(".bc").forEach(function(s){JsBarcode(s,s.getAttribute("data-code")||"0",{format:"CODE128",displayValue:false,height:40,margin:0});});}catch(e){}};<\/script>' +
@@ -635,20 +491,7 @@ function printLabels(){
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
-<style>
-#poPreviewModal .po-modal{width:760px}
-#poPrintArea{display:flex;flex-wrap:wrap;gap:8px}
-.lbl{width:180px;border:1px solid #e2e8f0;border-radius:6px;padding:8px;text-align:center}
-.lbl-name{font-size:12px;font-weight:700;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lbl .bc{width:100%;height:46px}
-.lbl-code{font-size:12px;letter-spacing:1px}
-.lbl-price{font-size:12px;font-weight:700;margin-top:2px}
-@media print{
-  body * { visibility: hidden !important; }
-  #poPrintArea, #poPrintArea * { visibility: visible !important; }
-  #poPrintArea { position: absolute; left: 0; top: 0; width: 100%; }
-}
-</style>
+<link rel="stylesheet" href="{{ asset('assets/admin/purchase-orders/index-style-4.css') }}?v=4">
 
 <div id="poPreviewModal" class="po-modal-overlay" style="display:none;">
     <div class="po-modal">
@@ -666,35 +509,7 @@ function printLabels(){
     </div>
 </div>
 
-<script>
-function closePreview(){ document.getElementById('poPreviewModal').style.display = 'none'; }
-
-function printLabels(){
-    document.querySelectorAll('.po-label-qty').forEach(function(inp){
-        const i = parseInt(inp.dataset.i);
-        if(poLabelData[i]) poLabelData[i].qty = Math.max(0, parseInt(inp.value) || 0);
-    });
-    let cells = '';
-    poLabelData.forEach(function(it){
-        for(let k = 0; k < (it.qty || 0); k++){
-            const price = (it.price || 0).toLocaleString('vi-VN');
-            cells += '<div class="lbl"><div class="lbl-name">' + (it.name || '') + '</div>' +
-                     '<svg class="bc" data-code="' + (it.code || '') + '"></svg>' +
-                     '<div class="lbl-code">' + (it.code || '') + '</div>' +
-                     '<div class="lbl-price">Giá: ' + price + ' đ</div></div>';
-        }
-    });
-    if(!cells){ poToast('Chưa có tem nào để in.', false); return; }
-    document.getElementById('poPrintArea').innerHTML = cells;
-    document.getElementById('poLabelModal').style.display = 'none';
-    document.getElementById('poPreviewModal').style.display = 'flex';
-    if(window.JsBarcode){
-        document.querySelectorAll('#poPrintArea .bc').forEach(function(s){
-            try{ JsBarcode(s, s.getAttribute('data-code') || '0', {format:'CODE128', displayValue:false, height:40, margin:0}); }catch(e){}
-        });
-    }
-}
-</script>
+<script src="{{ asset('assets/admin/purchase-orders/index-script-1.js') }}?v=1"></script>
 
 <script>
         function poBulkToast(msg, isError) {

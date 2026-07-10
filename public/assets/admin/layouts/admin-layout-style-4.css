@@ -1,0 +1,42 @@
+/* Tách từ resources/views/layouts/admin.blade.php */
+
+:root {
+        --app-primary: #0074f0;
+        --app-primary-dark: #005ec7;
+        --app-primary-light: color-mix(in srgb, var(--app-primary) 60%, #ffffff);
+        --app-primary-border: color-mix(in srgb, var(--app-primary) 30%, #ffffff);
+        --app-primary-soft: color-mix(in srgb, var(--app-primary) 10%, #ffffff);
+    }
+
+    /* Đổi màu các phần tử hard-code ở từng trang theo theme */
+  * { accent-color: var(--app-primary); }
+    input[type="checkbox"], input[type="radio"] { accent-color: var(--app-primary) !important; }
+    
+    .pill-group button.active, .filter-chip.active { background: var(--app-primary) !important; border-color: var(--app-primary) !important; color: #fff !important; }
+    .modal-save-btn, .detail-edit-btn { background: var(--app-primary) !important; border-color: var(--app-primary) !important; color: #fff !important; }
+    .detail-tabs button.active { color: var(--app-primary) !important; border-bottom-color: var(--app-primary) !important; }
+    .filter-input:focus, .search-box input:focus, .form-field input:focus, .form-field select:focus, .kiot-input:focus { border-color: var(--app-primary) !important; box-shadow: 0 0 0 1px var(--app-primary) !important; }
+    .filter-title-row a, .detail-invoice-link a { color: var(--app-primary) !important; }
+    .customer-row.active { outline-color: var(--app-primary) !important; }
+    .customer-detail-box { border-color: var(--app-primary) !important; }
+
+    /* Nút + bảng chọn chủ đề */
+    #themeBtn {
+        width: 32px; height: 32px; border: none; border-radius: 8px;
+        background: rgba(255,255,255,.18); color: #fff; font-size: 16px;
+        cursor: pointer; margin-left: 8px; flex-shrink: 0;
+    }
+    #themeBtn:hover { background: rgba(255,255,255,.3); }
+    #themePanel {
+        position: fixed; z-index: 99999; display: none;
+        grid-template-columns: repeat(3, 34px); gap: 10px;
+        padding: 14px; border-radius: 10px; background: #fff;
+        box-shadow: 0 12px 34px rgba(15,23,42,.25); border: 1px solid #e2e8f0;
+    }
+    #themePanel.open { display: grid; }
+    #themePanel button {
+        width: 34px; height: 34px; border-radius: 8px; border: 2px solid transparent;
+        cursor: pointer; position: relative;
+    }
+    #themePanel button.current { border-color: #0f172a; }
+    #themePanel button.current::after { content: '✓'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 900; }

@@ -1,0 +1,39 @@
+/* Tách từ resources/views/layouts/admin.blade.php */
+
+/*
+     * Hàng thông tin tài khoản nằm đầu menu avatar.
+     * JavaScript sẽ tự nhận diện hàng chứa tên và email người đăng nhập.
+     */
+    .apple-account-header-link {
+        position: relative !important;
+        cursor: pointer !important;
+        padding-right: 42px !important;
+        transition: background-color .15s ease !important;
+        box-sizing: border-box !important;
+    }
+
+    .apple-account-header-link:hover {
+        background: #f5f7fa !important;
+    }
+
+    .apple-account-header-link::after {
+        content: "›";
+        position: absolute;
+        right: 17px;
+        top: 50%;
+        transform: translateY(-52%);
+        color: #64748b;
+        font-size: 25px;
+        font-family: Arial, sans-serif;
+        font-weight: 400;
+        line-height: 1;
+    }
+
+    .apple-account-header-link:hover::after {
+        color: #9333ea;
+    }
+
+    .apple-account-header-link:focus {
+        outline: 2px solid rgba(147, 51, 234, .22);
+        outline-offset: -2px;
+    }

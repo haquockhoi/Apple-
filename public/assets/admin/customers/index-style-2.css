@@ -1,0 +1,101 @@
+/* Tách từ resources/views/admin/customers/index.blade.php */
+
+/*
+ * Chỉ chỉnh popup Tạo/Thêm khách hàng.
+ * Không ảnh hưởng popup sửa khách hàng, AJAX, controller hoặc database.
+ */
+#customerCreateModal .customer-edit-dialog {
+    width: min(1240px, calc(100vw - 56px)) !important;
+    max-width: 1240px !important;
+    min-width: 900px !important;
+    max-height: 88vh !important;
+    border-radius: 10px !important;
+}
+
+/* Phần đầu: hai cột thông tin + ảnh đại diện */
+#customerCreateModal .customer-edit-top-grid {
+    grid-template-columns:
+        minmax(0, 1.2fr)
+        minmax(0, 1.2fr)
+        180px !important;
+    column-gap: 18px !important;
+    row-gap: 14px !important;
+    align-items: start !important;
+}
+
+/* Các hàng hai cột bên dưới */
+#customerCreateModal .customer-edit-grid.two-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 18px !important;
+    row-gap: 14px !important;
+}
+
+/* Nội dung có khoảng thở giống Kiot */
+#customerCreateModal .customer-edit-body {
+    padding: 18px 24px 24px !important;
+}
+
+/* Header và footer thẳng hàng với nội dung */
+#customerCreateModal .customer-edit-header,
+#customerCreateModal .customer-edit-footer {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+}
+
+/* Ảnh đại diện lớn và cân đối hơn */
+#customerCreateModal .customer-edit-avatar-box {
+    width: 170px !important;
+    min-width: 170px !important;
+    height: 170px !important;
+    justify-self: end !important;
+}
+
+/* Các khối Địa chỉ, Nhóm KH, Xuất hóa đơn */
+#customerCreateModal .customer-edit-section {
+    margin-top: 16px !important;
+    padding: 14px 16px 16px !important;
+    border-radius: 8px !important;
+}
+
+/* Ô nhập liệu cân đối */
+#customerCreateModal .form-field input:not([type="radio"]):not([type="checkbox"]),
+#customerCreateModal .form-field select,
+#customerCreateModal .form-field textarea {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+/* Màn hình nhỏ vẫn không bị tràn */
+@media (max-width: 1100px) {
+    #customerCreateModal .customer-edit-dialog {
+        width: calc(100vw - 24px) !important;
+        min-width: 0 !important;
+        max-height: 92vh !important;
+    }
+
+    #customerCreateModal .customer-edit-top-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    #customerCreateModal .customer-edit-avatar-box {
+        grid-column: 1 / -1;
+        justify-self: center !important;
+    }
+}
+
+@media (max-width: 700px) {
+    #customerCreateModal .customer-edit-top-grid,
+    #customerCreateModal .customer-edit-grid.two-cols {
+        grid-template-columns: 1fr !important;
+    }
+
+    #customerCreateModal .customer-edit-body {
+        padding: 14px 16px 18px !important;
+    }
+
+    #customerCreateModal .customer-edit-header,
+    #customerCreateModal .customer-edit-footer {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+}

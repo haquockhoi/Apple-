@@ -1,0 +1,13 @@
+/* Tách từ resources/views/admin/returns/index.blade.php */
+
+.returns-list { padding: 20px; }
+    .rl-head { display:flex; align-items:baseline; gap:14px; margin-bottom:16px; }
+    .rl-head h1 { margin:0; font-size:22px; color:#1e293b; }
+    .rl-head span { color:#64748b; font-size:14px; }
+    .rl-success { background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; padding:10px 14px; border-radius:8px; margin-bottom:14px; }
+    .rl-table { width:100%; border-collapse:collapse; background:#fff; border:1px solid #e2e8f0; border-radius:12px; overflow:hidden; }
+    .rl-table th, .rl-table td { padding:11px 14px; border-bottom:1px solid #eef2f7; font-size:14px; }
+    .rl-table th { text-align:left; color:#64748b; font-weight:600; background:#f8fafc; }
+    .tr-right { text-align:right; }
+    .tr-center { text-align:center; color:#94a3b8; }
+    .rl-pagination { margin-top:16px; }

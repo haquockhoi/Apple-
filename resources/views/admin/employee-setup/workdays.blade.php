@@ -165,34 +165,7 @@
     </div>
 </div>
 
-<style>
-    .dl-page-flex { display: flex; gap: 24px; align-items: flex-start; }
-    .dl-main-col { flex: 1; min-width: 0; }
-    .dl-section .dl-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
-    .dl-title { margin: 0; font-size: 16px; font-weight: 800; color: #0f172a; }
-    .wd-desc { margin: 4px 0 0; font-size: 13px; color: #64748b; }
-
-    .dl-rail { width: 170px; flex-shrink: 0; border-left: 1px solid #eef2f7; padding-left: 16px; display: flex; flex-direction: column; gap: 4px; position: sticky; top: 16px; }
-    .dl-rail-item { font-size: 14px; color: #64748b; text-decoration: none; padding: 6px 0 6px 12px; border-left: 2px solid transparent; margin-left: -17px; }
-    .dl-rail-item:hover { color: var(--app-primary); }
-    .dl-rail-item.active { color: var(--app-primary); font-weight: 700; border-left-color: var(--app-primary); }
-
-    .wd-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .wd-chip { height: 30px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 999px; background: #fff; font-size: 13px; color: #334155; cursor: pointer; }
-    .wd-chip:hover { background: var(--app-primary-soft); border-color: var(--app-primary); color: var(--app-primary); }
-    .wd-daterow { display: flex; align-items: flex-end; gap: 14px; }
-    .wd-daterow .emp-field { flex: 1; margin-bottom: 0; }
-    .wd-days-count { font-size: 13px; color: #64748b; padding-bottom: 9px; white-space: nowrap; }
-    .wd-daterow input[type="date"] { height: 38px; padding: 0 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; width: 100%; box-sizing: border-box; outline: none; }
-    .wd-daterow input[type="date"]:focus { border-color: var(--app-primary); box-shadow: 0 0 0 1px var(--app-primary); }
-
-    .wd-days-pick { display: flex; flex-wrap: wrap; gap: 10px; }
-    .wd-day-chk { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 13px; color: #334155; cursor: pointer; }
-    .wd-day-chk input { width: 15px; height: 15px; accent-color: var(--app-primary); }
-    .wd-day-chk:has(input:checked) { border-color: var(--app-primary); background: var(--app-primary-soft); color: var(--app-primary); }
-
-    @media (max-width: 900px) { .dl-page-flex { flex-direction: column; } .dl-rail { display: none; } }
-</style>
+<link rel="stylesheet" href="{{ asset('assets/split-css/admin/employee-setup/workdays.blade-style-1-dc34ee59.css') }}?v=1">
 
 <script>
 (function () {

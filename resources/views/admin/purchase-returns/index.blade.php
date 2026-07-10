@@ -1,23 +1,7 @@
 @extends('layouts.admin')
 
 @section('content')
-<style>
-.prl-wrap{max-width:1100px;margin:0 auto}
-.prl-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.prl-header h1{font-size:20px;font-weight:600;color:#333;margin:0}
-.prl-add{background:var(--app-primary);color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px;font-size:14px;font-weight:600}
-.prl-flash{background:#dcfce7;color:#15803d;padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:14px}
-.prl-card{background:#fff;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:hidden}
-.prl-table{width:100%;border-collapse:collapse;font-size:14px}
-.prl-table th{text-align:left;padding:12px 14px;background:#fafafa;color:#666;font-weight:600;border-bottom:1px solid #eee}
-.prl-table td{padding:12px 14px;border-bottom:1px solid #f3f3f3}
-.prl-table tr:hover td{background:#fafbff}
-.prl-code{font-weight:600;color:var(--app-primary)}
-.prl-num{text-align:right}
-.prl-empty{text-align:center;color:#999;padding:40px}
-.prl-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600}
-.prl-foot{padding:14px}
-</style>
+<link rel="stylesheet" href="{{ asset('assets/split-css/admin/purchase-returns/index.blade-style-1-13de2dc6.css') }}?v=1">
 
 <div class="prl-wrap">
     <div class="prl-header">

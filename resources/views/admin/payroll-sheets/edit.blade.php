@@ -72,33 +72,7 @@
     </div>
 </div>
 
-<style>
-.pe-page { width:100%; }
-body:has(.pe-page) .kiot-topbar,
-body:has(.pe-page) .kiot-navbar,
-main.kiot-admin-main:has(.pe-page){ max-width:none!important; padding-left:16px!important; padding-right:16px!important; }
-.pe-head { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
-.pe-head > button:first-child { width:34px; height:34px; border:0; background:transparent; font-size:30px; cursor:pointer; }
-.pe-head h1 { font-size:20px; margin:0 12px 0 0; }
-.pe-search { position:relative; width:430px; }
-.pe-search input { width:100%; height:36px; border:1px solid #cbd5e1; border-radius:7px; padding:0 36px; }
-.pe-search span:first-child { position:absolute; left:12px; top:8px; color:#64748b; }
-.pe-search span:last-child { position:absolute; right:12px; top:8px; color:#64748b; }
-.pe-spacer { flex:1; }
-.pe-btn,.pe-icon { height:36px; border:1px solid #cbd5e1; border-radius:7px; background:#fff; padding:0 14px; font-weight:700; color:#334155; cursor:pointer; }
-.pe-btn.primary { background:#476781; color:#fff; border-color:#476781; }
-.pe-icon { width:36px; padding:0; }
-.pe-table-wrap { background:#fff; overflow:auto; min-height:600px; }
-.pe-table { width:100%; min-width:1250px; border-collapse:collapse; }
-.pe-table th { background:#eef3f8; height:38px; padding:0 10px; font-size:13px; text-align:left; border-bottom:1px solid #d5dee8; }
-.pe-table td { height:58px; border-bottom:1px solid #e5e7eb; padding:8px 10px; }
-.pe-table .pe-total td { height:42px; font-weight:800; text-align:right; }
-.pe-emp-name { font-weight:700; color:#334155; }
-.pe-emp-code { color:#64748b; margin-top:3px; }
-.money { height:34px; width:120px; border:1px solid #cbd5e1; border-radius:7px; padding:0 10px; text-align:right; }
-.total_income,.net_salary { text-align:right; font-weight:600; }
-.pe-trash { border:0; background:transparent; cursor:pointer; color:#64748b; }
-</style>
+<link rel="stylesheet" href="{{ asset('assets/split-css/admin/payroll-sheets/edit.blade-style-1-163a7b2e.css') }}?v=1">
 
 <script>
 (function(){

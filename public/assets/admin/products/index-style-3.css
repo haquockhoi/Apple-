@@ -1,0 +1,489 @@
+/* Tách từ resources/views/admin/products/index.blade.php */
+
+* { box-sizing: border-box; }
+                            body {
+                                margin: 0;
+                                padding: 18px;
+                                background: #f8fafc;
+                                font-family: Arial, sans-serif;
+                                color: #111827;
+                            }
+                            .print-toolbar {
+                                margin-bottom: 14px;
+                                display: flex;
+                                align-items: center;
+                                justify-content: space-between;
+                                gap: 12px;
+                            }
+                            .print-toolbar h1 {
+                                margin: 0;
+                                font-size: 18px;
+                            }
+                            .print-toolbar button {
+                                height: 34px;
+                                padding: 0 14px;
+                                border: 0;
+                                border-radius: 7px;
+                                background: #0f9f8f;
+                                color: #fff;
+                                font-weight: 800;
+                                cursor: pointer;
+                            }
+                            .sheet {
+                                background: #fff;
+                                padding: 14px;
+                                display: grid;
+                                grid-template-columns: repeat(${template.columns}, minmax(0, 1fr));
+                                gap: 10px;
+                                border: 1px solid #e5e7eb;
+                            }
+                            .label {
+                                min-height: 72px;
+                                border: 1px dashed #94a3b8;
+                                border-radius: 5px;
+                                padding: 8px 10px;
+                                display: flex;
+                                flex-direction: column;
+                                align-items: center;
+                                justify-content: center;
+                                text-align: center;
+                                overflow: hidden;
+                            }
+                            .label-small { min-height: 58px; }
+                            .label-medium { min-height: 64px; }
+                            .label-large { min-height: 88px; max-width: 340px; }
+                            .label-a4-12 { min-height: 82px; }
+                            .label-a4-65 { min-height: 48px; padding: 4px; }
+                            .label-jewelry { min-height: 42px; max-width: 420px; flex-direction: row; gap: 8px; justify-content: space-between; }
+                            .shop-name { font-size: 10px; font-weight: 700; margin-bottom: 2px; }
+                            .name { max-width: 100%; font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+                            .code { font-size: 13px; font-weight: 900; letter-spacing: .2px; }
+                            .barcode { margin-top: 3px; font-size: 18px; line-height: 1; letter-spacing: 1px; }
+                            .price { margin-top: 4px; font-size: 12px; font-weight: 900; }
+                            .label-a4-65 .name,
+                            .label-a4-65 .price,
+                            .label-a4-65 .shop-name { font-size: 9px; }
+                            .label-a4-65 .barcode { font-size: 13px; }
+                            .label-a4-65 .code { font-size: 10px; }
+                            @media print {
+                                body { padding: 0; background: #fff; }
+                                .print-toolbar { display: none; }
+                                .sheet { border: 0; padding: 0; }
+                                .label { break-inside: avoid; }
+                            }
+                        
+
+            /* =========================================================
+            FINAL UI FIX - Hàng hóa giống Kiot, không thanh kéo ngang
+            ========================================================= */
+            .kiot-product-page {
+                width: min(1240px, calc(100vw - 40px)) !important;
+                max-width: 1240px !important;
+                margin: 0 auto !important;
+                padding: 16px 0 34px !important;
+                overflow-x: hidden !important;
+            }
+
+            .kiot-page-header {
+                align-items: flex-end !important;
+                margin-bottom: 12px !important;
+            }
+
+            .kiot-page-header h1 {
+                font-size: 22px !important;
+                line-height: 1.15 !important;
+                margin: 0 !important;
+            }
+
+            .kiot-page-header p {
+                font-size: 13px !important;
+                margin: 4px 0 0 !important;
+            }
+
+            .kiot-actions {
+                gap: 7px !important;
+                flex-wrap: nowrap !important;
+            }
+
+            .kiot-btn-primary-outline,
+            .kiot-btn-normal {
+                height: 32px !important;
+                padding: 0 13px !important;
+                border-radius: 7px !important;
+                font-size: 13px !important;
+            }
+
+            .kiot-icon-btn {
+                display: none !important;
+            }
+
+            .kiot-page-layout {
+                display: grid !important;
+                grid-template-columns: 230px minmax(0, 1fr) !important;
+                gap: 12px !important;
+                align-items: start !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                overflow: visible !important;
+            }
+
+            .kiot-filter-panel {
+                width: 230px !important;
+                min-width: 230px !important;
+                max-width: 230px !important;
+                padding: 10px !important;
+                border-radius: 8px !important;
+            }
+
+            .kiot-main-section {
+                min-width: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                overflow: hidden !important;
+            }
+
+            .kiot-search-row {
+                display: grid !important;
+                grid-template-columns: minmax(0, 1fr) auto !important;
+                gap: 10px !important;
+                align-items: center !important;
+                margin-bottom: 8px !important;
+            }
+
+            .kiot-search-box input {
+                height: 31px !important;
+                font-size: 13px !important;
+            }
+
+            .kiot-total-text {
+                font-size: 13px !important;
+            }
+
+            .kiot-table-card {
+                width: 100% !important;
+                max-width: 100% !important;
+                overflow: hidden !important;
+                border-radius: 7px !important;
+            }
+
+            .kiot-table-wrap {
+                width: 100% !important;
+                max-width: 100% !important;
+                overflow-x: hidden !important;
+                overflow-y: visible !important;
+            }
+
+            .kiot-table {
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+                table-layout: fixed !important;
+                border-collapse: collapse !important;
+                font-size: 12.5px !important;
+            }
+
+            .kiot-table col.col-check { width: 3.2%; }
+            .kiot-table col.col-star { width: 3.2%; }
+            .kiot-table col.col-code { width: 9%; }
+            .kiot-table col.col-name { width: 27%; }
+            .kiot-table col.col-price { width: 10%; }
+            .kiot-table col.col-cost { width: 10%; }
+            .kiot-table col.col-stock { width: 8%; }
+            .kiot-table col.col-order { width: 8%; }
+            .kiot-table col.col-created { width: 13%; }
+            .kiot-table col.col-estimate { width: 8.6%; }
+
+            .kiot-table th,
+            .kiot-table td {
+                padding: 6px 7px !important;
+                height: 39px !important;
+                font-size: 12.5px !important;
+                line-height: 1.25 !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+                vertical-align: middle !important;
+            }
+
+            .kiot-table th {
+                white-space: nowrap !important;
+                font-weight: 800 !important;
+            }
+
+            .kiot-table td {
+                white-space: nowrap !important;
+            }
+
+            .kiot-table th:nth-child(4),
+            .kiot-table td:nth-child(4) {
+                white-space: normal !important;
+            }
+
+            .kiot-table th:nth-child(9),
+            .kiot-table td:nth-child(9),
+            .kiot-table th:nth-child(10),
+            .kiot-table td:nth-child(10) {
+                font-size: 12px !important;
+            }
+
+            .product-name-cell {
+                min-width: 0 !important;
+                gap: 8px !important;
+                width: 100% !important;
+            }
+
+            .product-thumb {
+                width: 32px !important;
+                height: 32px !important;
+                min-width: 32px !important;
+                flex: 0 0 32px !important;
+            }
+
+            .product-name-cell > div:last-child {
+                min-width: 0 !important;
+                max-width: 100% !important;
+                overflow: hidden !important;
+            }
+
+            .product-title {
+                max-width: 100% !important;
+                font-size: 13.5px !important;
+                line-height: 1.22 !important;
+                white-space: nowrap !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+            }
+
+            .product-sub {
+                max-width: 100% !important;
+                font-size: 12px !important;
+                line-height: 1.2 !important;
+                white-space: nowrap !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+            }
+
+            .code-col {
+                white-space: nowrap !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+                font-size: 12.5px !important;
+            }
+
+            .kiot-detail-box {
+                width: 100% !important;
+                max-width: 100% !important;
+                overflow: hidden !important;
+            }
+
+            .kiot-detail-body {
+                max-width: 100% !important;
+                overflow: hidden !important;
+            }
+
+            .kiot-detail-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+                gap: 12px 18px !important;
+            }
+
+            .detail-item,
+            .detail-supplier-box,
+            .detail-note-box {
+                min-width: 0 !important;
+                overflow: hidden !important;
+            }
+
+            .kiot-detail-footer {
+                width: 100% !important;
+                max-width: 100% !important;
+                left: 0 !important;
+                right: 0 !important;
+            }
+
+            .kiot-pagination-row {
+                width: 100% !important;
+                max-width: 100% !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                gap: 12px !important;
+                padding: 12px 0 !important;
+                overflow: visible !important;
+            }
+
+            #productPaginationLinks,
+            #productPaginationLinks nav,
+            #productPaginationLinks .pagination {
+                max-width: 100% !important;
+            }
+
+            #productPaginationLinks .pagination {
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                gap: 3px !important;
+                margin: 0 !important;
+            }
+
+            #productPaginationLinks a,
+            #productPaginationLinks span {
+                min-width: 30px !important;
+                height: 30px !important;
+                padding: 0 8px !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                font-size: 12px !important;
+                border-radius: 6px !important;
+            }
+
+            @media (max-width: 1180px) {
+                .kiot-product-page {
+                    width: calc(100vw - 28px) !important;
+                }
+
+                .kiot-page-layout {
+                    grid-template-columns: 215px minmax(0, 1fr) !important;
+                }
+
+                .kiot-filter-panel {
+                    width: 215px !important;
+                    min-width: 215px !important;
+                    max-width: 215px !important;
+                }
+
+                .kiot-table col.col-name { width: 25%; }
+                .kiot-table col.col-created { width: 12%; }
+                .kiot-table col.col-estimate { width: 7.6%; }
+                .kiot-table th,
+                .kiot-table td { font-size: 12px !important; padding: 6px 5px !important; }
+                .product-title { font-size: 13px !important; }
+            }
+
+
+    /* ===== Kiot image placeholders + quick category modal polish ===== */
+    .kiot-default-image {
+        width: 100%;
+        height: 100%;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--app-primary-soft);
+        overflow: hidden;
+    }
+
+    .kiot-default-mountain {
+        width: 58%;
+        height: 44%;
+        background: var(--app-primary);
+        clip-path: polygon(0 100%, 35% 36%, 55% 68%, 72% 48%, 100% 100%);
+        position: relative;
+        display: block;
+    }
+
+    .kiot-default-mountain::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        background: var(--app-primary-light);
+        border-radius: 50%;
+        position: absolute;
+        top: -14px;
+        left: 6px;
+    }
+
+    .kiot-detail-image .kiot-default-mountain::before {
+        width: 18px;
+        height: 18px;
+        top: -25px;
+        left: 12px;
+    }
+
+    .image-upload-box {
+        background: #f8fafc !important;
+        border: 1px dashed #cbd5e1 !important;
+    }
+
+    .kiot-upload-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: #64748b;
+        text-align: center;
+    }
+
+    .kiot-upload-placeholder button {
+        height: 34px;
+        padding: 0 16px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background: #ffffff;
+        color: #0f172a;
+        font-weight: 800;
+        cursor: pointer;
+    }
+
+    .kiot-upload-placeholder small {
+        max-width: 95px;
+        line-height: 1.35;
+        font-size: 13px;
+        font-weight: 600;
+        color: #64748b;
+    }
+
+    .image-mini-placeholder,
+    .image-mini-list > div {
+        border: 1px dashed #cbd5e1 !important;
+        border-radius: 8px !important;
+        background: #f8fafc !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    .kiot-mini-image-icon {
+        width: 26px;
+        height: 22px;
+        border-radius: 4px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .kiot-mini-image-icon::before {
+        content: "";
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--app-primary-light);
+        left: 4px;
+        top: 2px;
+    }
+
+    .kiot-mini-image-icon span {
+        position: absolute;
+        left: 1px;
+        right: 1px;
+        bottom: 1px;
+        height: 15px;
+        background: var(--app-primary);
+        clip-path: polygon(0 100%, 35% 45%, 53% 70%, 70% 40%, 100% 100%);
+    }
+
+    .image-mini-add {
+        font-size: 26px !important;
+        color: #0f172a !important;
+        background: #fff !important;
+    }
+
+    .inline-create-link {
+        border: 0;
+        background: transparent;
+        padding: 0;
+        color: var(--app-primary);
+        font-weight: 700;
+        cursor: pointer;
+    }

@@ -1,4 +1,10 @@
-/* Làm icon Chủ đề thành trắng đen, giữ nguyên chức năng click */
+/* Chủ đề: giữ nút cũ để click hoạt động, chỉ làm emoji thành trắng đen */
+.kiot-theme-group {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+
 .kiot-theme-group .kiot-top-icon[title="Chủ đề"],
 .kiot-theme-group .kiot-top-icon[aria-label="Chủ đề"] {
     border: 0 !important;

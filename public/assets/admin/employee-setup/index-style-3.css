@@ -1,0 +1,12 @@
+/* Tách từ resources/views/admin/employee-setup/index.blade.php */
+
+.emp-acc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .emp-pass-wrap { position: relative; }
+    .emp-pass-wrap input { width: 100%; padding-right: 38px; }
+    .emp-pass-eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: none; background: transparent; cursor: pointer; color: #94a3b8; display: inline-flex; }
+    .emp-acc-perm { border: 1px solid #e8eef5; border-radius: 10px; padding: 16px; margin-top: 16px; }
+    .emp-acc-perm-title { font-size: 15px; font-weight: 700; color: #0f172a; }
+    .emp-acc-perm-sub { font-size: 13px; color: #64748b; margin-top: 2px; }
+    .emp-acc-check { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; font-size: 14px; color: #334155; cursor: pointer; }
+    .emp-acc-check input { width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; accent-color: var(--app-primary); }
+    @media (max-width: 760px) { .emp-acc-grid { grid-template-columns: 1fr; } }
