@@ -9,6 +9,7 @@
     <link rel="icon" type="image/jpeg" href="{{ asset('favicon.jfif') }}">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="stylesheet" href="{{ asset('assets/admin/layouts/theme-kiot-icon.css') }}">
 </head>
 
 <body class="bg-slate-100 text-slate-800">
@@ -31,7 +32,10 @@
                 </a>
 
                 <div class="kiot-top-actions">
-                    <span class="kiot-theme-group" style="display:inline-flex;align-items:center;gap:6px;"><button type="button" class="kiot-top-icon" title="Chủ đề" style="padding:0;width:auto;">🎨</button><span class="kiot-top-label" style="cursor:pointer;" onclick="event.stopPropagation(); this.previousElementSibling.click();">Chủ đề</span></span>
+                    <span class="kiot-theme-group" style="display:inline-flex;align-items:center;gap:6px;">
+    <button type="button" class="kiot-top-icon" title="Chủ đề" aria-label="Chủ đề" style="padding:0;width:auto;">🎨</button>
+    <span class="kiot-top-label" style="cursor:pointer;" onclick="event.stopPropagation(); this.previousElementSibling.click();">Chủ đề</span>
+</span>
                     <div class="kiot-help-box" style="position:relative;display:inline-flex;">
                         <button type="button" class="kiot-top-icon" title="Hỗ trợ" onclick="event.stopPropagation(); this.closest('.kiot-help-box').classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.2a2.8 2.8 0 0 1 5.4 1c0 1.8-2.6 2.4-2.6 2.4"/>
                        <circle cx="12" cy="16.6" r=".6" fill="currentColor"/></svg> <span class="kiot-top-label">Hỗ trợ</span></button>

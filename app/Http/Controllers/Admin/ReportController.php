@@ -65,56 +65,136 @@ class ReportController extends Controller
             'finance' => 'tài chính',
         ];
 
-        $table = $interest === 'orders' && Schema::hasTable('orders') ? 'orders' : 'invoices';
+        /*
+         * Báo cáo cuối ngày:
+         * - sales và orders đều lấy từ bảng orders.
+         * - invoices chỉ dùng khi hệ thống thật sự có nghiệp vụ hóa đơn riêng.
+         */
+        $table = in_array($interest, ['sales', 'orders'], true) && Schema::hasTable('orders')
+            ? 'orders'
+            : 'invoices';
+
         $total = 0;
         $quantity = 0;
         $count = 0;
 
         if (Schema::hasTable($table)) {
-            $dateCol = $this->col($table, ['created_at', 'invoice_date', 'sale_date', 'date', 'order_date']);
-            $moneyCol = $this->col($table, ['total_amount', 'grand_total', 'final_total', 'total', 'amount', 'paid_amount']);
-            $customerCol = $this->col($table, ['customer_name', 'customer_phone', 'customer_code']);
-            $employeeCol = $this->col($table, ['employee_name', 'seller_name', 'staff_name']);
-            $creatorCol = $this->col($table, ['created_by_name', 'creator_name', 'user_name']);
-            $paymentCol = $this->col($table, ['payment_method', 'payment_type']);
-            $saleMethodCol = $this->col($table, ['sale_method', 'delivery_method', 'shipping_method']);
+            if ($table === 'orders') {
+                $dateCol = $this->col('orders', ['order_date', 'created_at', 'date']);
+                $moneyCol = $this->col('orders', [
+                    'customer_need_pay',
+                    'total_amount',
+                    'grand_total',
+                    'final_total',
+                    'total',
+                    'amount',
+                    'paid_amount',
+                ]);
+                $customerNameCol = $this->col('orders', ['customer_name', 'receiver_name']);
+                $customerPhoneCol = $this->col('orders', ['customer_phone', 'receiver_phone']);
+                $userIdCol = $this->col('orders', ['user_id', 'employee_id', 'staff_id']);
+                $statusCol = $this->col('orders', ['status']);
+                $paymentCol = $this->col('orders', ['payment_method', 'payment_type']);
+                $saleMethodCol = $this->col('orders', ['sale_type', 'sale_method', 'delivery_method', 'shipping_method']);
 
-            $query = DB::table($table);
+                $query = DB::table('orders');
 
-            if ($dateCol) {
-                $query->whereDate($dateCol, $date);
-            }
-
-            if ($request->filled('customer') && $customerCol) {
-                $query->where($customerCol, 'like', '%' . $request->customer . '%');
-            }
-
-            if ($request->filled('employee') && $employeeCol) {
-                $query->where($employeeCol, 'like', '%' . $request->employee . '%');
-            }
-
-            if ($request->filled('creator') && $creatorCol) {
-                $query->where($creatorCol, 'like', '%' . $request->creator . '%');
-            }
-
-            if ($request->filled('payment') && $paymentCol) {
-                $query->where($paymentCol, 'like', '%' . $request->payment . '%');
-            }
-
-            if ($request->filled('sale_method') && $saleMethodCol) {
-                $query->where($saleMethodCol, 'like', '%' . $request->sale_method . '%');
-            }
-
-            $rows = $query->get();
-            $count = $rows->count();
-            $total = $moneyCol ? (float) $rows->sum($moneyCol) : 0;
-
-            $itemTable = $table === 'orders' ? 'order_items' : 'invoice_items';
-            if (Schema::hasTable($itemTable) && $count > 0) {
-                $qtyCol = $this->col($itemTable, ['quantity', 'qty']);
-                if ($qtyCol) {
-                    $quantity = (float) DB::table($itemTable)->sum($qtyCol);
+                if ($dateCol) {
+                    $query->whereDate($dateCol, $date);
                 }
+
+                if ($statusCol) {
+                    $query->whereRaw(
+                        "LOWER(COALESCE({$statusCol}, '')) NOT IN (?, ?, ?, ?, ?)",
+                        ['cancelled', 'canceled', 'cancel', 'đã hủy', 'hủy']
+                    );
+                }
+
+                if ($request->filled('customer') && ($customerNameCol || $customerPhoneCol)) {
+                    $keyword = trim((string) $request->customer);
+                    $query->where(function ($builder) use ($keyword, $customerNameCol, $customerPhoneCol) {
+                        if ($customerNameCol) {
+                            $builder->where($customerNameCol, 'like', '%' . $keyword . '%');
+                        }
+
+                        if ($customerPhoneCol) {
+                            $method = $customerNameCol ? 'orWhere' : 'where';
+                            $builder->{$method}($customerPhoneCol, 'like', '%' . $keyword . '%');
+                        }
+                    });
+                }
+
+                if ($request->filled('employee') && $userIdCol && is_numeric($request->employee)) {
+                    $query->where($userIdCol, $request->employee);
+                }
+
+                if ($request->filled('creator') && $userIdCol && is_numeric($request->creator)) {
+                    $query->where($userIdCol, $request->creator);
+                }
+
+                if ($request->filled('payment') && $paymentCol) {
+                    $query->where($paymentCol, 'like', '%' . $request->payment . '%');
+                }
+
+                if ($request->filled('sale_method') && $saleMethodCol) {
+                    $query->where($saleMethodCol, 'like', '%' . $request->sale_method . '%');
+                }
+
+                $rows = $query->get();
+                $count = $rows->count();
+                $total = $moneyCol ? (float) $rows->sum($moneyCol) : 0;
+
+                $orderIds = $rows->pluck('id')->filter()->values();
+
+                if (Schema::hasTable('order_items') && $orderIds->isNotEmpty()) {
+                    $qtyCol = $this->col('order_items', ['quantity', 'qty']);
+                    $orderIdCol = $this->col('order_items', ['order_id']);
+
+                    if ($qtyCol && $orderIdCol) {
+                        $quantity = (float) DB::table('order_items')
+                            ->whereIn($orderIdCol, $orderIds)
+                            ->sum($qtyCol);
+                    }
+                }
+            } else {
+                $dateCol = $this->col($table, ['invoice_date', 'sale_date', 'date', 'created_at']);
+                $moneyCol = $this->col($table, ['total_amount', 'grand_total', 'final_total', 'total', 'amount', 'paid_amount']);
+                $customerCol = $this->col($table, ['customer_name', 'customer_phone', 'customer_code']);
+                $employeeCol = $this->col($table, ['employee_name', 'seller_name', 'staff_name']);
+                $creatorCol = $this->col($table, ['created_by_name', 'creator_name', 'user_name']);
+                $paymentCol = $this->col($table, ['payment_method', 'payment_type']);
+                $saleMethodCol = $this->col($table, ['sale_method', 'delivery_method', 'shipping_method']);
+
+                $query = DB::table($table);
+
+                if ($dateCol) {
+                    $query->whereDate($dateCol, $date);
+                }
+
+                if ($request->filled('customer') && $customerCol) {
+                    $query->where($customerCol, 'like', '%' . $request->customer . '%');
+                }
+
+                if ($request->filled('employee') && $employeeCol) {
+                    $query->where($employeeCol, 'like', '%' . $request->employee . '%');
+                }
+
+                if ($request->filled('creator') && $creatorCol) {
+                    $query->where($creatorCol, 'like', '%' . $request->creator . '%');
+                }
+
+                if ($request->filled('payment') && $paymentCol) {
+                    $query->where($paymentCol, 'like', '%' . $request->payment . '%');
+                }
+
+                if ($request->filled('sale_method') && $saleMethodCol) {
+                    $query->where($saleMethodCol, 'like', '%' . $request->sale_method . '%');
+                }
+
+                $rows = $query->get();
+                $count = $rows->count();
+                $total = $moneyCol ? (float) $rows->sum($moneyCol) : 0;
+                $quantity = $count;
             }
 
             if ($quantity <= 0) {

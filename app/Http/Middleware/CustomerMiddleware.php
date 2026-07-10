@@ -18,7 +18,7 @@ class CustomerMiddleware
         if (Auth::user()->role !== 'customer') {
             abort(403, 'Bạn không có quyền truy cập trang khách hàng.');
         }
-
+        
         return $next($request);
     }
 }

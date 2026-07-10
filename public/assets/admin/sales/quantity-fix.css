@@ -1,0 +1,26 @@
+/* Sửa ô số lượng trong màn hình bán hàng */
+input[type="number"].quantity-input,
+input[type="number"].qty-input,
+input[type="number"].sale-quantity-input,
+input[name*="quantity"],
+input[id*="quantity"],
+.sales-page input[type="number"],
+.sale-page input[type="number"],
+table input[type="number"] {
+    width: 86px !important;
+    min-width: 86px !important;
+    height: 38px !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+/* Tránh nút tăng giảm của trình duyệt che số */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    opacity: 1;
+    width: 18px;
+}

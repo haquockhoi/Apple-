@@ -1,0 +1,17 @@
+/* Làm icon Chủ đề thành trắng đen, giữ nguyên chức năng click */
+.kiot-theme-group .kiot-top-icon[title="Chủ đề"],
+.kiot-theme-group .kiot-top-icon[aria-label="Chủ đề"] {
+    border: 0 !important;
+    background: transparent !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+    width: auto !important;
+    color: #111827 !important;
+    filter: grayscale(1) contrast(1.6) brightness(.65);
+    font-size: 18px !important;
+    line-height: 1 !important;
+}
+
+.kiot-theme-group .kiot-top-label {
+    cursor: pointer !important;
+}

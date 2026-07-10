@@ -1721,3 +1721,41 @@
     }
 </script>
 @endsection
+
+
+@push('styles')
+<link rel="stylesheet" href="{{ asset('assets/admin/sales/quantity-fix.css') }}">
+@endpush
+
+
+@once
+{{-- FIX_QTY_INPUT_WIDTH_START --}}
+<style>
+/* Sửa ô số lượng màn hình bán hàng - web chính */
+#salesTable input[type="number"],
+.sales-table input[type="number"],
+.invoice-table input[type="number"],
+table input[type="number"],
+input[type="number"][name*="quantity"],
+input[type="number"][id*="quantity"],
+input[type="number"].quantity-input,
+input[type="number"].qty-input,
+input[type="number"].sale-quantity-input {
+    width: 92px !important;
+    min-width: 92px !important;
+    max-width: 92px !important;
+    height: 38px !important;
+    padding: 0 12px !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+/* Cho nút +/- có khoảng thở */
+td:has(input[type="number"]) {
+    white-space: nowrap !important;
+}
+</style>
+{{-- FIX_QTY_INPUT_WIDTH_END --}}
+@endonce
