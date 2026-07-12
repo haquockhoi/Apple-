@@ -4,7 +4,7 @@
 const employeePageConfigElement = document.getElementById('employeePageConfig');
 
 const employeePageConfig = employeePageConfigElement
-    ? JSON.parse(employeePageConfigElement.textContent || '{}')
+    ? JSON.parse(employeePageConfigElement.dataset.config || '{}')
     : {
         routes: {},
         csrfToken: ''

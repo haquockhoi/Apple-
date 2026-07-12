@@ -482,16 +482,15 @@
 
 
 @push('scripts')
-    <script id="employeePageConfig" type="application/json">
-        {!! json_encode([
+    <div id="employeePageConfig" hidden
+     data-config="{{ json_encode([
             'csrfToken' => csrf_token(),
             'routes' => [
                 'index' => route('admin.employees.index'),
                 'quickStore' => route('admin.employee-groups.quick-store'),
                 'bulkDestroy' => route('admin.employees.bulk-destroy'),
             ],
-        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
-    </script>
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"></div>
     <script src="{{ asset('assets/admin/employees/index.js') }}" defer></script>
 @endpush
 

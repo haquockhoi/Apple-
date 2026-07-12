@@ -335,9 +335,10 @@
 
     <script src="{{ asset('assets/admin/layouts/admin-layout-script-2.js') }}?v=2"></script>
 
-    <script>
-    window._quickCategoryStoreUrl = "{{ route('admin.categories.quick-store') }}";
-</script>
+    <script
+    src="{{ asset('assets/admin/layouts/manual-script-1.js') }}?v=1"
+    data-config="{{ json_encode(['e0'=>route('admin.categories.quick-store')], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
+></script>
 <script src="{{ asset('js/product-patch.js') }}"></script>
 
 
@@ -405,145 +406,12 @@
 <!-- APPLE_ACCOUNT_HEADER_LINK_START -->
 <link rel="stylesheet" href="{{ asset('assets/admin/layouts/admin-layout-style-7.css') }}?v=7">
 
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const accountUrl = @json(route('admin.account.index'));
-    const accountEmail = @json(auth()->user()->email ?? '');
-    const accountName = @json(
-        auth()->user()->name
+<script
+    src="{{ asset('assets/admin/layouts/manual-script-2.js') }}?v=1"
+    data-config="{{ json_encode(['e0'=>route('admin.account.index'),'e1'=>auth()->user()->email ?? '','e2'=>auth()->user()->name
         ?? auth()->user()->username
-        ?? ''
-    );
-
-    function cleanText(value) {
-        return String(value || '').replace(/\s+/g, ' ').trim();
-    }
-
-    function isVisible(element) {
-        if (!element) return false;
-
-        const style = window.getComputedStyle(element);
-        const rect = element.getBoundingClientRect();
-
-        return style.display !== 'none'
-            && style.visibility !== 'hidden'
-            && rect.width > 0
-            && rect.height > 0;
-    }
-
-    function findAccountHeader() {
-        if (!accountEmail) return null;
-
-        const emailElements = Array.from(
-            document.querySelectorAll('body *')
-        ).filter(function (element) {
-            return element.children.length === 0
-                && cleanText(element.textContent) === cleanText(accountEmail)
-                && isVisible(element);
-        });
-
-        for (const emailElement of emailElements) {
-            let element = emailElement;
-
-            /*
-             * Đi ngược lên các thẻ cha để tìm khối có:
-             * - email;
-             * - tên người dùng;
-             * - chiều cao giống hàng đầu menu avatar.
-             */
-            for (let level = 0; level < 7 && element; level++) {
-                const rect = element.getBoundingClientRect();
-                const text = cleanText(element.textContent);
-
-                const containsEmail = text.includes(cleanText(accountEmail));
-                const containsName =
-                    !accountName || text.includes(cleanText(accountName));
-
-                const validSize =
-                    rect.width >= 190 &&
-                    rect.width <= 500 &&
-                    rect.height >= 48 &&
-                    rect.height <= 125;
-
-                if (
-                    containsEmail &&
-                    containsName &&
-                    validSize &&
-                    isVisible(element)
-                ) {
-                    return element;
-                }
-
-                element = element.parentElement;
-            }
-        }
-
-        return null;
-    }
-
-    function enhanceAccountHeader() {
-        const header = findAccountHeader();
-
-        if (!header || header.dataset.appleAccountHeaderReady === '1') {
-            return;
-        }
-
-        header.dataset.appleAccountHeaderReady = '1';
-        header.classList.add('apple-account-header-link');
-        header.setAttribute('role', 'link');
-        header.setAttribute('tabindex', '0');
-        header.setAttribute(
-            'aria-label',
-            'Mở trang quản lý tài khoản'
-        );
-
-        header.addEventListener('click', function (event) {
-            /*
-             * Không chặn nếu người dùng bấm vào liên kết hoặc nút con
-             * đã có chức năng riêng.
-             */
-            const interactive = event.target.closest(
-                'a, button, input, select, textarea'
-            );
-
-            if (interactive && interactive !== header) {
-                return;
-            }
-
-            window.location.href = accountUrl;
-        });
-
-        header.addEventListener('keydown', function (event) {
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                window.location.href = accountUrl;
-            }
-        });
-    }
-
-    enhanceAccountHeader();
-
-    /*
-     * Menu avatar thường chỉ xuất hiện sau khi bấm.
-     * Theo dõi giao diện để sửa ngay khi menu được mở.
-     */
-    const observer = new MutationObserver(function () {
-        enhanceAccountHeader();
-    });
-
-    observer.observe(document.body, {
-        childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: ['class', 'style']
-    });
-
-    document.addEventListener('click', function () {
-        window.setTimeout(enhanceAccountHeader, 20);
-        window.setTimeout(enhanceAccountHeader, 150);
-    });
-});
-</script>
+        ?? ''], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
+></script>
 <!-- APPLE_ACCOUNT_HEADER_LINK_END -->
 
 

@@ -129,55 +129,8 @@
 
 <link rel="stylesheet" href="{{ asset('assets/split-css/admin/employee-setup/attendance.blade-style-1-2bfbcc20.css') }}?v=1">
 
-<script>
-(function () {
-    const CSRF = "{{ csrf_token() }}";
-    const TK_URL = "{{ route('admin.employee-setup.timekeeping.store') }}";
-    let timer = null;
-
-    function v(id) { return parseInt(document.getElementById(id).value, 10) || 0; }
-    function vf(id) { return parseFloat(document.getElementById(id).value) || 0; }
-    function c(id) { return document.getElementById(id).checked; }
-
-    window.tkToggleHalf = function () { document.getElementById('tkHalfOpts').style.display = c('tkHalf') ? 'block' : 'none'; };
-
-    function save() {
-        const payload = {
-            standard_minutes: Math.round(vf('tkStdHours') * 60),
-            half_day_enabled: c('tkHalf'),
-            half_day_max_minutes: v('tkHalfMaxH') * 60 + v('tkHalfMaxM'),
-            half_day_min_minutes: v('tkHalfMinH') * 60 + v('tkHalfMinM'),
-            half_day_record_late: c('tkHalfLate'),
-            late_enabled: c('tkLate'),
-            late_minutes: v('tkLateMin'),
-            early_enabled: c('tkEarly'),
-            early_minutes: v('tkEarlyMin'),
-            ot_before_enabled: c('tkOtBefore'),
-            ot_before_minutes: v('tkOtBeforeMin'),
-            ot_after_enabled: c('tkOtAfter'),
-            ot_after_minutes: v('tkOtAfterMin'),
-            single_inout_enabled: c('tkSingle'),
-            auto_checkin: c('tkAuto'),
-            checkin_no_schedule: c('tkNoSched'),
-        };
-        fetch(TK_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': CSRF },
-            body: JSON.stringify(payload)
-        })
-        .then(function (r) { return r.json(); })
-        .then(function (d) { if (d.ok) appToast(d.message || 'Đã lưu', true); else appToast('Có lỗi xảy ra', false); })
-        .catch(function () { appToast('Không kết nối được máy chủ', false); });
-    }
-
-    function scheduleSave() { clearTimeout(timer); timer = setTimeout(save, 700); }
-
-    document.querySelectorAll('.tk-auto').forEach(function (el) {
-        el.addEventListener('change', scheduleSave);
-        el.addEventListener('input', scheduleSave);
-    });
-
-    tkToggleHalf();
-})();
-</script>
+<script
+    src="{{ asset('assets/admin/employee-setup/attendance/manual-script-1.js') }}?v=1"
+    data-config="{{ json_encode(['e0'=>csrf_token(),'e1'=>route('admin.employee-setup.timekeeping.store')], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
+></script>
 @endsection

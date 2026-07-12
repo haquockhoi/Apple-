@@ -35,8 +35,6 @@
     </form>
     <form id="logoutForm" method="POST" action="{{ route('logout') }}" style="display:none">@csrf</form>
 </div>
-<script>
-function toggleRecovery(){const a=document.getElementById('tfaCodeBox'),b=document.getElementById('tfaRecoveryBox');const recovery=b.style.display==='none';a.style.display=recovery?'none':'';b.style.display=recovery?'':'none';document.querySelector('[name="'+(recovery?'recovery_code':'code')+'"]').focus();event.currentTarget.textContent=recovery?'Dùng mã từ ứng dụng xác thực':'Dùng mã khôi phục';}
-</script>
+<script src="{{ asset('assets/auth/account-two-factor-challenge/manual-script-1.js') }}?v=1"></script>
 </body>
 </html>

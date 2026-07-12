@@ -19,15 +19,8 @@
 
 <link rel="stylesheet" href="{{ asset('assets/split-css/partials/language-switcher.blade-style-1-f1b9deaa.css') }}?v=1">
 
-<script>
-window.AppI18nConfig = {
-    current: @json($appleLocale),
-    switchUrl: @json(route('locale.switch', ['locale' => '__LOCALE__'])),
-    csrf: @json(csrf_token()),
-    translations: {
-        vi: @json($appleViTranslations),
-        en: @json($appleEnTranslations)
-    }
-};
-</script>
+<script
+    src="{{ asset('assets/partials/language-switcher/manual-script-1.js') }}?v=1"
+    data-config="{{ json_encode(['e0'=>$appleLocale,'e1'=>route('locale.switch', ['locale' => '__LOCALE__']),'e2'=>csrf_token(),'e3'=>$appleViTranslations,'e4'=>$appleEnTranslations], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
+></script>
 <script src="{{ asset('js/apple-i18n.js') }}?v={{ file_exists($appleI18nAsset) ? filemtime($appleI18nAsset) : time() }}"></script>

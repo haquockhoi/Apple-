@@ -75,40 +75,8 @@
 
 <link rel="stylesheet" href="{{ asset('assets/split-css/admin/employee-setup/zalo.blade-style-1-68735cfd.css') }}?v=1">
 
-<script>
-(function () {
-    const CSRF = "{{ csrf_token() }}";
-    const STORE_URL = "{{ route('admin.employee-setup.zalo.store') }}";
-
-    function toast(msg, ok) { if (typeof appToast === 'function') appToast(msg, ok); }
-
-    window.zlSave = function () {
-        const payload = {
-            zalo_enabled: document.getElementById('zlEnabled').checked,
-            zalo_allow_attendance: document.getElementById('zlAllowAttendance').checked,
-            zalo_allow_salary: document.getElementById('zlAllowSalary').checked,
-        };
-        fetch(STORE_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': CSRF },
-            body: JSON.stringify(payload),
-        })
-        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
-        .then(function (r) {
-            if (r.ok && r.d.ok) toast(r.d.message || 'Đã lưu', true);
-            else toast((r.d && r.d.message) || 'Có lỗi xảy ra', false);
-        })
-        .catch(function () { toast('Không kết nối được máy chủ', false); });
-    };
-
-    window.zlShareLink = function () {
-        const link = window.location.origin + '/cham-cong';
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(link).then(function () { toast('Đã copy đường dẫn chấm công', true); });
-        } else {
-            toast('Đường dẫn: ' + link, true);
-        }
-    };
-})();
-</script>
+<script
+    src="{{ asset('assets/admin/employee-setup/zalo/manual-script-1.js') }}?v=1"
+    data-config="{{ json_encode(['e0'=>csrf_token(),'e1'=>route('admin.employee-setup.zalo.store')], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
+></script>
 @endsection

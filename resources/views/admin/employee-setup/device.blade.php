@@ -39,11 +39,5 @@
 
 <link rel="stylesheet" href="{{ asset('assets/split-css/admin/employee-setup/device.blade-style-1-0b09df70.css') }}?v=1">
 
-<script>
-    function dvPlaceholder(e, msg) {
-        e.preventDefault();
-        if (typeof appToast === 'function') appToast(msg, false);
-        else alert(msg);
-    }
-</script>
+<script src="{{ asset('assets/admin/employee-setup/device/manual-script-1.js') }}?v=1"></script>
 @endsection

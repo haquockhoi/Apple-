@@ -314,93 +314,10 @@
 
     <link rel="stylesheet" href="{{ asset('assets/admin/purchase-orders/index-style-1.css') }}?v=1">
 
-    <script>
-        function togglePurchaseDetail(purchaseId) {
-            const detailRow = document.getElementById('purchase-detail-' + purchaseId);
-            const clickedRow = detailRow ? detailRow.previousElementSibling : null;
-            if (!detailRow || !clickedRow) return;
-            const isOpening = detailRow.classList.contains('hidden');
-            document.querySelectorAll('.kiot-purchase-detail-row').forEach(r => r.classList.add('hidden'));
-            document.querySelectorAll('.kiot-purchase-row').forEach(r => r.classList.remove('active'));
-            if (isOpening) {
-                detailRow.classList.remove('hidden');
-                clickedRow.classList.add('active');
-                detailRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
-        }
-
-        function switchPdTab(id, which) {
-            const info = document.getElementById('pdPaneInfo-' + id);
-            const pay = document.getElementById('pdPanePay-' + id);
-            const tabInfo = document.getElementById('pdTabInfo-' + id);
-            const tabPay = document.getElementById('pdTabPay-' + id);
-            if (!info || !pay) return;
-            if (which === 'pay') {
-                info.style.display = 'none'; pay.style.display = 'block';
-                if (tabPay) tabPay.classList.add('active');
-                if (tabInfo) tabInfo.classList.remove('active');
-            } else {
-                info.style.display = 'block'; pay.style.display = 'none';
-                if (tabInfo) tabInfo.classList.add('active');
-                if (tabPay) tabPay.classList.remove('active');
-            }
-        }
-
-        let poFilterTimer = null;
-        function applyPoFilters() {
-            const params = new URLSearchParams();
-            const kw = document.getElementById('poSearch').value.trim();
-            if (kw) params.set('keyword', kw);
-            document.querySelectorAll('.po-status-check:checked').forEach(c => params.append('status[]', c.value));
-            const timeMode = document.querySelector('input[name="purchase_time"]:checked');
-            if (timeMode && timeMode.value === 'custom') {
-                const f = document.getElementById('poDateFrom').value;
-                const t = document.getElementById('poDateTo').value;
-                if (f) params.set('date_from', f);
-                if (t) params.set('date_to', t);
-            }
-            const creator = document.getElementById('poCreator').value;
-            if (creator) params.set('user_id', creator);
-            const receiver = document.getElementById('poReceiver').value;
-            if (receiver) params.set('received_by', receiver);
-
-            const base = '{{ route('admin.purchase-orders.index') }}';
-            const url = base + (params.toString() ? ('?' + params.toString()) : '');
-
-            fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
-                .then(r => r.text())
-                .then(html => {
-                    const doc = new DOMParser().parseFromString(html, 'text/html');
-                    const nr = doc.getElementById('poResults');
-                    if (nr) document.getElementById('poResults').innerHTML = nr.innerHTML;
-                    const nt = doc.getElementById('poTotalCount');
-                    if (nt) document.getElementById('poTotalCount').textContent = nt.textContent;
-                    window.history.replaceState(null, '', url);
-                })
-                .catch(() => {});
-        }
-
-        document.addEventListener('DOMContentLoaded', function () {
-            document.querySelectorAll('.po-status-check').forEach(c => c.addEventListener('change', applyPoFilters));
-            document.querySelectorAll('input[name="purchase_time"]').forEach(r => r.addEventListener('change', function () {
-                const box = document.getElementById('poDateCustom');
-                if (box) box.style.display = this.value === 'custom' ? 'grid' : 'none';
-                if (this.value !== 'custom') {
-                    document.getElementById('poDateFrom').value = '';
-                    document.getElementById('poDateTo').value = '';
-                    applyPoFilters();
-                }
-            }));
-            document.getElementById('poDateFrom')?.addEventListener('change', applyPoFilters);
-            document.getElementById('poDateTo')?.addEventListener('change', applyPoFilters);
-           document.getElementById('poCreator')?.addEventListener('change', applyPoFilters);
-            document.getElementById('poReceiver')?.addEventListener('change', applyPoFilters);
-            document.getElementById('poSearch')?.addEventListener('input', function () {
-                clearTimeout(poFilterTimer);
-                poFilterTimer = setTimeout(applyPoFilters, 400);
-            });
-        });
-    </script>
+    <script
+    src="{{ asset('assets/admin/purchase-orders/manual-script-1.js') }}?v=1"
+    data-config="{{ json_encode(['e0'=>route('admin.purchase-orders.index')], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
+></script>
 
 <link rel="stylesheet" href="{{ asset('assets/admin/purchase-orders/index-style-2.css') }}?v=2">
 
@@ -424,72 +341,10 @@
 </div>
 <div id="poToast" class="po-toast"></div>
 
-<script>
-function poToast(msg, ok){
-    const t = document.getElementById('poToast');
-    if(!t) return;
-    t.textContent = msg;
-    t.style.background = ok === false ? '#dc2626' : '#16a34a';
-    t.classList.add('show');
-    clearTimeout(window._poToastTimer);
-    window._poToastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
-}
-
-function savePurchaseDetail(id){
-    const ta = document.getElementById('pdNote-' + id);
-    const note = ta ? ta.value : '';
-    const meta = document.querySelector('meta[name="csrf-token"]');
-    const token = meta ? meta.content : (document.querySelector('input[name="_token"]') ? document.querySelector('input[name="_token"]').value : '');
-    fetch('/admin/purchase-orders/' + id + '/quick-update', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-CSRF-TOKEN': token },
-        body: JSON.stringify({ note: note })
-    })
-    .then(function(r){ return r.json(); })
-    .then(function(d){ poToast(d.message || 'Đã lưu phiếu nhập.', true); })
-    .catch(function(){ poToast('Lưu thất bại, thử lại nhé.', false); });
-}
-
-let poLabelData = [];
-function openLabelModal(btn){
-    try { poLabelData = JSON.parse(btn.dataset.labels || '[]'); } catch(e){ poLabelData = []; }
-    const tb = document.getElementById('poLabelRows');
-    tb.innerHTML = poLabelData.map(function(it, i){
-        return '<tr><td>' + (it.code || '') + '</td><td>' + (it.name || '') + '</td><td class="text-center"><input type="number" min="0" class="po-label-qty" data-i="' + i + '" value="' + (it.qty || 1) + '" style="width:90px;padding:5px 7px;border:1px solid #cbd5e1;border-radius:5px;text-align:right;"></td></tr>';
-    }).join('');
-    document.getElementById('poLabelModal').style.display = 'flex';
-}
-function closeLabelModal(){ document.getElementById('poLabelModal').style.display = 'none'; }
-
-function printLabels(){
-    document.querySelectorAll('.po-label-qty').forEach(function(inp){
-        const i = parseInt(inp.dataset.i);
-        if(poLabelData[i]) poLabelData[i].qty = Math.max(0, parseInt(inp.value) || 0);
-    });
-    let cells = '';
-    poLabelData.forEach(function(it){
-        for(let k = 0; k < (it.qty || 0); k++){
-            const price = (it.price || 0).toLocaleString('vi-VN');
-            cells += '<div class="lbl"><div class="lbl-name">' + (it.name || '') + '</div>' +
-                     '<svg class="bc" data-code="' + (it.code || '') + '"></svg>' +
-                     '<div class="lbl-code">' + (it.code || '') + '</div>' +
-                     '<div class="lbl-price">Giá: ' + price + ' đ</div></div>';
-        }
-    });
-    if(!cells){ poToast('Chưa có tem nào để in.', false); return; }
-    const w = window.open('', '_blank');
-    w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>In tem mã</title>' +
-        '<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"><\/script>' +
-        '<link rel="stylesheet" href="{{ asset('assets/admin/purchase-orders/index-style-3.css') }}?v=3"></head><body>' +
-        '<div class="bar"><button onclick="window.print()">🖨 In</button></div>' +
-        '<div class="sheet">' + cells + '</div>' +
-        '<script>window.onload=function(){try{document.querySelectorAll(".bc").forEach(function(s){JsBarcode(s,s.getAttribute("data-code")||"0",{format:"CODE128",displayValue:false,height:40,margin:0});});}catch(e){}};<\/script>' +
-        '</body></html>');
-    w.document.close();
-    closeLabelModal();
-    poToast('Đã mở bản in tem.', true);
-}
-</script>
+<script
+    src="{{ asset('assets/admin/purchase-orders/manual-script-2.js') }}?v=1"
+    data-config="{{ json_encode(['e0'=>asset('assets/admin/purchase-orders/index-style-3.css')], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
+></script>
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
 <link rel="stylesheet" href="{{ asset('assets/admin/purchase-orders/index-style-4.css') }}?v=4">
 
@@ -511,71 +366,8 @@ function printLabels(){
 
 <script src="{{ asset('assets/admin/purchase-orders/index-script-1.js') }}?v=1"></script>
 
-<script>
-        function poBulkToast(msg, isError) {
-            const t = document.createElement('div');
-            t.textContent = msg;
-            t.style.cssText = 'position:fixed;bottom:24px;right:24px;z-index:99999;color:#fff;padding:12px 18px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.2);font-size:14px;background:' + (isError ? '#dc2626' : '#16a34a') + ';';
-            document.body.appendChild(t);
-            setTimeout(function () { t.remove(); }, 2500);
-        }
-        function poHeaderCheck() {
-            return document.querySelector('.kiot-table thead input[type="checkbox"]');
-        }
-        function poGetChecks() {
-            return Array.prototype.slice.call(document.querySelectorAll('.po-row-check'));
-        }
-        function poUpdateBulkBar() {
-            const checks = poGetChecks();
-            const selected = checks.filter(function (c) { return c.checked; });
-            const bar = document.getElementById('poBulkBar');
-            const count = document.getElementById('poSelectedCount');
-            if (count) count.textContent = selected.length;
-            if (bar) bar.style.display = selected.length ? 'flex' : 'none';
-            const all = poHeaderCheck();
-            if (all) all.checked = checks.length > 0 && selected.length === checks.length;
-        }
-        document.addEventListener('change', function (e) {
-            if (e.target && e.target.classList && e.target.classList.contains('po-row-check')) {
-                poUpdateBulkBar();
-            }
-        });
-        document.addEventListener('DOMContentLoaded', function () {
-            const all = poHeaderCheck();
-            if (all) {
-                all.style.cursor = 'pointer';
-                all.addEventListener('change', function () {
-                    poGetChecks().forEach(function (c) { c.checked = all.checked; });
-                    poUpdateBulkBar();
-                });
-            }
-        });
-        async function poBulkDelete() {
-            const ids = poGetChecks().filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
-            if (!ids.length) return;
-            const ok = await appConfirm('Xóa ' + ids.length + ' phiếu nhập đã chọn? Tồn kho sẽ được trừ lại. Hành động này không thể hoàn tác.', { title: 'Xóa phiếu nhập', okText: 'Xóa', cancelText: 'Bỏ qua' });
-            if (!ok) return;
-            try {
-                const res = await fetch('{{ route("admin.purchase-orders.bulk-destroy") }}', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json',
-                        'X-Requested-With': 'XMLHttpRequest',
-                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                    },
-                    body: JSON.stringify({ ids: ids })
-                });
-                const result = await res.json().catch(function () { return {}; });
-                if (!res.ok || !result.success) {
-                    poBulkToast(result.message || 'Không thể xóa phiếu nhập.', true);
-                    return;
-                }
-                poBulkToast(result.message || 'Đã xóa phiếu nhập.');
-                setTimeout(function () { location.reload(); }, 800);
-            } catch (e) {
-                poBulkToast('Có lỗi khi xóa.', true);
-            }
-        }
-    </script>
+<script
+    src="{{ asset('assets/admin/purchase-orders/manual-script-3.js') }}?v=1"
+    data-config="{{ json_encode(['e0'=>route("admin.purchase-orders.bulk-destroy"),'e1'=>csrf_token()], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
+></script>
 @endsection

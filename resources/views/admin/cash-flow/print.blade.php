@@ -25,8 +25,6 @@
         <div><strong>Chủ cửa hàng</strong><span>(Ký, ghi rõ họ tên)</span></div>
     </div>
 </div>
-<script>
-    window.addEventListener('load', () => window.print());
-</script>
+<script src="{{ asset('assets/admin/cash-flow/print/manual-script-1.js') }}?v=1"></script>
 </body>
 </html>

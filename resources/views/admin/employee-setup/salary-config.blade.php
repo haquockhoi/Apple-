@@ -119,35 +119,8 @@
 
 <link rel="stylesheet" href="{{ asset('assets/split-css/admin/employee-setup/salary-config.blade-style-1-0176803f.css') }}?v=1">
 
-<script>
-(function () {
-    const CSRF = "{{ csrf_token() }}";
-    const URL = "{{ route('admin.employee-setup.payroll-setting.store') }}";
-    let timer = null;
-
-    function save() {
-        const rev = document.querySelector('input[name="scRevenue"]:checked');
-        const payload = {
-            pay_start_day: +document.getElementById('scStartDay').value,
-            auto_create: document.getElementById('scAutoCreate').checked,
-            auto_update: document.getElementById('scAutoUpdate').checked,
-            revenue_basis: rev ? rev.value : 'after_discount',
-        };
-        fetch(URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': CSRF },
-            body: JSON.stringify(payload)
-        })
-        .then(function (r) { return r.json(); })
-        .then(function (d) { if (d.ok) appToast(d.message || 'Đã lưu', true); else appToast('Có lỗi xảy ra', false); })
-        .catch(function () { appToast('Không kết nối được máy chủ', false); });
-    }
-    function scheduleSave() { clearTimeout(timer); timer = setTimeout(save, 700); }
-
-    document.querySelectorAll('.sc-auto').forEach(function (el) {
-        el.addEventListener('change', scheduleSave);
-        el.addEventListener('input', scheduleSave);
-    });
-})();
-</script>
+<script
+    src="{{ asset('assets/admin/employee-setup/salary-config/manual-script-1.js') }}?v=1"
+    data-config="{{ json_encode(['e0'=>csrf_token(),'e1'=>route('admin.employee-setup.payroll-setting.store')], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
+></script>
 @endsection

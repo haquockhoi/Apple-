@@ -205,143 +205,10 @@
 
 <link rel="stylesheet" href="{{ asset('assets/admin/employee-setup/index-style-2.css') }}?v=2">
 
-<script>
-(function () {
-    const CSRF = "{{ csrf_token() }}";
-    const STORE_URL = "{{ route('admin.employee-setup.employees.store') }}";
-
-    const modal = document.getElementById('empStaffModal');
-    const list = document.getElementById('empStaffList');
-    const tpl = document.getElementById('empStaffBlockTpl');
-
-    function addBlock() {
-        const node = tpl.content.firstElementChild.cloneNode(true);
-        list.appendChild(node);
-        renumber();
-    }
-
-    function renumber() {
-        const blocks = list.querySelectorAll('.emp-staff-block');
-        blocks.forEach(function (b, i) {
-            b.querySelector('.emp-staff-no').textContent = (i + 1);
-            const del = b.querySelector('.emp-staff-del');
-            if (del) del.style.display = blocks.length > 1 ? 'inline-flex' : 'none';
-        });
-    }
-
-    window.empAddStaffOpen = function () {
-        list.innerHTML = '';
-        addBlock();
-        modal.classList.add('open');
-        document.body.style.overflow = 'hidden';
-    };
-
-    window.empAddStaffClose = function () {
-        modal.classList.remove('open');
-        document.body.style.overflow = '';
-    };
-
-    window.empAddStaffBlock = function () {
-        addBlock();
-    };
-
-    window.empRemoveStaffBlock = function (btn) {
-        const block = btn.closest('.emp-staff-block');
-        if (block) block.remove();
-        renumber();
-    };
-
-    window.empAddStaffSave = function () {
-        const blocks = list.querySelectorAll('.emp-staff-block');
-        const employees = [];
-        let invalid = false;
-
-        blocks.forEach(function (b) {
-            const name = b.querySelector('.emp-staff-name').value.trim();
-            const phone = b.querySelector('.emp-staff-phone').value.trim();
-            const userId = b.querySelector('.emp-staff-account').value;
-            if (!name) { invalid = true; return; }
-            employees.push({ name: name, phone: phone, user_id: userId || null });
-        });
-
-        if (invalid || employees.length === 0) {
-            appToast('Vui lòng nhập tên cho tất cả nhân viên', false);
-            return;
-        }
-
-        const btn = document.getElementById('empStaffSaveBtn');
-        btn.disabled = true;
-
-        fetch(STORE_URL, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json',
-                'X-CSRF-TOKEN': CSRF
-            },
-            body: JSON.stringify({ employees: employees })
-        })
-        .then(function (res) { return res.json().then(function (d) { return { ok: res.ok, d: d }; }); })
-        .then(function (r) {
-            btn.disabled = false;
-            if (r.ok && r.d.ok) {
-                appToast(r.d.message || 'Đã thêm nhân viên', true);
-                empAddStaffClose();
-                setTimeout(function () { location.reload(); }, 600);
-            } else {
-                appToast(r.d.message || 'Có lỗi xảy ra, vui lòng kiểm tra lại', false);
-            }
-        })
-        .catch(function () {
-            btn.disabled = false;
-            appToast('Không kết nối được máy chủ', false);
-        });
-    };
-
-    /* ====== JS dropdown tài khoản (PHẦN BỊ THIẾU) ====== */
-    window.empAccToggle = function (ctrl) {
-        const dd = ctrl.closest('.emp-account-dd');
-        const wasOpen = dd.classList.contains('open');
-        document.querySelectorAll('.emp-account-dd.open').forEach(function (d) { d.classList.remove('open'); });
-        if (!wasOpen) {
-            dd.classList.add('open');
-            const s = dd.querySelector('.emp-account-search input');
-            if (s) { s.value = ''; empAccFilter(s); setTimeout(function () { s.focus(); }, 0); }
-        }
-    };
-
-    window.empAccPick = function (item) {
-        const dd = item.closest('.emp-account-dd');
-        const id = item.getAttribute('data-id') || '';
-        dd.querySelector('.emp-staff-account').value = id;
-        const ctrl = dd.querySelector('.emp-account-control');
-        const nameEl = item.querySelector('.emp-account-name');
-        ctrl.querySelector('.emp-account-text').textContent = id ? (nameEl ? nameEl.textContent : item.textContent.trim()) : 'Chọn Tài khoản';
-        ctrl.classList.toggle('placeholder', !id);
-        dd.classList.remove('open');
-    };
-
-    window.empAccFilter = function (input) {
-        const q = input.value.trim().toLowerCase();
-        const list = input.closest('.emp-account-panel').querySelector('.emp-account-list');
-        list.querySelectorAll('.emp-account-item').forEach(function (it) {
-            if (it.classList.contains('is-default')) { it.style.display = q ? 'none' : ''; return; }
-            const s = it.getAttribute('data-search') || '';
-            it.style.display = s.indexOf(q) !== -1 ? '' : 'none';
-        });
-    };
-
-    document.addEventListener('click', function (e) {
-        if (!e.target.closest('.emp-account-dd')) {
-            document.querySelectorAll('.emp-account-dd.open').forEach(function (d) { d.classList.remove('open'); });
-        }
-    });
-
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && modal.classList.contains('open')) empAddStaffClose();
-    });
-})();
-</script>
+<script
+    src="{{ asset('assets/admin/employee-setup/manual-script-1.js') }}?v=1"
+    data-config="{{ json_encode(['e0'=>csrf_token(),'e1'=>route('admin.employee-setup.employees.store')], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
+></script>
 
 {{-- ===== Modal: Tạo tài khoản người dùng ===== --}}
 <div id="empAccountModal" class="emp-modal" style="z-index:100001;">
@@ -398,108 +265,10 @@
 
 <link rel="stylesheet" href="{{ asset('assets/admin/employee-setup/index-style-3.css') }}?v=3">
 
-<script>
-(function () {
-    const CSRF = "{{ csrf_token() }}";
-    const ACC_URL = "{{ route('admin.employee-setup.accounts.store') }}";
-    const accModal = document.getElementById('empAccountModal');
-    let targetDD = null;
-
-    const EYE_ON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
-    const EYE_OFF = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg>';
-
-    window.empTogglePass = function (id, btn) {
-        const inp = document.getElementById(id);
-        const show = inp.type === 'password';
-        inp.type = show ? 'text' : 'password';
-        btn.innerHTML = show ? EYE_ON : EYE_OFF;
-    };
-
-    window.empCreateAccountOpenDD = function (btn) {
-        targetDD = btn.closest('.emp-account-dd');
-        targetDD.classList.remove('open');
-        ['accName', 'accPhone', 'accEmail', 'accUsername', 'accPass', 'accPass2'].forEach(function (id) {
-            document.getElementById(id).value = '';
-        });
-        document.getElementById('accRole').value = '';
-        document.getElementById('accPerm1').checked = true;
-        document.getElementById('accPerm2').checked = true;
-        accModal.classList.add('open');
-    };
-
-    window.empCreateAccountClose = function () {
-        accModal.classList.remove('open');
-    };
-
-    window.empCreateAccountSave = function () {
-        const name = document.getElementById('accName').value.trim();
-        const phone = document.getElementById('accPhone').value.trim();
-        const email = document.getElementById('accEmail').value.trim();
-        const username = document.getElementById('accUsername').value.trim();
-        const pass = document.getElementById('accPass').value;
-        const pass2 = document.getElementById('accPass2').value;
-        const role = document.getElementById('accRole').value;
-
-        if (!name) { appToast('Vui lòng nhập tên hiển thị', false); return; }
-        if (!email) { appToast('Vui lòng nhập email', false); return; }
-        if (!pass) { appToast('Vui lòng nhập mật khẩu', false); return; }
-        if (pass.length < 6) { appToast('Mật khẩu tối thiểu 6 ký tự', false); return; }
-        if (pass !== pass2) { appToast('Mật khẩu nhập lại không khớp', false); return; }
-
-        const btn = document.getElementById('empAccSaveBtn');
-        btn.disabled = true;
-
-        fetch(ACC_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': CSRF },
-            body: JSON.stringify({
-                name: name, phone: phone, email: email, username: username || null,
-                password: pass, password_confirmation: pass2, role_label: role
-            })
-        })
-        .then(function (res) { return res.json().then(function (d) { return { ok: res.ok, d: d }; }); })
-        .then(function (r) {
-            btn.disabled = false;
-            if (r.ok && r.d.ok) {
-                const acc = r.d.account;
-                function makeAccItem() {
-                    const it = document.createElement('div');
-                    it.className = 'emp-account-item';
-                    it.setAttribute('data-id', acc.id);
-                    it.setAttribute('data-search', ((acc.username || '') + ' ' + (acc.name || '')).toLowerCase());
-                    it.setAttribute('onclick', 'empAccPick(this)');
-                    const top = acc.username || acc.name || acc.label;
-                    let html = '<div class="emp-account-name">' + top + '</div>';
-                    if (acc.username && acc.name) html += '<div class="emp-account-sub">' + acc.name + '</div>';
-                    it.innerHTML = html;
-                    return it;
-                }
-                document.querySelectorAll('.emp-account-list').forEach(function (list) { list.appendChild(makeAccItem()); });
-                const tplList = document.querySelector('#empStaffBlockTpl').content.querySelector('.emp-account-list');
-                if (tplList) tplList.appendChild(makeAccItem());
-                if (targetDD) {
-                    targetDD.querySelector('.emp-staff-account').value = acc.id;
-                    const ctrl = targetDD.querySelector('.emp-account-control');
-                    ctrl.classList.remove('placeholder');
-                    ctrl.querySelector('.emp-account-text').textContent = acc.username || acc.name || acc.label;
-                }
-                appToast(r.d.message || 'Đã tạo tài khoản', true);
-                empCreateAccountClose();
-            } else {
-                appToast(r.d.message || 'Tạo tài khoản thất bại', false);
-            }
-        })
-        .catch(function () {
-            btn.disabled = false;
-            appToast('Không kết nối được máy chủ', false);
-        });
-    };
-
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && accModal.classList.contains('open')) empCreateAccountClose();
-    });
-})();
-</script>
+<script
+    src="{{ asset('assets/admin/employee-setup/manual-script-2.js') }}?v=1"
+    data-config="{{ json_encode(['e0'=>csrf_token(),'e1'=>route('admin.employee-setup.accounts.store')], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
+></script>
 
 @php
     $timeOptions = [];
@@ -582,105 +351,10 @@
 
 <link rel="stylesheet" href="{{ asset('assets/admin/employee-setup/index-style-4.css') }}?v=4">
 
-<script>
-(function () {
-    const CSRF = "{{ csrf_token() }}";
-    const SHIFT_URL = "{{ route('admin.employee-setup.shifts.store') }}";
-    const modal = document.getElementById('empShiftModal');
-    const rows = document.getElementById('empShiftRows');
-    const tpl = document.getElementById('empShiftRowTpl');
-
-    function timeToMin(t) { const p = t.split(':'); return (+p[0]) * 60 + (+p[1]); }
-
-    function addRow() {
-        const node = tpl.content.firstElementChild.cloneNode(true);
-        rows.appendChild(node);
-        empShiftCalc(node.querySelector('.emp-shift-start'));
-        toggleDel();
-    }
-
-    function toggleDel() {
-        const rs = rows.querySelectorAll('.emp-shift-row');
-        rs.forEach(function (r) {
-            const d = r.querySelector('.emp-shift-del');
-            if (d) d.style.display = rs.length > 1 ? 'inline-flex' : 'none';
-        });
-    }
-
-    window.empShiftCalc = function (el) {
-        const row = el.closest('.emp-shift-row');
-        let diff = timeToMin(row.querySelector('.emp-shift-end').value) - timeToMin(row.querySelector('.emp-shift-start').value);
-        if (diff <= 0) diff += 24 * 60;
-        row.querySelector('.emp-shift-total').textContent = (Math.round(diff / 60 * 100) / 100) + 'h';
-    };
-
-    window.empShiftOpen = function () {
-        rows.innerHTML = '';
-        addRow();
-        modal.classList.add('open');
-        document.body.style.overflow = 'hidden';
-    };
-
-    window.empShiftClose = function () {
-        modal.classList.remove('open');
-        document.body.style.overflow = '';
-    };
-
-    window.empShiftAddRow = function () { addRow(); };
-
-    window.empShiftRemoveRow = function (btn) {
-        const r = btn.closest('.emp-shift-row');
-        if (r) r.remove();
-        toggleDel();
-    };
-
-    window.empShiftToggleList = function () {
-        const ex = document.getElementById('empShiftExisting');
-        if (ex) ex.style.display = ex.style.display === 'none' ? 'block' : 'none';
-    };
-
-    window.empShiftSave = function () {
-        const rs = rows.querySelectorAll('.emp-shift-row');
-        const shifts = [];
-        let invalid = false;
-        rs.forEach(function (r) {
-            const name = r.querySelector('.emp-shift-name').value.trim();
-            const start = r.querySelector('.emp-shift-start').value;
-            const end = r.querySelector('.emp-shift-end').value;
-            if (!name) { invalid = true; return; }
-            shifts.push({ name: name, start_time: start, end_time: end });
-        });
-        if (invalid || shifts.length === 0) { appToast('Vui lòng nhập tên cho tất cả ca', false); return; }
-
-        const btn = document.getElementById('empShiftSaveBtn');
-        btn.disabled = true;
-        fetch(SHIFT_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': CSRF },
-            body: JSON.stringify({ shifts: shifts })
-        })
-        .then(function (res) { return res.json().then(function (d) { return { ok: res.ok, d: d }; }); })
-        .then(function (r) {
-            btn.disabled = false;
-            if (r.ok && r.d.ok) {
-                appToast(r.d.message || 'Đã thêm ca làm việc', true);
-                empShiftClose();
-                setTimeout(function () { location.reload(); }, 600);
-            } else {
-                appToast(r.d.message || 'Có lỗi xảy ra', false);
-            }
-        })
-        .catch(function () {
-            btn.disabled = false;
-            appToast('Không kết nối được máy chủ', false);
-        });
-    };
-
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && modal.classList.contains('open')) empShiftClose();
-    });
-})();
-</script>
+<script
+    src="{{ asset('assets/admin/employee-setup/manual-script-3.js') }}?v=1"
+    data-config="{{ json_encode(['e0'=>csrf_token(),'e1'=>route('admin.employee-setup.shifts.store')], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
+></script>
 {{-- ===== Modal: Xếp lịch làm việc ===== --}}
 <div id="empSchedModal" class="emp-modal">
     <div class="emp-modal-backdrop" onclick="empSchedClose()"></div>
@@ -765,144 +439,10 @@
 
 <link rel="stylesheet" href="{{ asset('assets/admin/employee-setup/index-style-5.css') }}?v=5">
 
-<script>
-(function () {
-    const CSRF = "{{ csrf_token() }}";
-    const DATA_URL = "{{ route('admin.employee-setup.schedule.data') }}";
-    const STORE_URL = "{{ route('admin.employee-setup.schedule.store') }}";
-    const DESTROY_URL = "{{ url('admin/employee-setup/schedule') }}";
-
-    const modal = document.getElementById('empSchedModal');
-    const addModal = document.getElementById('empSchedAddModal');
-    let weekStart = null, lastData = null, curShift = null, curDate = null;
-
-    function escapeHtml(s) { return (s || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-
-  function shiftWeek(ws, days) {
-        const dt = new Date(ws + 'T00:00:00');
-        dt.setDate(dt.getDate() + days);
-        const y = dt.getFullYear();
-        const m = String(dt.getMonth() + 1).padStart(2, '0');
-        const d = String(dt.getDate()).padStart(2, '0');
-        return y + '-' + m + '-' + d;
-    }
-    function dateLabel(date) {
-        const dt = new Date(date + 'T00:00:00');
-        const iso = dt.getDay() === 0 ? 7 : dt.getDay();
-        const wd = iso === 7 ? 'Chủ nhật' : 'Thứ ' + (iso + 1);
-        return wd + ', ' + String(dt.getDate()).padStart(2, '0') + '/' + String(dt.getMonth() + 1).padStart(2, '0') + '/' + dt.getFullYear();
-    }
-
-    function fetchWeek(ws) {
-        fetch(DATA_URL + (ws ? ('?week_start=' + ws) : ''), { headers: { 'Accept': 'application/json' } })
-            .then(function (r) { return r.json(); })
-            .then(function (d) { lastData = d; weekStart = d.week_start; renderGrid(d); })
-            .catch(function () { appToast('Không tải được lịch', false); });
-    }
-
-    function renderGrid(data) {
-        document.getElementById('empSchedWeekLabel').textContent = data.week_label;
-        let html = '<table class="emp-sched-table"><thead><tr><th class="emp-sched-corner">Ca làm việc</th>';
-        data.days.forEach(function (d) {
-            html += '<th><span class="emp-sched-dayname">' + d.label + '</span> <span class="emp-sched-daynum' + (d.today ? ' today' : '') + '">' + d.day + '</span></th>';
-        });
-        html += '</tr></thead><tbody>';
-        if (!data.shifts.length) {
-            html += '<tr><td colspan="8" class="emp-sched-empty">Chưa có ca làm việc — hãy tạo ca trước nhé.</td></tr>';
-        } else {
-            data.shifts.forEach(function (s) {
-                html += '<tr><td class="emp-sched-shift"><div class="emp-sched-shift-name">' + escapeHtml(s.name) + '</div><div class="emp-sched-shift-time">' + s.start + ' - ' + s.end + '</div></td>';
-                data.days.forEach(function (d) {
-                    const arr = (data.cells && data.cells[s.id + '_' + d.date]) || [];
-                    let cell = '<td class="emp-sched-cell" onclick="empSchedOpenAdd(' + s.id + ',\'' + d.date + '\')">';
-                    arr.forEach(function (a) {
-                        cell += '<span class="emp-sched-chip">' + escapeHtml(a.name) + '<button type="button" class="emp-sched-chip-x" onclick="event.stopPropagation(); empSchedRemove(' + a.id + ')">×</button></span>';
-                    });
-                    cell += '<span class="emp-sched-add-hint">+ Thêm nhân viên</span></td>';
-                    html += cell;
-                });
-                html += '</tr>';
-            });
-        }
-        html += '</tbody></table>';
-        document.getElementById('empSchedGrid').innerHTML = html;
-    }
-
-    window.empSchedOpen = function () { modal.classList.add('open'); document.body.style.overflow = 'hidden'; fetchWeek(null); };
-    window.empSchedClose = function () { modal.classList.remove('open'); document.body.style.overflow = ''; };
-    window.empSchedPrev = function () { fetchWeek(shiftWeek(weekStart, -7)); };
-    window.empSchedNext = function () { fetchWeek(shiftWeek(weekStart, 7)); };
-    window.empSchedJumpOpen = function () { const j = document.getElementById('empSchedJump'); if (j.showPicker) j.showPicker(); else j.focus(); };
-    window.empSchedJumpTo = function (v) { if (v) fetchWeek(v); };
-
-    window.empSchedOpenAdd = function (shiftId, date) {
-        curShift = shiftId; curDate = date;
-        const s = lastData.shifts.find(function (x) { return x.id === shiftId; });
-        document.getElementById('empSchedAddSub').textContent = (s ? s.name + ' (' + s.start + ' - ' + s.end + ')' : '') + ' | ' + dateLabel(date);
-
-        const assigned = ((lastData.cells && lastData.cells[shiftId + '_' + date]) || []).map(function (a) { return String(a.employee_id); });
-        document.querySelectorAll('#empSchedEmpList .emp-sched-emp-cb').forEach(function (cb) { cb.checked = assigned.indexOf(cb.value) !== -1; });
-        document.querySelectorAll('#empSchedEmpList .emp-sched-emp').forEach(function (l) { l.style.display = ''; });
-        const si = addModal.querySelector('.emp-sched-search input'); if (si) si.value = '';
-
-        document.getElementById('empSchedRepeat').checked = false;
-        document.getElementById('empSchedRepeatOpts').style.display = 'none';
-        document.getElementById('empSchedEnd').value = '';
-        document.getElementById('empSchedHoliday').checked = false;
-        const iso = (function () { const dt = new Date(date + 'T00:00:00'); return dt.getDay() === 0 ? 7 : dt.getDay(); })();
-        document.querySelectorAll('.emp-sched-days button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-d') == iso); });
-
-        addModal.classList.add('open');
-    };
-    window.empSchedAddClose = function () { addModal.classList.remove('open'); };
-    window.empSchedToggleRepeat = function () { document.getElementById('empSchedRepeatOpts').style.display = document.getElementById('empSchedRepeat').checked ? 'block' : 'none'; };
-    window.empSchedToggleDay = function (b) { b.classList.toggle('on'); };
-    window.empSchedSelectAllDays = function () { document.querySelectorAll('.emp-sched-days button').forEach(function (b) { b.classList.add('on'); }); };
-    window.empSchedEmpFilter = function (input) {
-        const q = input.value.trim().toLowerCase();
-        document.querySelectorAll('#empSchedEmpList .emp-sched-emp').forEach(function (l) {
-            l.style.display = (l.getAttribute('data-search') || '').indexOf(q) !== -1 ? '' : 'none';
-        });
-    };
-
-    window.empSchedAddSave = function () {
-        const ids = [];
-        document.querySelectorAll('#empSchedEmpList .emp-sched-emp-cb:checked').forEach(function (cb) { ids.push(+cb.value); });
-        const repeat = document.getElementById('empSchedRepeat').checked;
-        const weekdays = [];
-        if (repeat) document.querySelectorAll('.emp-sched-days button.on').forEach(function (b) { weekdays.push(+b.getAttribute('data-d')); });
-        const endDate = document.getElementById('empSchedEnd').value || null;
-
-        const btn = document.getElementById('empSchedAddSaveBtn'); btn.disabled = true;
-        fetch(STORE_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': CSRF },
-            body: JSON.stringify({ shift_id: curShift, date: curDate, employee_ids: ids, repeat: repeat, weekdays: weekdays, end_date: endDate })
-        })
-        .then(function (res) { return res.json().then(function (d) { return { ok: res.ok, d: d }; }); })
-        .then(function (r) {
-            btn.disabled = false;
-            if (r.ok && r.d.ok) { appToast(r.d.message || 'Đã lưu', true); empSchedAddClose(); fetchWeek(weekStart); }
-            else appToast(r.d.message || 'Có lỗi xảy ra', false);
-        })
-        .catch(function () { btn.disabled = false; appToast('Không kết nối được máy chủ', false); });
-    };
-
-    window.empSchedRemove = function (id) {
-        fetch(DESTROY_URL + '/' + id, { method: 'DELETE', headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': CSRF } })
-            .then(function (r) { return r.json(); })
-            .then(function (d) { if (d.ok) fetchWeek(weekStart); })
-            .catch(function () { appToast('Không xóa được', false); });
-    };
-
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-            if (addModal.classList.contains('open')) empSchedAddClose();
-            else if (modal.classList.contains('open')) empSchedClose();
-        }
-    });
-})();
-</script>
+<script
+    src="{{ asset('assets/admin/employee-setup/manual-script-4.js') }}?v=1"
+    data-config="{{ json_encode(['e0'=>csrf_token(),'e1'=>route('admin.employee-setup.schedule.data'),'e2'=>route('admin.employee-setup.schedule.store'),'e3'=>url('admin/employee-setup/schedule')], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
+></script>
 {{-- ===== Modal: Hình thức chấm công ===== --}}
 <div id="empAttModal" class="emp-modal">
     <div class="emp-modal-backdrop" onclick="empAttClose()"></div>
@@ -966,41 +506,10 @@
 
 <link rel="stylesheet" href="{{ asset('assets/admin/employee-setup/index-style-6.css') }}?v=6">
 
-<script>
-(function () {
-    const CSRF = "{{ csrf_token() }}";
-    const ATT_URL = "{{ route('admin.employee-setup.attendance.store') }}";
-    const modal = document.getElementById('empAttModal');
-
-    window.empAttOpen = function () { modal.classList.add('open'); document.body.style.overflow = 'hidden'; };
-    window.empAttClose = function () { modal.classList.remove('open'); document.body.style.overflow = ''; };
-
-    window.empAttSave = function () {
-        const payload = {
-            zalo_enabled: document.getElementById('attZalo').checked,
-            zalo_allow_attendance: document.getElementById('attZaloAtt').checked,
-            zalo_allow_salary: document.getElementById('attZaloSalary').checked,
-            fingerprint_enabled: document.getElementById('attFinger').checked,
-            auto_enabled: document.getElementById('attAuto').checked,
-        };
-        const btn = document.getElementById('empAttSaveBtn'); btn.disabled = true;
-        fetch(ATT_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': CSRF },
-            body: JSON.stringify(payload)
-        })
-        .then(function (res) { return res.json().then(function (d) { return { ok: res.ok, d: d }; }); })
-        .then(function (r) {
-            btn.disabled = false;
-            if (r.ok && r.d.ok) { appToast(r.d.message || 'Đã lưu', true); empAttClose(); setTimeout(function () { location.reload(); }, 600); }
-            else appToast(r.d.message || 'Có lỗi xảy ra', false);
-        })
-        .catch(function () { btn.disabled = false; appToast('Không kết nối được máy chủ', false); });
-    };
-
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) empAttClose(); });
-})();
-</script>
+<script
+    src="{{ asset('assets/admin/employee-setup/manual-script-5.js') }}?v=1"
+    data-config="{{ json_encode(['e0'=>csrf_token(),'e1'=>route('admin.employee-setup.attendance.store')], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
+></script>
 {{-- ===== Modal: Thiết lập lương ===== --}}
 <div id="empSalaryModal" class="emp-modal">
     <div class="emp-modal-backdrop" onclick="empSalaryClose()"></div>
@@ -1077,64 +586,10 @@
 
 <link rel="stylesheet" href="{{ asset('assets/admin/employee-setup/index-style-7.css') }}?v=7">
 
-<script>
-(function () {
-    const CSRF = "{{ csrf_token() }}";
-    const SAL_URL = "{{ route('admin.employee-setup.salaries.store') }}";
-    const modal = document.getElementById('empSalaryModal');
-
-    window.empSalaryOpen = function () { modal.classList.add('open'); document.body.style.overflow = 'hidden'; };
-    window.empSalaryClose = function () { modal.classList.remove('open'); document.body.style.overflow = ''; };
-
-    window.empSalFmt = function (input) {
-        const v = input.value.replace(/\D/g, '');
-        input.value = v ? v.replace(/\B(?=(\d{3})+(?!\d))/g, '.') : '';
-    };
-
-    window.empSalBulkApply = function (type) {
-        if (!type) return;
-        document.querySelectorAll('#empSalaryModal .emp-sal-type').forEach(function (s) { s.value = type; });
-    };
-
-    function digits(el) { return parseInt((el.value || '').replace(/\D/g, ''), 10) || 0; }
-
-    window.empSalarySave = function () {
-        const rows = document.querySelectorAll('#empSalaryModal .emp-sal-row');
-        const salaries = [];
-        rows.forEach(function (r) {
-            const main = digits(r.querySelector('.emp-sal-main'));
-            if (main <= 0) return;
-            salaries.push({
-                employee_id: +r.getAttribute('data-id'),
-                salary_type: r.querySelector('.emp-sal-type').value,
-                main_salary: main,
-                overtime: digits(r.querySelector('.emp-sal-ot')),
-                bonus: digits(r.querySelector('.emp-sal-bonus')),
-                commission: digits(r.querySelector('.emp-sal-comm')),
-                allowance: digits(r.querySelector('.emp-sal-allow')),
-                deduction: digits(r.querySelector('.emp-sal-ded')),
-            });
-        });
-        if (!salaries.length) { appToast('Hãy nhập Lương chính cho ít nhất 1 nhân viên', false); return; }
-
-        const btn = document.getElementById('empSalSaveBtn'); btn.disabled = true;
-        fetch(SAL_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': CSRF },
-            body: JSON.stringify({ salaries: salaries })
-        })
-        .then(function (res) { return res.json().then(function (d) { return { ok: res.ok, d: d }; }); })
-        .then(function (r) {
-            btn.disabled = false;
-            if (r.ok && r.d.ok) { appToast(r.d.message || 'Đã lưu', true); empSalaryClose(); setTimeout(function () { location.reload(); }, 600); }
-            else appToast(r.d.message || 'Có lỗi xảy ra', false);
-        })
-        .catch(function () { btn.disabled = false; appToast('Không kết nối được máy chủ', false); });
-    };
-
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) empSalaryClose(); });
-})();
-</script>
+<script
+    src="{{ asset('assets/admin/employee-setup/manual-script-6.js') }}?v=1"
+    data-config="{{ json_encode(['e0'=>csrf_token(),'e1'=>route('admin.employee-setup.salaries.store')], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
+></script>
 {{-- ===== Modal: Tạo bảng lương ===== --}}
 <div id="empPayrollModal" class="emp-modal">
     <div class="emp-modal-backdrop" onclick="empPayrollClose()"></div>
@@ -1179,77 +634,8 @@
 
 <link rel="stylesheet" href="{{ asset('assets/admin/employee-setup/index-style-8.css') }}?v=8">
 
-<script>
-(function () {
-    const CSRF = "{{ csrf_token() }}";
-    const PAY_URL = "{{ route('admin.employee-setup.payroll.store') }}";
-    const modal = document.getElementById('empPayrollModal');
-
-    function pad(n) { return String(n).padStart(2, '0'); }
-    function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-    function vn(d) { return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear(); }
-
-    window.empPayBuildPeriods = function () {
-        const startDay = +document.getElementById('payStartDay').value;
-        const now = new Date();
-        let html = '';
-        for (let off = -3; off <= 6; off++) {
-            const start = new Date(now.getFullYear(), now.getMonth() + off, startDay);
-            const end = new Date(now.getFullYear(), now.getMonth() + off + 1, startDay);
-            end.setDate(end.getDate() - 1);
-            html += '<option value="' + iso(start) + '|' + iso(end) + '"' + (off === 0 ? ' selected' : '') + '>' + vn(start) + ' - ' + vn(end) + '</option>';
-        }
-        document.getElementById('payPeriod').innerHTML = html;
-    };
-
-    window.empPayCycle = function () {
-        const v = document.getElementById('payCycle').value;
-        document.getElementById('payPeriodWrap').style.display = v === 'monthly' ? '' : 'none';
-        document.getElementById('payCustomWrap').style.display = v === 'custom' ? 'block' : 'none';
-    };
-
-    window.empPayrollOpen = function () {
-        document.getElementById('payStartDay').value = '1';
-        document.getElementById('payCycle').value = 'monthly';
-        document.getElementById('payFrom').value = '';
-        document.getElementById('payTo').value = '';
-        empPayBuildPeriods();
-        empPayCycle();
-        modal.classList.add('open');
-        document.body.style.overflow = 'hidden';
-    };
-
-    window.empPayrollClose = function () { modal.classList.remove('open'); document.body.style.overflow = ''; };
-
-    window.empPayrollSave = function () {
-        const cycle = document.getElementById('payCycle').value;
-        let periodStart, periodEnd;
-        if (cycle === 'monthly') {
-            const parts = (document.getElementById('payPeriod').value || '').split('|');
-            periodStart = parts[0]; periodEnd = parts[1];
-            if (!periodStart || !periodEnd) { appToast('Hãy chọn kỳ làm việc', false); return; }
-        } else {
-            periodStart = document.getElementById('payFrom').value;
-            periodEnd = document.getElementById('payTo').value;
-            if (!periodStart || !periodEnd) { appToast('Hãy chọn đủ Từ ngày / Đến ngày', false); return; }
-        }
-
-        const btn = document.getElementById('empPaySaveBtn'); btn.disabled = true;
-        fetch(PAY_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': CSRF },
-            body: JSON.stringify({ start_day: +document.getElementById('payStartDay').value, pay_cycle: cycle, period_start: periodStart, period_end: periodEnd })
-        })
-        .then(function (res) { return res.json().then(function (d) { return { ok: res.ok, d: d }; }); })
-        .then(function (r) {
-            btn.disabled = false;
-            if (r.ok && r.d.ok) { appToast(r.d.message || 'Đã tạo bảng lương', true); empPayrollClose(); setTimeout(function () { location.reload(); }, 600); }
-            else appToast(r.d.message || 'Có lỗi xảy ra', false);
-        })
-        .catch(function () { btn.disabled = false; appToast('Không kết nối được máy chủ', false); });
-    };
-
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) empPayrollClose(); });
-})();
-</script>
+<script
+    src="{{ asset('assets/admin/employee-setup/manual-script-7.js') }}?v=1"
+    data-config="{{ json_encode(['e0'=>csrf_token(),'e1'=>route('admin.employee-setup.payroll.store')], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
+></script>
 @endsection
