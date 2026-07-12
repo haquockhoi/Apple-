@@ -34,7 +34,7 @@
                 @endif
 
                 @if (session('status'))
-                    <div class="error-box" style="background:#f0fdf4; border-color:#bbf7d0; color:#15803d;">
+                    <div class="error-box ia_s_0ebf663b99c7">
                         {{ session('status') }}
                     </div>
                 @endif
@@ -92,5 +92,7 @@
     <div class="footer-text">
         ☎ Hỗ trợ: <strong>0899019125</strong> &nbsp;&nbsp; 🇻🇳 Tiếng Việt
     </div>
+    <link rel="stylesheet" href="{{ asset('assets/refactor/inline-attributes.css') }}?v=2">
+    <script src="{{ asset('assets/refactor/inline-events.js') }}?v=2"></script>
 </body>
 </html>

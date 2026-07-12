@@ -27,5 +27,7 @@
             </div>
         </div>
         @include('partials.language-switcher')
+    <link rel="stylesheet" href="{{ asset('assets/refactor/inline-attributes.css') }}?v=2">
+    <script src="{{ asset('assets/refactor/inline-events.js') }}?v=2"></script>
 </body>
 </html>

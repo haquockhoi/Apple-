@@ -15,8 +15,8 @@
                 Xuất tất cả
             </button>
 
-            <div class="sr-block" style="margin-top:18px">
-                <span class="sr-label">Kiểu hiển thị <span style="color:var(--sr-blue)">•</span></span>
+            <div class="sr-block ia_s_86de7ac63ac2">
+                <span class="sr-label">Kiểu hiển thị <span class="ia_s_2af0e4e9495d">•</span></span>
                 <div class="sr-toggle">
                     <button type="button" class="sr-btn ghost active" data-view="chart">Biểu đồ</button>
                     <button type="button" class="sr-btn ghost" data-view="report">Báo cáo</button>
@@ -146,7 +146,7 @@
             <div id="rightCalendar"></div>
         </div>
         <div class="sr-range-footer">
-            <button id="todayRange" type="button" class="sr-btn" style="border:0;color:var(--sr-blue)">Hôm nay</button>
+            <button id="todayRange" type="button" class="sr-btn ia_s_75a3f627df02">Hôm nay</button>
             <div class="sr-range-actions">
                 <button id="cancelRange" type="button" class="sr-btn">Bỏ qua</button>
                 <button id="applyRange" type="button" class="sr-btn primary">Tạo báo cáo</button>

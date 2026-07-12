@@ -19,7 +19,7 @@
                                 <p class="wd-desc">Zalo Mini App dành riêng cho nhân viên, hỗ trợ chấm công, xem bảng công và phiếu lương cá nhân</p>
                             </div>
                             <label class="emp-switch">
-                                <input type="checkbox" id="zlEnabled" {{ $attendance && $attendance->zalo_enabled ? 'checked' : '' }} onchange="zlSave()">
+                                <input type="checkbox" id="zlEnabled" {{ $attendance && $attendance->zalo_enabled ? 'checked' : '' }} data-ia-on-change="h_8310faffb3d3">
                                 <span class="emp-switch-slider"></span>
                             </label>
                         </div>
@@ -37,23 +37,23 @@
                                 <div class="zl-row-title">Chia sẻ đường dẫn hoặc mã QR</div>
                                 <p class="wd-desc">Đường dẫn dùng chung cho tất cả chi nhánh. Nhân viên đăng nhập và chọn chi nhánh để truy cập</p>
                             </div>
-                            <button type="button" class="dl-add-btn" onclick="zlShareLink()">Chia sẻ đường dẫn</button>
+                            <button type="button" class="dl-add-btn" data-ia-on-click="h_2e632ddcc8bd">Chia sẻ đường dẫn</button>
                         </div>
 
                         <div class="zl-row zl-row-perm">
-                            <div style="width:100%;">
+                            <div class="ia_s_cad980f4b707">
                                 <div class="zl-row-title">Phân quyền</div>
                                 <p class="wd-desc">Chọn tính năng mà nhân viên được phép sử dụng</p>
                                 <div class="zl-perm-grid">
                                     <label class="zl-perm-item">
-                                        <input type="checkbox" id="zlAllowAttendance" {{ $attendance && $attendance->zalo_allow_attendance ? 'checked' : '' }} onchange="zlSave()">
+                                        <input type="checkbox" id="zlAllowAttendance" {{ $attendance && $attendance->zalo_allow_attendance ? 'checked' : '' }} data-ia-on-change="h_8310faffb3d3">
                                         <div>
                                             <div class="zl-perm-title">Bảng chấm công</div>
                                             <div class="zl-perm-desc">Xem thông tin chấm công cá nhân</div>
                                         </div>
                                     </label>
                                     <label class="zl-perm-item">
-                                        <input type="checkbox" id="zlAllowSalary" {{ $attendance && $attendance->zalo_allow_salary ? 'checked' : '' }} onchange="zlSave()">
+                                        <input type="checkbox" id="zlAllowSalary" {{ $attendance && $attendance->zalo_allow_salary ? 'checked' : '' }} data-ia-on-change="h_8310faffb3d3">
                                         <div>
                                             <div class="zl-perm-title">Bảng lương</div>
                                             <div class="zl-perm-desc">Xem chi tiết lương cá nhân</div>

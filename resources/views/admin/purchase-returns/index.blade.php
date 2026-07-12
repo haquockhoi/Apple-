@@ -39,7 +39,7 @@
                         <td>{{ $pr->supplier->name ?? '---' }}</td>
                         <td>{{ $pr->user->name ?? '---' }}</td>
                         <td class="prl-num">{{ number_format($pr->total_amount, 0, ',', '.') }}</td>
-                        <td><span class="prl-badge" style="color:{{ $bColor }};background:{{ $bBg }}">{{ $bText }}</span></td>
+                        <td><span class="prl-badge ia-dynamic-colors" data-ia-color="{{ $bColor }}" data-ia-bg="{{ $bBg }}">{{ $bText }}</span></td>
                     </tr>
                 @empty
                     <tr><td colspan="6" class="prl-empty">Chưa có phiếu trả hàng nhập nào.</td></tr>

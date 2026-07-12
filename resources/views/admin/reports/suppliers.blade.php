@@ -27,7 +27,7 @@
                 </div>
             </div>
 
-            <div class="sr-group" id="srOrientationGroup" style="display:none">
+            <div class="sr-group ia_s_6b99de8b696f" id="srOrientationGroup">
                 <select class="sr-select" id="srOrientation">
                     <option value="vertical">Hiển thị dọc</option>
                     <option value="horizontal">Hiển thị ngang</option>
@@ -80,7 +80,7 @@
                 </div>
             </div>
 
-            <div id="srReportView" style="display:none">
+            <div class="ia_s_6b99de8b696f" id="srReportView">
                 <div class="sr-toolbar">
                     <button class="sr-tool" id="srRefresh" title="Tải lại">
                         <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0 2 5"/><path d="M20 4v7h-7"/></svg>
@@ -108,7 +108,7 @@
                             <tbody id="srTableBody"></tbody>
                         </table>
 
-                        <div class="sr-notice" id="srNotice" style="display:none"></div>
+                        <div class="sr-notice ia_s_6b99de8b696f" id="srNotice"></div>
                     </div>
                 </div>
             </div>
@@ -130,12 +130,12 @@
     <div class="sr-range-label">Từ ngày: <strong id="srFromText"></strong> - Đến ngày: <strong id="srToText"></strong></div>
     <div class="sr-cal-grid">
         <div>
-            <div class="sr-cal-head"><button type="button" id="srPrevMonth">‹</button><div class="sr-cal-title" id="srLeftTitle"></div><span style="width:26px"></span></div>
+            <div class="sr-cal-head"><button type="button" id="srPrevMonth">‹</button><div class="sr-cal-title" id="srLeftTitle"></div><span class="ia_s_4b2fb45b482c"></span></div>
             <div class="sr-week"><div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div>T7</div><div>CN</div></div>
             <div class="sr-days" id="srLeftDays"></div>
         </div>
         <div>
-            <div class="sr-cal-head"><span style="width:26px"></span><div class="sr-cal-title" id="srRightTitle"></div><button type="button" id="srNextMonth">›</button></div>
+            <div class="sr-cal-head"><span class="ia_s_4b2fb45b482c"></span><div class="sr-cal-title" id="srRightTitle"></div><button type="button" id="srNextMonth">›</button></div>
             <div class="sr-week"><div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div>T7</div><div>CN</div></div>
             <div class="sr-days" id="srRightDays"></div>
         </div>

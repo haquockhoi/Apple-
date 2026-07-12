@@ -9,43 +9,43 @@
 
         <div class="ts-toolbar">
             <div class="ts-search" id="tsSearchWrap">
-                <input type="text" id="tsSearch" placeholder="Tìm kiếm nhân viên" oninput="tsRender()" autocomplete="off">
+                <input type="text" id="tsSearch" placeholder="Tìm kiếm nhân viên" data-ia-on-input="h_f3b73800bbb4" autocomplete="off">
                 <span class="ts-search-ic">⌕</span>
             </div>
 
             <div class="ts-select-wrap">
-                <button type="button" class="ts-btn" onclick="tsTogglePeriodMenu()">
+                <button type="button" class="ts-btn" data-ia-on-click="h_8d3247c1100a">
                     <span id="tsPeriodText">Theo tuần</span>
                     <span>⌄</span>
                 </button>
                 <div class="ts-menu" id="tsPeriodMenu">
-                    <button onclick="tsSetPeriod('day')">Theo ngày</button>
-                    <button onclick="tsSetPeriod('week')">Theo tuần ✓</button>
-                    <button onclick="tsSetPeriod('month')">Theo tháng</button>
+                    <button data-ia-on-click="h_7a3a93d9b6ce">Theo ngày</button>
+                    <button data-ia-on-click="h_a6296d41a938">Theo tuần ✓</button>
+                    <button data-ia-on-click="h_64298b39fe11">Theo tháng</button>
                 </div>
             </div>
 
             <div class="ts-week-nav">
-                <button class="ts-small-btn" onclick="tsChangeWeek(-7)">‹</button>
-                <button class="ts-btn" id="tsWeekLabel" onclick="tsToggleCalendar()">Đang tải...</button>
-                <button class="ts-small-btn" onclick="tsChangeWeek(7)">›</button>
+                <button class="ts-small-btn" data-ia-on-click="h_120a80b40273">‹</button>
+                <button class="ts-btn" id="tsWeekLabel" data-ia-on-click="h_00fcf3121787">Đang tải...</button>
+                <button class="ts-small-btn" data-ia-on-click="h_fc46962eafbd">›</button>
                 <div class="ts-calendar" id="tsCalendar"></div>
             </div>
 
             <div class="ts-spacer"></div>
 
             <div class="ts-select-wrap">
-                <button type="button" class="ts-btn" onclick="tsToggleViewMenu()">
+                <button type="button" class="ts-btn" data-ia-on-click="h_052f78a6450a">
                     <span id="tsViewText">☉ Xem theo nhân viên</span>
                     <span>⌄</span>
                 </button>
                 <div class="ts-menu ts-menu-right" id="tsViewMenu">
-                    <button onclick="tsSetView('employee')">Xem theo nhân viên ✓</button>
-                    <button onclick="tsSetView('shift')">Xem theo ca</button>
+                    <button data-ia-on-click="h_702960f2e17a">Xem theo nhân viên ✓</button>
+                    <button data-ia-on-click="h_be6d6f2e02b3">Xem theo ca</button>
                 </div>
             </div>
 
-            <button type="button" class="ts-btn" onclick="tsOpenApprove()">☑ Duyệt chấm công</button>
+            <button type="button" class="ts-btn" data-ia-on-click="h_fdcbd684e72a">☑ Duyệt chấm công</button>
             <button type="button" class="ts-more">...</button>
         </div>
     </div>
@@ -55,7 +55,7 @@
     </div>
 </div>
 
-<div class="ts-legend" id="tsLegend" style="display:none">
+<div class="ts-legend ia_s_6b99de8b696f" id="tsLegend">
     <span><i class="dot blue"></i>Đúng giờ</span>
     <span><i class="dot purple"></i>Đi muộn / Về sớm</span>
     <span><i class="dot red"></i>Chấm công thiếu</span>
@@ -65,17 +65,17 @@
 
 {{-- Modal duyệt chấm công --}}
 <div class="ts-modal" id="tsApproveModal">
-    <div class="ts-modal-backdrop" onclick="tsCloseApprove()"></div>
+    <div class="ts-modal-backdrop" data-ia-on-click="h_1f15b78d2b6b"></div>
 
     <div class="ts-modal-box">
         <div class="ts-modal-head">
             <h2>Yêu cầu chờ duyệt</h2>
-            <button onclick="tsCloseApprove()">×</button>
+            <button data-ia-on-click="h_1f15b78d2b6b">×</button>
         </div>
 
         <div class="ts-tabs">
-            <button class="ts-tab active" onclick="tsApproveTab('employee', this)">Nhân viên</button>
-            <button class="ts-tab" onclick="tsApproveTab('attendance', this)">Chấm công</button>
+            <button class="ts-tab active" data-ia-on-click="h_bf7172b27aa1">Nhân viên</button>
+            <button class="ts-tab" data-ia-on-click="h_5ff840f5fd20">Chấm công</button>
         </div>
 
         <div class="ts-modal-body">
@@ -95,8 +95,8 @@
                 <input class="ts-filter-input" placeholder="Tìm kiếm nhân viên">
 
                 <div class="ts-filter-title">Thời gian</div>
-                <button type="button" class="ts-filter-date" onclick="tsToggleApproveTimeMenu()">Toàn thời gian <span>›</span></button>
-                <button type="button" class="ts-filter-date" onclick="tsToggleRangePopover()">Lựa chọn khác <span>▣</span></button>
+                <button type="button" class="ts-filter-date" data-ia-on-click="h_37cb67536fd0">Toàn thời gian <span>›</span></button>
+                <button type="button" class="ts-filter-date" data-ia-on-click="h_a1b97aa70318">Lựa chọn khác <span>▣</span></button>
 
                 <div class="ts-filter-title">Chi nhánh</div>
                 <input class="ts-filter-input" placeholder="Chọn chi nhánh" value="">
@@ -124,7 +124,7 @@
         </div>
 
         <div class="ts-modal-foot">
-            <button onclick="tsCloseApprove()">Xong</button>
+            <button data-ia-on-click="h_1f15b78d2b6b">Xong</button>
         </div>
     </div>
 
@@ -133,35 +133,35 @@
         <div class="ts-time-grid">
             <div>
                 <b>Theo ngày</b>
-                <button onclick="tsPickQuickRange('today')">Hôm nay</button>
-                <button onclick="tsPickQuickRange('yesterday')">Hôm qua</button>
+                <button data-ia-on-click="h_497e23a73760">Hôm nay</button>
+                <button data-ia-on-click="h_1bbb277ff47a">Hôm qua</button>
             </div>
             <div>
                 <b>Theo tuần</b>
-                <button onclick="tsPickQuickRange('this_week')">Tuần này</button>
-                <button onclick="tsPickQuickRange('last_week')">Tuần trước</button>
-                <button onclick="tsPickQuickRange('last_7')">7 ngày qua</button>
+                <button data-ia-on-click="h_22f67c888c33">Tuần này</button>
+                <button data-ia-on-click="h_61301c5419c6">Tuần trước</button>
+                <button data-ia-on-click="h_e77d8b35c1df">7 ngày qua</button>
             </div>
             <div>
                 <b>Theo Tháng</b>
-                <button onclick="tsPickQuickRange('this_month')">Tháng này</button>
-                <button onclick="tsPickQuickRange('last_month')">Tháng trước</button>
+                <button data-ia-on-click="h_eff42b9d3a9c">Tháng này</button>
+                <button data-ia-on-click="h_17ee16aa1179">Tháng trước</button>
                 <button>Tháng này âm lịch</button>
                 <button>Tháng trước âm lịch</button>
-                <button onclick="tsPickQuickRange('last_30')">30 ngày qua</button>
+                <button data-ia-on-click="h_9fb2b0789cb0">30 ngày qua</button>
             </div>
             <div>
                 <b>Theo Quý</b>
-                <button onclick="tsPickQuickRange('this_quarter')">Quý này</button>
-                <button onclick="tsPickQuickRange('last_quarter')">Quý trước</button>
+                <button data-ia-on-click="h_ff937c5e9a44">Quý này</button>
+                <button data-ia-on-click="h_ffbcf39a4dd4">Quý trước</button>
             </div>
             <div>
                 <b>Theo Năm</b>
-                <button onclick="tsPickQuickRange('this_year')">Năm nay</button>
-                <button onclick="tsPickQuickRange('last_year')">Năm trước</button>
+                <button data-ia-on-click="h_a32461352c59">Năm nay</button>
+                <button data-ia-on-click="h_196e4b302234">Năm trước</button>
                 <button>Năm nay âm lịch</button>
                 <button>Năm trước âm lịch</button>
-                <button class="active" onclick="tsPickQuickRange('all')">Toàn thời gian</button>
+                <button class="active" data-ia-on-click="h_1af963bcbc50">Toàn thời gian</button>
             </div>
         </div>
     </div>
@@ -175,10 +175,10 @@
         <div class="ts-range-calendars" id="tsRangeCalendars"></div>
 
         <div class="ts-range-foot">
-            <button type="button" class="link-btn" onclick="tsRangeToday()">Hôm nay</button>
+            <button type="button" class="link-btn" data-ia-on-click="h_ea298da6cff6">Hôm nay</button>
             <div>
-                <button type="button" class="ghost-btn" onclick="tsCloseRangePopover()">Bỏ qua</button>
-                <button type="button" class="primary-btn" onclick="tsApplyRangePopover()">Đồng ý</button>
+                <button type="button" class="ghost-btn" data-ia-on-click="h_045b419b52bd">Bỏ qua</button>
+                <button type="button" class="primary-btn" data-ia-on-click="h_11a503b36dc7">Đồng ý</button>
             </div>
         </div>
     </div>

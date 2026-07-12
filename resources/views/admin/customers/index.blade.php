@@ -13,17 +13,17 @@
             </div>
 
             <div class="customer-actions">
-                <button type="button" class="btn-create" onclick="openCustomerCreateModal()">
+                <button type="button" class="btn-create" data-ia-on-click="h_c634a8df5276">
                     + Khách hàng
                 </button>
 
-               <form id="customerImportForm" action="{{ route('admin.customers.import') }}"
-      method="POST" enctype="multipart/form-data" style="display:inline;">
+               <form class="ia_s_0cd28ce9bac5" id="customerImportForm" action="{{ route('admin.customers.import') }}"
+      method="POST" enctype="multipart/form-data">
     @csrf
-    <input id="customerImportInput" type="file" name="import_file"
-           accept=".csv,.txt" style="display:none;">
+    <input class="ia_s_c8be1ccba60b" id="customerImportInput" type="file" name="import_file"
+           accept=".csv,.txt">
     <button type="button" class="btn-normal"
-            onclick="document.getElementById('customerImportInput').click()">
+            data-ia-on-click="h_73abccffcd97">
         📥 Import file
     </button>
 </form>
@@ -47,7 +47,7 @@
                 <div class="filter-group">
                     <div class="filter-title-row">
                         <h3>Nhóm khách hàng</h3>
-                        <a href="javascript:void(0)" onclick="openCustomerGroupModal()">Tạo mới</a>
+                        <a href="javascript:void(0)" data-ia-on-click="h_f1d3ea6da661">Tạo mới</a>
                     </div>
 
                     <select class="filter-input">
@@ -276,9 +276,9 @@
                     </div>
                 </div>
 
-                <div id="customerBulkBar" style="display:none;align-items:center;gap:12px;margin-bottom:10px;padding:8px 14px;background:var(--app-soft,#f1f5f9);border:1px solid var(--app-border,#cbd5e1);border-radius:8px;">
+                <div class="ia_s_77037b4291f5" id="customerBulkBar">
                     <span>Đã chọn <strong id="customerSelectedCount">0</strong> khách hàng</span>
-                    <button type="button" onclick="customerBulkDelete()" style="margin-left:auto;height:34px;padding:0 14px;border:1px solid #ef4444;background:#ef4444;color:#fff;border-radius:7px;font-weight:700;cursor:pointer;">🗑 Xóa</button>
+                    <button class="ia_s_597a68f9c598" type="button" data-ia-on-click="h_99b2d32fbbbf">🗑 Xóa</button>
                 </div>
                 <div class="customer-table-card">
                     <div class="customer-table-wrap">
@@ -324,9 +324,9 @@
                                         $customerCreatedDate = $customer->created_at ? $customer->created_at->format('d/m/Y') : '---';
                                     @endphp
 
-                                    <tr class="customer-row" data-id="{{ $customer->id }}" onclick="toggleCustomerDetail({{ $customer->id }})">
+                                    <tr class="customer-row" data-id="{{ $customer->id }}" data-ia-on-click="dyn_customer_toggle" data-ia-id="{{ $customer->id }}">
                                         <td class="text-center">
-                                           <input type="checkbox" class="customer-row-check" onclick="event.stopPropagation()">
+                                           <input type="checkbox" class="customer-row-check" data-ia-on-click="h_2ce8cf9589ca">
                                         </td>
 
                                         <td class="code-col">
@@ -372,19 +372,19 @@
                                         <td colspan="7">
                                             <div class="customer-detail-box">
                                                 <div class="detail-tabs">
-                                                  <button type="button" class="active" onclick="event.stopPropagation(); switchCustomerDetailTab(this, {{ $customer->id }}, 'info')">Thông tin</button>
-                                                <button type="button" onclick="event.stopPropagation(); switchCustomerDetailTab(this, {{ $customer->id }}, 'addr')">Địa chỉ nhận hàng</button>
-                                                   <button type="button" onclick="event.stopPropagation(); switchCustomerDetailTab(this, {{ $customer->id }}, 'debt')">Nợ cần thu từ khách</button>
+                                                  <button type="button" class="active" data-ia-on-click="dyn_customer_tab_info" data-ia-id="{{ $customer->id }}">Thông tin</button>
+                                                <button type="button" data-ia-on-click="dyn_customer_tab_addr" data-ia-id="{{ $customer->id }}">Địa chỉ nhận hàng</button>
+                                                   <button type="button" data-ia-on-click="dyn_customer_tab_debt" data-ia-id="{{ $customer->id }}">Nợ cần thu từ khách</button>
                                                 </div>
 
-                                               <div class="detail-body customer-pane" style="display:none;" data-cust="{{ $customer->id }}" data-pane="addr">
+                                               <div class="detail-body customer-pane ia_s_c8be1ccba60b" data-cust="{{ $customer->id }}" data-pane="addr">
                                                       <div class="cust-sub-wrap" id="custAddrWrap-{{ $customer->id }}"><div class="cust-tab-loading">Đang tải...</div></div>
-                                                      <div style="display:flex;justify-content:flex-end;margin-top:12px;">
-                                                          <button type="button" class="detail-edit-btn" onclick="event.stopPropagation(); openCustomerAddrModal({{ $customer->id }})">+ Địa chỉ mới</button>
+                                                      <div class="ia_s_f4dfcf794346">
+                                                          <button type="button" class="detail-edit-btn" data-ia-on-click="dyn_customer_addr" data-ia-id="{{ $customer->id }}">+ Địa chỉ mới</button>
                                                       </div>
                                                   </div>
 
-                                                  <div class="detail-body customer-pane" style="display:none;" data-cust="{{ $customer->id }}" data-pane="debt">
+                                                  <div class="detail-body customer-pane ia_s_c8be1ccba60b" data-cust="{{ $customer->id }}" data-pane="debt">
                                                       <div class="cust-sub-wrap" id="custDebtWrap-{{ $customer->id }}"><div class="cust-tab-loading">Đang tải...</div></div>
                                                   </div>
 
@@ -490,7 +490,7 @@
                                                             @method('DELETE')
 
                                                             <button type="button"
-                                                                    onclick="event.stopPropagation(); openDeleteModal('delete-customer-{{ $customer->id }}', 'Khách hàng: {{ $customerName }}')"
+                                                                    data-ia-on-click="dyn_customer_delete" data-ia-form-id="delete-customer-{{ $customer->id }}" data-ia-label="Khách hàng: {{ $customerName }}"
                                                                     class="footer-delete">
                                                                 🗑 Xóa
                                                             </button>
@@ -500,7 +500,7 @@
                                                     <div class="detail-footer-right">
                                                         <button type="button"
                                                                 class="detail-edit-btn"
-                                                                onclick="event.stopPropagation(); openCustomerEditModal(this)"
+                                                                data-ia-on-click="h_5b8e73e899db"
                                                                 data-update-url="{{ route('admin.customers.update', $customer) }}"
                                                                 data-code="{{ e($customerCode) }}"
                                                                 data-name="{{ e($customerName) }}"
@@ -532,13 +532,13 @@
                                                             ✎ Chỉnh sửa
                                                         </button>
 
-                                                        <form action="{{ route('admin.customers.toggle-status', $customer) }}" method="POST" style="display:inline;" onsubmit="return confirm('{{ $customer->status ? 'Ngừng hoạt động khách hàng này?' : 'Kích hoạt lại khách hàng này?' }}')">
+                                                        <form class="ia_s_0cd28ce9bac5" action="{{ route('admin.customers.toggle-status', $customer) }}" method="POST" data-ia-on-submit="dyn_customer_status_confirm" data-ia-confirm="{{ $customer->status ? 'Ngừng hoạt động khách hàng này?' : 'Kích hoạt lại khách hàng này?' }}">
                                                             @csrf
                                                             @method('PATCH')
                                                             <button type="button" class="detail-lock-btn"
                                                                 data-id="{{ $customer->id }}"
                                                                 data-status="{{ $customer->status ? 1 : 0 }}"
-                                                                onclick="toggleCustomerStatus(this)">
+                                                                data-ia-on-click="h_a4d564aa2dfa">
                                                             {{ $customer->status ? '🔒 Ngừng hoạt động' : '✅ Kích hoạt lại' }}
                                                         </button>
                                                         </form>
@@ -554,7 +554,7 @@
                                                 <div>👥</div>
                                                 <h3>Chưa có khách hàng nào</h3>
                                                 <p>Hãy thêm khách hàng đầu tiên vào hệ thống.</p>
-                                                <button type="button" onclick="openCustomerCreateModal()">+ Khách hàng</button>
+                                                <button type="button" data-ia-on-click="h_c634a8df5276">+ Khách hàng</button>
                                             </div>
                                         </td>
                                     </tr>
@@ -587,14 +587,14 @@
 
     {{-- Modal thêm khách hàng kiểu Kiot --}}
     <div id="customerCreateModal" class="customer-edit-modal hidden" aria-hidden="true">
-        <div class="customer-edit-backdrop" onclick="closeCustomerCreateModal()"></div>
+        <div class="customer-edit-backdrop" data-ia-on-click="h_70e578782cf9"></div>
 
         <form id="customerCreateForm" class="customer-edit-dialog" method="POST" action="{{ route('admin.customers.store') }}" enctype="multipart/form-data">
             @csrf
 
             <div class="customer-edit-header">
                 <h2>Thêm khách hàng</h2>
-                <button type="button" onclick="closeCustomerCreateModal()" aria-label="Đóng">×</button>
+                <button type="button" data-ia-on-click="h_70e578782cf9" aria-label="Đóng">×</button>
             </div>
 
             <div id="customerCreateAlert" class="customer-edit-alert hidden"></div>
@@ -617,13 +617,13 @@
                             name="avatar"
                             accept="image/jpeg,image/png,image/jpg,image/webp"
                             class="customer-avatar-input"
-                            onchange="previewCustomerAvatar(this)"
+                            data-ia-on-change="h_48b870ae7d91"
                         >
 
-                        <img class="customer-avatar-preview" src="" alt="Ảnh khách hàng" style="display:none;">
+                        <img class="customer-avatar-preview ia_s_c8be1ccba60b" src="" alt="Ảnh khách hàng">
 
                         <div class="customer-avatar-placeholder">
-                           <button type="button" onclick="this.closest('label').querySelector('input[type=file]').click()">Thêm ảnh</button>
+                           <button type="button" data-ia-on-click="h_f49ba7da2073">Thêm ảnh</button>
                             <small>Ảnh không được vượt quá 2MB</small>
                         </div>
                     </label>
@@ -735,11 +735,11 @@
                     <div class="invoice-type-row">
                         <span>Loại khách hàng</span>
                         <label>
-                            <input type="radio" name="customer_type" value="personal" checked onchange="toggleCustomerTypeFields(this.form)">
+                            <input type="radio" name="customer_type" value="personal" checked data-ia-on-change="h_9a3d8299d39b">
                             Cá nhân
                         </label>
                         <label>
-                            <input type="radio" name="customer_type" value="business" onchange="toggleCustomerTypeFields(this.form)">
+                            <input type="radio" name="customer_type" value="business" data-ia-on-change="h_9a3d8299d39b">
                             Tổ chức/ Hộ kinh doanh
                         </label>
                     </div>
@@ -838,7 +838,7 @@
                 </label>
 
                 <div class="customer-edit-footer-actions">
-                    <button type="button" class="modal-cancel-btn" onclick="closeCustomerCreateModal()">Bỏ qua</button>
+                    <button type="button" class="modal-cancel-btn" data-ia-on-click="h_70e578782cf9">Bỏ qua</button>
                     <button type="submit" class="modal-save-btn">Lưu</button>
                 </div>
             </div>
@@ -848,7 +848,7 @@
 
     {{-- Modal sửa khách hàng kiểu Kiot --}}
     <div id="customerEditModal" class="customer-edit-modal hidden" aria-hidden="true">
-        <div class="customer-edit-backdrop" onclick="closeCustomerEditModal()"></div>
+        <div class="customer-edit-backdrop" data-ia-on-click="h_881e9178a000"></div>
 
         <form id="customerEditForm" class="customer-edit-dialog" method="POST" enctype="multipart/form-data">
             @csrf
@@ -856,7 +856,7 @@
 
             <div class="customer-edit-header">
                 <h2>Sửa khách hàng</h2>
-                <button type="button" onclick="closeCustomerEditModal()" aria-label="Đóng">×</button>
+                <button type="button" data-ia-on-click="h_881e9178a000" aria-label="Đóng">×</button>
             </div>
 
             <div id="customerEditAlert" class="customer-edit-alert hidden"></div>
@@ -879,13 +879,13 @@
                             name="avatar"
                             accept="image/jpeg,image/png,image/jpg,image/webp"
                             class="customer-avatar-input"
-                            onchange="previewCustomerAvatar(this)"
+                            data-ia-on-change="h_48b870ae7d91"
                         >
 
-                        <img class="customer-avatar-preview" src="" alt="Ảnh khách hàng" style="display:none;">
+                        <img class="customer-avatar-preview ia_s_c8be1ccba60b" src="" alt="Ảnh khách hàng">
 
                         <div class="customer-avatar-placeholder">
-                            <button type="button" onclick="this.closest('label').querySelector('input[type=file]').click()">Thêm ảnh</button>
+                            <button type="button" data-ia-on-click="h_f49ba7da2073">Thêm ảnh</button>
                             <small>Ảnh không được vượt quá 2MB</small>
                         </div>
                     </label>
@@ -997,11 +997,11 @@
                     <div class="invoice-type-row">
                         <span>Loại khách hàng</span>
                         <label>
-                            <input type="radio" name="customer_type" value="personal" checked onchange="toggleCustomerTypeFields(this.form)">
+                            <input type="radio" name="customer_type" value="personal" checked data-ia-on-change="h_9a3d8299d39b">
                             Cá nhân
                         </label>
                         <label>
-                            <input type="radio" name="customer_type" value="business" onchange="toggleCustomerTypeFields(this.form)">
+                            <input type="radio" name="customer_type" value="business" data-ia-on-change="h_9a3d8299d39b">
                             Tổ chức/ Hộ kinh doanh
                         </label>
                     </div>
@@ -1100,7 +1100,7 @@
                 </label>
 
                 <div class="customer-edit-footer-actions">
-                    <button type="button" class="modal-cancel-btn" onclick="closeCustomerEditModal()">Bỏ qua</button>
+                    <button type="button" class="modal-cancel-btn" data-ia-on-click="h_881e9178a000">Bỏ qua</button>
                     <button type="submit" class="modal-save-btn">Lưu</button>
                 </div>
             </div>
@@ -1115,62 +1115,62 @@
 ></script>
 
     {{-- Modal thêm địa chỉ nhận hàng --}}
-<div id="customerAddrModal" class="customer-edit-modal hidden" onclick="closeCustomerAddrModal()">
+<div id="customerAddrModal" class="customer-edit-modal hidden" data-ia-on-click="h_33e7b93b6d5b">
     <div class="customer-edit-backdrop"></div>
-    <div class="customer-edit-dialog" style="max-width:480px;" onclick="event.stopPropagation()">
+    <div class="customer-edit-dialog ia_s_6add97efa7b0" data-ia-on-click="h_2ce8cf9589ca">
         <div class="customer-edit-header">
             <h2>Thêm địa chỉ nhận hàng</h2>
-            <button type="button" onclick="closeCustomerAddrModal()">×</button>
+            <button type="button" data-ia-on-click="h_33e7b93b6d5b">×</button>
         </div>
-        <div class="customer-edit-body" style="padding:16px;display:grid;gap:12px;">
+        <div class="customer-edit-body ia_s_86fa49087ed6">
             <div class="form-field">
                 <label>Tên địa chỉ</label>
-                <input type="text" id="custAddrLabel" placeholder="VD: Nhà riêng, Công ty..." style="width:100%;height:34px;border:1px solid #cbd5e1;border-radius:6px;padding:0 10px;font-size:13px;">
+                <input class="ia_s_33dda1bf2b58" type="text" id="custAddrLabel" placeholder="VD: Nhà riêng, Công ty...">
             </div>
             <div class="form-field">
                 <label>Tên người nhận</label>
-                <input type="text" id="custAddrReceiver" placeholder="Tên người nhận" style="width:100%;height:34px;border:1px solid #cbd5e1;border-radius:6px;padding:0 10px;font-size:13px;">
+                <input class="ia_s_33dda1bf2b58" type="text" id="custAddrReceiver" placeholder="Tên người nhận">
             </div>
             <div class="form-field">
                 <label>Số điện thoại</label>
-                <input type="text" id="custAddrPhone" placeholder="Số điện thoại" style="width:100%;height:34px;border:1px solid #cbd5e1;border-radius:6px;padding:0 10px;font-size:13px;">
+                <input class="ia_s_33dda1bf2b58" type="text" id="custAddrPhone" placeholder="Số điện thoại">
             </div>
             <div class="form-field">
                 <label>Địa chỉ nhận</label>
-                <input type="text" id="custAddrAddress" placeholder="Số nhà, đường, phường/xã..." style="width:100%;height:34px;border:1px solid #cbd5e1;border-radius:6px;padding:0 10px;font-size:13px;">
+                <input class="ia_s_33dda1bf2b58" type="text" id="custAddrAddress" placeholder="Số nhà, đường, phường/xã...">
             </div>
         </div>
         <div class="customer-edit-footer">
             <div></div>
             <div class="customer-edit-footer-actions">
-                <button type="button" class="modal-cancel-btn" onclick="closeCustomerAddrModal()">Bỏ qua</button>
-                <button type="button" class="modal-save-btn" id="saveCustAddrBtn" onclick="saveCustomerAddr()">Lưu</button>
+                <button type="button" class="modal-cancel-btn" data-ia-on-click="h_33e7b93b6d5b">Bỏ qua</button>
+                <button type="button" class="modal-save-btn" id="saveCustAddrBtn" data-ia-on-click="h_9e9ba8278afa">Lưu</button>
             </div>
         </div>
     </div>
 </div>
 
 {{-- Modal tạo nhóm khách hàng nhanh --}}
-<div id="customerGroupModal" class="customer-edit-modal hidden" onclick="closeCustomerGroupModal()">
+<div id="customerGroupModal" class="customer-edit-modal hidden" data-ia-on-click="h_d7c7c59a166d">
     <div class="customer-edit-backdrop"></div>
-    <div class="customer-edit-dialog" style="max-width:400px;" onclick="event.stopPropagation()">
+    <div class="customer-edit-dialog ia_s_6d09221a2497" data-ia-on-click="h_2ce8cf9589ca">
         <div class="customer-edit-header">
             <h2>Tạo nhóm khách hàng</h2>
-            <button type="button" onclick="closeCustomerGroupModal()">×</button>
+            <button type="button" data-ia-on-click="h_d7c7c59a166d">×</button>
         </div>
-        <div class="customer-edit-body" style="padding:16px;">
+        <div class="customer-edit-body ia_s_cf370347511a">
             <div class="form-field">
                 <label>Tên nhóm khách hàng <span>*</span></label>
-                <input type="text" id="customerGroupNameInput"
+                <input class="ia_s_33dda1bf2b58" type="text" id="customerGroupNameInput"
                        placeholder="VD: Khách VIP, Khách thân thiết..."
-                       style="width:100%;height:34px;border:1px solid #cbd5e1;border-radius:6px;padding:0 10px;font-size:13px;">
+                      >
             </div>
         </div>
         <div class="customer-edit-footer">
             <div></div>
             <div class="customer-edit-footer-actions">
-                <button type="button" class="modal-cancel-btn" onclick="closeCustomerGroupModal()">Bỏ qua</button>
-                <button type="button" class="modal-save-btn" id="saveCustomerGroupBtn" onclick="saveCustomerGroup()">Lưu</button>
+                <button type="button" class="modal-cancel-btn" data-ia-on-click="h_d7c7c59a166d">Bỏ qua</button>
+                <button type="button" class="modal-save-btn" id="saveCustomerGroupBtn" data-ia-on-click="h_06071455c19f">Lưu</button>
             </div>
         </div>
     </div>

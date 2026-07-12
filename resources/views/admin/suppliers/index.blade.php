@@ -12,16 +12,16 @@
             </div>
 
             <div class="kiot-actions">
-                <button type="button" class="kiot-btn-primary-outline" onclick="openSupplierCreateModal()">
+                <button type="button" class="kiot-btn-primary-outline" data-ia-on-click="h_5aa474b02188">
                     + Nhà cung cấp
                 </button>
 
-              <form id="supplierImportForm" action="{{ route('admin.suppliers.import') }}" method="POST" enctype="multipart/form-data" style="display:inline;">
+              <form class="ia_s_0cd28ce9bac5" id="supplierImportForm" action="{{ route('admin.suppliers.import') }}" method="POST" enctype="multipart/form-data">
                     @csrf
-                    <input id="supplierImportInput" type="file" name="import_file" accept=".csv,.txt" style="display:none;" onchange="this.form.submit()">
-                    <button type="button" class="kiot-btn-normal" onclick="document.getElementById('supplierImportInput').click()">📥 Import file</button>
+                    <input class="ia_s_c8be1ccba60b" id="supplierImportInput" type="file" name="import_file" accept=".csv,.txt" data-ia-on-change="h_f485601edf3c">
+                    <button type="button" class="kiot-btn-normal" data-ia-on-click="h_11aa11db1c48">📥 Import file</button>
                 </form>
-                <a href="{{ route('admin.suppliers.export') }}" class="kiot-btn-normal" style="text-decoration:none;">📤 Xuất file</a>
+                <a href="{{ route('admin.suppliers.export') }}" class="kiot-btn-normal ia_s_4edeb9e71d86">📤 Xuất file</a>
                
             </div>
         </div>
@@ -37,10 +37,10 @@
                 <div class="filter-group">
                     <div class="filter-title-row">
                        <h3>Nhóm nhà cung cấp</h3>
-                        <a href="#" onclick="openSupplierGroupModal(); return false;">Tạo mới</a>
+                        <a href="#" data-ia-on-click="h_1acfcd79ab1a">Tạo mới</a>
                     </div>
 
-                   <select class="kiot-input" id="supplierGroupFilter" onchange="onSupplierGroupChange()">
+                   <select class="kiot-input" id="supplierGroupFilter" data-ia-on-change="h_73a214d1f8b2">
                         <option value="">Tất cả các nhóm</option>
                         @foreach ($supplierGroups as $group)
                             <option value="{{ $group }}">{{ $group }}</option>
@@ -88,7 +88,7 @@
                         type="button"
                         id="supplierQuickTimeButton"
                         class="kiot-radio-line supplier-time-button"
-                        onclick="supplierOpenQuickTime(event)"
+                        data-ia-on-click="h_5e9605cf947a"
                     >
                         <span>
                             <i
@@ -108,7 +108,7 @@
                         type="button"
                         id="supplierCustomTimeButton"
                         class="kiot-radio-line supplier-time-button"
-                        onclick="supplierOpenCustomCalendar(event)"
+                        data-ia-on-click="h_0a4a481cbaa3"
                     >
                         <span>
                             <i
@@ -186,9 +186,9 @@
                     <h3>Trạng thái</h3>
 
                    <div class="kiot-pill-group" data-filter-group="supplier_status">
-                        <button type="button" class="active" data-status="" onclick="onSupplierStatusPill(this)">Tất cả</button>
-                        <button type="button" data-status="active" onclick="onSupplierStatusPill(this)">Đang hoạt động</button>
-                        <button type="button" data-status="inactive" onclick="onSupplierStatusPill(this)">Ngừng hoạt động</button>
+                        <button type="button" class="active" data-status="" data-ia-on-click="h_6edb37326535">Tất cả</button>
+                        <button type="button" data-status="active" data-ia-on-click="h_6edb37326535">Đang hoạt động</button>
+                        <button type="button" data-status="inactive" data-ia-on-click="h_6edb37326535">Ngừng hoạt động</button>
                     </div>
                 </div>
             </aside>
@@ -197,7 +197,7 @@
                 <div class="kiot-search-row">
                     <div class="kiot-search-box">
                         <span>🔍</span>
-                      <input type="text" id="supplierSearch" placeholder="Theo mã, tên, số điện thoại" oninput="onSupplierSearchInput()">
+                      <input type="text" id="supplierSearch" placeholder="Theo mã, tên, số điện thoại" data-ia-on-input="h_45c5b3cfb8c9">
                         <button type="button">⚙</button>
                     </div>
 
@@ -206,16 +206,16 @@
                     </div>
                 </div>
 
-                <div id="supplierBulkBar" style="display:none;align-items:center;gap:12px;margin-bottom:10px;padding:8px 14px;background:var(--app-soft,#f1f5f9);border:1px solid var(--app-border,#cbd5e1);border-radius:8px;">
+                <div class="ia_s_77037b4291f5" id="supplierBulkBar">
                           <span>Đã chọn <strong id="supplierSelectedCount">0</strong> nhà cung cấp</span>
-                          <button type="button" onclick="supplierBulkDelete()" style="margin-left:auto;height:34px;padding:0 14px;border:1px solid #ef4444;background:#ef4444;color:#fff;border-radius:7px;font-weight:700;cursor:pointer;">🗑 Xóa</button>
+                          <button class="ia_s_597a68f9c598" type="button" data-ia-on-click="h_710e84babf06">🗑 Xóa</button>
                       </div>
                       <div class="kiot-table-card">
                     <div class="kiot-table-wrap">
                         <table class="kiot-table">
                             <thead>
                                 <tr>
-                                   <th class="check-col"><input type="checkbox" id="supplierCheckAll" onclick="supplierToggleAll(this)"></th>
+                                   <th class="check-col"><input type="checkbox" id="supplierCheckAll" data-ia-on-click="h_7109c8686971"></th>
                                     <th>Mã nhà cung cấp</th>
                                     <th>Tên nhà cung cấp</th>
                                     <th>Điện thoại</th>
@@ -258,9 +258,9 @@
                                         ];
                                     @endphp
 
-                                    <tr id="supplier-row-{{ $supplier->id }}" class="kiot-supplier-row" onclick="toggleSupplierDetail({{ $supplier->id }})">
+                                    <tr id="supplier-row-{{ $supplier->id }}" class="kiot-supplier-row" data-ia-on-click="dyn_supplier_toggle" data-ia-id="{{ $supplier->id }}">
                                         <td class="text-center">
-                                           <input type="checkbox" class="supplier-row-check" value="{{ $supplier->id }}" onclick="event.stopPropagation()">
+                                           <input type="checkbox" class="supplier-row-check" value="{{ $supplier->id }}" data-ia-on-click="h_2ce8cf9589ca">
                                         </td>
 
                                         <td class="code-col">{{ $supplierCode }}</td>
@@ -378,7 +378,7 @@
                                                     <div class="footer-left">
                                                         <button type="button"
                                                                 class="footer-delete"
-                                                                onclick='event.stopPropagation(); openSupplierDeleteModal(@json($supplierPayload))'>
+                                                                data-ia-on-click="dyn_supplier_delete" data-ia-payload='{!! e(json_encode($supplierPayload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) !!}'>
                                                             🗑 Xóa
                                                         </button>
 
@@ -390,13 +390,13 @@
                                                                 class="detail-edit-btn supplier-status-btn"
                                                                 data-id="{{ $supplier->id }}"
                                                                 data-status="{{ $supplier->status ? 1 : 0 }}"
-                                                                onclick="event.stopPropagation(); toggleSupplierStatus(this)">
+                                                                data-ia-on-click="h_78260cd239f3">
                                                             {{ $supplier->status ? '🔒 Ngừng hoạt động' : '✅ Kích hoạt lại' }}
                                                         </button>
 
                                                         <button type="button"
                                                                 class="detail-edit-btn"
-                                                                onclick='event.stopPropagation(); openSupplierEditModal(@json($supplierPayload))'>
+                                                                data-ia-on-click="dyn_supplier_edit" data-ia-payload='{!! e(json_encode($supplierPayload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) !!}'>
                                                             ✎ Chỉnh sửa
                                                         </button>
 
@@ -415,7 +415,7 @@
                                                 <div>🏭</div>
                                                 <h3>Chưa có nhà cung cấp nào</h3>
                                                 <p>Hãy thêm nhà cung cấp đầu tiên vào hệ thống.</p>
-                                                <button type="button" onclick="openSupplierCreateModal()">+ Nhà cung cấp</button>
+                                                <button type="button" data-ia-on-click="h_5aa474b02188">+ Nhà cung cấp</button>
                                             </div>
                                         </td>
                                     </tr>
@@ -444,14 +444,14 @@
     </div>
 
     {{-- Modal thêm nhà cung cấp --}}
-    <div id="supplierCreateModal" class="supplier-modal-overlay hidden" onclick="closeSupplierCreateModal()">
-        <div class="supplier-modal" onclick="event.stopPropagation()">
+    <div id="supplierCreateModal" class="supplier-modal-overlay hidden" data-ia-on-click="h_30a57f14c607">
+        <div class="supplier-modal" data-ia-on-click="h_2ce8cf9589ca">
             <form id="supplierCreateForm" action="{{ route('admin.suppliers.store') }}" method="POST" class="supplier-modal-form">
                 @csrf
 
                 <div class="supplier-modal-header">
                     <h2>Thêm mới nhà cung cấp</h2>
-                    <button type="button" class="supplier-modal-close" onclick="closeSupplierCreateModal()">×</button>
+                    <button type="button" class="supplier-modal-close" data-ia-on-click="h_30a57f14c607">×</button>
                 </div>
 
                 <div id="supplierCreateSuccess" class="supplier-modal-success hidden"></div>
@@ -465,7 +465,7 @@
                   <input type="hidden" name="status" value="1">
                     <span></span>
                     <div class="supplier-footer-actions">
-                        <button type="button" class="supplier-btn-cancel" onclick="closeSupplierCreateModal()">Bỏ qua</button>
+                        <button type="button" class="supplier-btn-cancel" data-ia-on-click="h_30a57f14c607">Bỏ qua</button>
                         <button type="submit" class="supplier-btn-save">Lưu</button>
                     </div>
                 </div>
@@ -474,15 +474,15 @@
     </div>
 
     {{-- Modal sửa nhà cung cấp --}}
-    <div id="supplierEditModal" class="supplier-modal-overlay hidden" onclick="closeSupplierEditModal()">
-        <div class="supplier-modal" onclick="event.stopPropagation()">
+    <div id="supplierEditModal" class="supplier-modal-overlay hidden" data-ia-on-click="h_ed9d5710ba5f">
+        <div class="supplier-modal" data-ia-on-click="h_2ce8cf9589ca">
             <form id="supplierEditForm" method="POST" class="supplier-modal-form">
                 @csrf
                 @method('PUT')
 
                 <div class="supplier-modal-header">
                     <h2>Sửa nhà cung cấp</h2>
-                    <button type="button" class="supplier-modal-close" onclick="closeSupplierEditModal()">×</button>
+                    <button type="button" class="supplier-modal-close" data-ia-on-click="h_ed9d5710ba5f">×</button>
                 </div>
 
                 <div id="supplierEditSuccess" class="supplier-modal-success hidden"></div>
@@ -496,7 +496,7 @@
                    <div></div>
 
                     <div class="supplier-footer-actions">
-                        <button type="button" class="supplier-btn-cancel" onclick="closeSupplierEditModal()">Bỏ qua</button>
+                        <button type="button" class="supplier-btn-cancel" data-ia-on-click="h_ed9d5710ba5f">Bỏ qua</button>
                         <button type="submit" class="supplier-btn-save">Lưu</button>
                     </div>
                 </div>
@@ -505,8 +505,8 @@
     </div>
 
     {{-- Modal xóa --}}
-    <div id="supplierDeleteModal" class="supplier-modal-overlay hidden" onclick="closeSupplierDeleteModal()">
-        <div class="supplier-delete-dialog" onclick="event.stopPropagation()">
+    <div id="supplierDeleteModal" class="supplier-modal-overlay hidden" data-ia-on-click="h_5361be7f90bf">
+        <div class="supplier-delete-dialog" data-ia-on-click="h_2ce8cf9589ca">
             <h3>Xóa nhà cung cấp</h3>
             <p>
                 Bạn có chắc muốn xóa nhà cung cấp
@@ -514,7 +514,7 @@
             </p>
 
             <div class="supplier-delete-actions">
-                <button type="button" class="supplier-btn-cancel" onclick="closeSupplierDeleteModal()">Bỏ qua</button>
+                <button type="button" class="supplier-btn-cancel" data-ia-on-click="h_5361be7f90bf">Bỏ qua</button>
                 <button type="button" class="supplier-btn-danger" id="confirmDeleteSupplierBtn">Đồng ý xóa</button>
             </div>
         </div>
@@ -530,7 +530,7 @@
 ></script>
 
 
-<div id="supplierConfirmModal" class="scm-overlay" style="display:none;">
+<div id="supplierConfirmModal" class="scm-overlay ia_s_c8be1ccba60b">
     <div class="scm-dialog">
         <div class="scm-header">
             <span class="scm-title">Xác nhận</span>
@@ -548,20 +548,20 @@
 
 <script src="{{ asset('assets/admin/suppliers/index-script-2.js') }}?v=2"></script>
 
-<div id="supplierGroupModal" class="scm-overlay" style="display:none;">
+<div id="supplierGroupModal" class="scm-overlay ia_s_c8be1ccba60b">
     <div class="scm-dialog">
         <div class="scm-header">
             <span class="scm-title">Tạo nhóm nhà cung cấp</span>
-            <button type="button" class="scm-close" onclick="closeSupplierGroupModal()">×</button>
+            <button type="button" class="scm-close" data-ia-on-click="h_39917818439c">×</button>
         </div>
         <div class="scm-body">
-            <label style="display:block;font-size:13px;font-weight:600;color:#334155;margin-bottom:6px;">Tên nhóm nhà cung cấp <span style="color:#ef4444;">*</span></label>
-            <input type="text" id="supplierGroupNameInput" placeholder="VD: Nhà cung cấp laptop"
-                   style="width:100%;height:38px;border:1px solid #cbd5e1;border-radius:8px;padding:0 12px;font-size:14px;">
+            <label class="ia_s_20ae939c60a8">Tên nhóm nhà cung cấp <span class="ia_s_9dd1207e5849">*</span></label>
+            <input class="ia_s_5f4f461a06e8" type="text" id="supplierGroupNameInput" placeholder="VD: Nhà cung cấp laptop"
+                  >
         </div>
         <div class="scm-footer">
-            <button type="button" class="scm-cancel" onclick="closeSupplierGroupModal()">Bỏ qua</button>
-            <button type="button" class="scm-ok" onclick="saveSupplierGroup()">Lưu</button>
+            <button type="button" class="scm-cancel" data-ia-on-click="h_39917818439c">Bỏ qua</button>
+            <button type="button" class="scm-ok" data-ia-on-click="h_c76270eae061">Lưu</button>
         </div>
     </div>
 </div>
@@ -578,7 +578,7 @@
 <div
     id="supplierQuickTimePopup"
     class="supplier-time-popup"
-    onclick="event.stopPropagation()"
+    data-ia-on-click="h_2ce8cf9589ca"
 >
     <div class="supplier-quick-grid">
         <div class="supplier-quick-column">
@@ -587,7 +587,7 @@
             <button
                 type="button"
                 data-preset="today"
-                onclick="supplierChoosePreset('today', 'Hôm nay')"
+                data-ia-on-click="h_c963feca45d8"
             >
                 Hôm nay
             </button>
@@ -595,7 +595,7 @@
             <button
                 type="button"
                 data-preset="yesterday"
-                onclick="supplierChoosePreset('yesterday', 'Hôm qua')"
+                data-ia-on-click="h_5a3205f0a1c9"
             >
                 Hôm qua
             </button>
@@ -607,7 +607,7 @@
             <button
                 type="button"
                 data-preset="this_week"
-                onclick="supplierChoosePreset('this_week', 'Tuần này')"
+                data-ia-on-click="h_d66466f5244d"
             >
                 Tuần này
             </button>
@@ -615,7 +615,7 @@
             <button
                 type="button"
                 data-preset="last_week"
-                onclick="supplierChoosePreset('last_week', 'Tuần trước')"
+                data-ia-on-click="h_52c503eda06e"
             >
                 Tuần trước
             </button>
@@ -623,7 +623,7 @@
             <button
                 type="button"
                 data-preset="last_7_days"
-                onclick="supplierChoosePreset('last_7_days', '7 ngày qua')"
+                data-ia-on-click="h_a00f6d7e6765"
             >
                 7 ngày qua
             </button>
@@ -635,7 +635,7 @@
             <button
                 type="button"
                 data-preset="this_month"
-                onclick="supplierChoosePreset('this_month', 'Tháng này')"
+                data-ia-on-click="h_81739aca7560"
             >
                 Tháng này
             </button>
@@ -643,7 +643,7 @@
             <button
                 type="button"
                 data-preset="last_month"
-                onclick="supplierChoosePreset('last_month', 'Tháng trước')"
+                data-ia-on-click="h_47f5fade3452"
             >
                 Tháng trước
             </button>
@@ -651,7 +651,7 @@
             <button
                 type="button"
                 data-preset="last_30_days"
-                onclick="supplierChoosePreset('last_30_days', '30 ngày qua')"
+                data-ia-on-click="h_038a29e2c88e"
             >
                 30 ngày qua
             </button>
@@ -663,7 +663,7 @@
             <button
                 type="button"
                 data-preset="this_quarter"
-                onclick="supplierChoosePreset('this_quarter', 'Quý này')"
+                data-ia-on-click="h_651e5aeb233e"
             >
                 Quý này
             </button>
@@ -671,7 +671,7 @@
             <button
                 type="button"
                 data-preset="last_quarter"
-                onclick="supplierChoosePreset('last_quarter', 'Quý trước')"
+                data-ia-on-click="h_f62b2a0d5264"
             >
                 Quý trước
             </button>
@@ -683,7 +683,7 @@
             <button
                 type="button"
                 data-preset="this_year"
-                onclick="supplierChoosePreset('this_year', 'Năm nay')"
+                data-ia-on-click="h_713a9750a234"
             >
                 Năm nay
             </button>
@@ -691,7 +691,7 @@
             <button
                 type="button"
                 data-preset="last_year"
-                onclick="supplierChoosePreset('last_year', 'Năm trước')"
+                data-ia-on-click="h_4043bf7516a0"
             >
                 Năm trước
             </button>
@@ -700,7 +700,7 @@
                 type="button"
                 class="selected"
                 data-preset="all"
-                onclick="supplierChoosePreset('all', 'Toàn thời gian')"
+                data-ia-on-click="h_f959f9d7efbc"
             >
                 Toàn thời gian
             </button>
@@ -711,7 +711,7 @@
 <div
     id="supplierCustomCalendarPopup"
     class="supplier-time-popup"
-    onclick="event.stopPropagation()"
+    data-ia-on-click="h_2ce8cf9589ca"
 >
     <div class="supplier-calendar-summary">
         Từ ngày:
@@ -737,7 +737,7 @@
         <button
             type="button"
             class="supplier-calendar-today"
-            onclick="supplierCalendarChooseToday()"
+            data-ia-on-click="h_2ce3d6f1e607"
         >
             Hôm nay
         </button>
@@ -747,7 +747,7 @@
         <button
             type="button"
             class="supplier-calendar-cancel"
-            onclick="supplierCloseTimePopups()"
+            data-ia-on-click="h_d730d3d5b79f"
         >
             Bỏ qua
         </button>
@@ -756,7 +756,7 @@
             type="button"
             id="supplierCalendarApplyButton"
             class="supplier-calendar-apply"
-            onclick="supplierApplyCustomCalendar()"
+            data-ia-on-click="h_e76af3bd8955"
         >
             Áp dụng
         </button>

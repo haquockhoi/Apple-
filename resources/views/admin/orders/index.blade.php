@@ -19,12 +19,12 @@
                     + Tạo đơn hàng
                 </a>
 
-                <form id="orderImportForm" action="{{ route('admin.orders.import') }}" method="POST" enctype="multipart/form-data" style="display:inline;">
+                <form class="ia_s_0cd28ce9bac5" id="orderImportForm" action="{{ route('admin.orders.import') }}" method="POST" enctype="multipart/form-data">
                     @csrf
-                    <input type="file" id="orderImportInput" name="file" accept=".csv,.txt" style="display:none;" onchange="this.form.submit()">
-                    <button type="button" class="kiot-btn-normal" onclick="document.getElementById('orderImportInput').click()">📥 Import file</button>
+                    <input class="ia_s_c8be1ccba60b" type="file" id="orderImportInput" name="file" accept=".csv,.txt" data-ia-on-change="h_f485601edf3c">
+                    <button type="button" class="kiot-btn-normal" data-ia-on-click="h_b8d46664e6c7">📥 Import file</button>
                 </form>
-             <button type="button" class="kiot-btn-normal" onclick="exportOrdersList()">📤 Xuất file</button>
+             <button type="button" class="kiot-btn-normal" data-ia-on-click="h_819ebcf26202">📤 Xuất file</button>
                
             </div>
         </div>
@@ -50,8 +50,8 @@
                         <span><input type="radio" name="order_time" value="custom"> Tùy chỉnh</span>
                         <b>📅</b>
                     </label>
-                    <div id="orderTimeCustom" style="display:none; margin-top:8px;">
-                        <input type="date" id="orderDateFrom" class="kiot-input" style="margin-bottom:6px;">
+                    <div class="ia_s_03fdf88de7aa" id="orderTimeCustom">
+                        <input type="date" id="orderDateFrom" class="kiot-input ia_s_6c002e218094">
                         <input type="date" id="orderDateTo" class="kiot-input">
                     </div>
                 </div>
@@ -127,7 +127,7 @@
                         type="button"
                         id="orderDeliveryQuickTimeButton"
                         class="kiot-radio-line orderDelivery-time-button"
-                        onclick="orderDeliveryOpenQuickTime(event)"
+                        data-ia-on-click="h_72a178a18215"
                     >
                         <span>
                             <i
@@ -147,7 +147,7 @@
                         type="button"
                         id="orderDeliveryCustomTimeButton"
                         class="kiot-radio-line orderDelivery-time-button"
-                        onclick="orderDeliveryOpenCustomCalendar(event)"
+                        data-ia-on-click="h_c8be31b79f37"
                     >
                         <span>
                             <i
@@ -253,7 +253,7 @@
                 <div class="filter-group">
                     <div class="filter-title-row">
                         <h3>Kênh bán</h3>
-                        <a href="#" onclick="openChannelModal(event)">Tạo mới</a>
+                        <a href="#" data-ia-on-click="h_caea5dc2fc43">Tạo mới</a>
                     </div>
                     <select id="orderChannelFilter" class="kiot-input">
                         <option value="">Tất cả</option>
@@ -277,9 +277,9 @@
                 </div>
 
                 {{-- Table --}}
-              <div id="orderBulkBar" style="display:none;align-items:center;gap:12px;margin-bottom:10px;padding:8px 14px;background:var(--app-soft,#f1f5f9);border:1px solid var(--app-border,#cbd5e1);border-radius:8px;">
+              <div class="ia_s_77037b4291f5" id="orderBulkBar">
                     <span>Đã chọn <strong id="orderSelectedCount">0</strong> đơn hàng</span>
-                    <button type="button" onclick="orderBulkDelete()" style="margin-left:auto;height:34px;padding:0 14px;border:1px solid #ef4444;background:#ef4444;color:#fff;border-radius:7px;font-weight:700;cursor:pointer;">🗑 Xóa</button>
+                    <button class="ia_s_597a68f9c598" type="button" data-ia-on-click="h_79d597b28548">🗑 Xóa</button>
                 </div>
                 <div class="kiot-table-card">
                     <div class="kiot-table-wrap">
@@ -357,7 +357,7 @@
     <div class="ocm-dialog">
         <div class="ocm-header">
             <h3>Thêm kênh bán</h3>
-            <button type="button" class="ocm-close" onclick="closeChannelModal()">×</button>
+            <button type="button" class="ocm-close" data-ia-on-click="h_007a17164772">×</button>
         </div>
         <div class="ocm-body">
             <div class="channel-form-row">
@@ -380,19 +380,19 @@
                 <div class="channel-icon-wrap">
                     <span id="channelIconPreview" class="channel-icon-preview">🛒</span>
                     <div class="channel-icon-list">
-                        <button type="button" class="channel-icon-opt active" data-icon="🛒" onclick="selectChannelIcon('🛒')">🛒</button>
-                        <button type="button" class="channel-icon-opt" data-icon="🏪" onclick="selectChannelIcon('🏪')">🏪</button>
-                        <button type="button" class="channel-icon-opt" data-icon="🌐" onclick="selectChannelIcon('🌐')">🌐</button>
-                        <button type="button" class="channel-icon-opt" data-icon="📱" onclick="selectChannelIcon('📱')">📱</button>
-                        <button type="button" class="channel-icon-opt" data-icon="🛍️" onclick="selectChannelIcon('🛍️')">🛍️</button>
-                        <button type="button" class="channel-icon-opt" data-icon="🚚" onclick="selectChannelIcon('🚚')">🚚</button>
+                        <button type="button" class="channel-icon-opt active" data-icon="🛒" data-ia-on-click="h_82770976df12">🛒</button>
+                        <button type="button" class="channel-icon-opt" data-icon="🏪" data-ia-on-click="h_0065ec3e531f">🏪</button>
+                        <button type="button" class="channel-icon-opt" data-icon="🌐" data-ia-on-click="h_cb1892bdfcf0">🌐</button>
+                        <button type="button" class="channel-icon-opt" data-icon="📱" data-ia-on-click="h_9b0dc5c09d03">📱</button>
+                        <button type="button" class="channel-icon-opt" data-icon="🛍️" data-ia-on-click="h_59c492a04348">🛍️</button>
+                        <button type="button" class="channel-icon-opt" data-icon="🚚" data-ia-on-click="h_dc43d0aba41a">🚚</button>
                     </div>
                 </div>
             </div>
         </div>
         <div class="ocm-footer">
-            <button type="button" class="ocm-btn ocm-btn-cancel" onclick="closeChannelModal()">Bỏ qua</button>
-            <button type="button" class="ocm-btn ocm-btn-ok" onclick="submitChannel()">Lưu</button>
+            <button type="button" class="ocm-btn ocm-btn-cancel" data-ia-on-click="h_007a17164772">Bỏ qua</button>
+            <button type="button" class="ocm-btn ocm-btn-ok" data-ia-on-click="h_99f7fab115cb">Lưu</button>
         </div>
     </div>
 </div>
@@ -409,7 +409,7 @@
 <div
     id="orderDeliveryQuickTimePopup"
     class="orderDelivery-time-popup"
-    onclick="event.stopPropagation()"
+    data-ia-on-click="h_2ce8cf9589ca"
 >
     <div class="orderDelivery-quick-grid">
         <div class="orderDelivery-quick-column">
@@ -418,7 +418,7 @@
             <button
                 type="button"
                 data-preset="today"
-                onclick="orderDeliveryChoosePreset('today', 'Hôm nay')"
+                data-ia-on-click="h_ce995b0c2c9b"
             >
                 Hôm nay
             </button>
@@ -426,7 +426,7 @@
             <button
                 type="button"
                 data-preset="yesterday"
-                onclick="orderDeliveryChoosePreset('yesterday', 'Hôm qua')"
+                data-ia-on-click="h_41d12e0fa099"
             >
                 Hôm qua
             </button>
@@ -438,7 +438,7 @@
             <button
                 type="button"
                 data-preset="this_week"
-                onclick="orderDeliveryChoosePreset('this_week', 'Tuần này')"
+                data-ia-on-click="h_32e11c125557"
             >
                 Tuần này
             </button>
@@ -446,7 +446,7 @@
             <button
                 type="button"
                 data-preset="last_week"
-                onclick="orderDeliveryChoosePreset('last_week', 'Tuần trước')"
+                data-ia-on-click="h_a07cfb779eed"
             >
                 Tuần trước
             </button>
@@ -454,7 +454,7 @@
             <button
                 type="button"
                 data-preset="last_7_days"
-                onclick="orderDeliveryChoosePreset('last_7_days', '7 ngày qua')"
+                data-ia-on-click="h_69351e149d01"
             >
                 7 ngày qua
             </button>
@@ -466,7 +466,7 @@
             <button
                 type="button"
                 data-preset="this_month"
-                onclick="orderDeliveryChoosePreset('this_month', 'Tháng này')"
+                data-ia-on-click="h_4e0b0ca13b3e"
             >
                 Tháng này
             </button>
@@ -474,7 +474,7 @@
             <button
                 type="button"
                 data-preset="last_month"
-                onclick="orderDeliveryChoosePreset('last_month', 'Tháng trước')"
+                data-ia-on-click="h_216bc7dc75d7"
             >
                 Tháng trước
             </button>
@@ -482,7 +482,7 @@
             <button
                 type="button"
                 data-preset="last_30_days"
-                onclick="orderDeliveryChoosePreset('last_30_days', '30 ngày qua')"
+                data-ia-on-click="h_4e6c5acbe6ce"
             >
                 30 ngày qua
             </button>
@@ -494,7 +494,7 @@
             <button
                 type="button"
                 data-preset="this_quarter"
-                onclick="orderDeliveryChoosePreset('this_quarter', 'Quý này')"
+                data-ia-on-click="h_4db1e45a5383"
             >
                 Quý này
             </button>
@@ -502,7 +502,7 @@
             <button
                 type="button"
                 data-preset="last_quarter"
-                onclick="orderDeliveryChoosePreset('last_quarter', 'Quý trước')"
+                data-ia-on-click="h_4c65b1c15e16"
             >
                 Quý trước
             </button>
@@ -514,7 +514,7 @@
             <button
                 type="button"
                 data-preset="this_year"
-                onclick="orderDeliveryChoosePreset('this_year', 'Năm nay')"
+                data-ia-on-click="h_01d772a04f92"
             >
                 Năm nay
             </button>
@@ -522,7 +522,7 @@
             <button
                 type="button"
                 data-preset="last_year"
-                onclick="orderDeliveryChoosePreset('last_year', 'Năm trước')"
+                data-ia-on-click="h_d062c7d0545d"
             >
                 Năm trước
             </button>
@@ -531,7 +531,7 @@
                 type="button"
                 class="selected"
                 data-preset="all"
-                onclick="orderDeliveryChoosePreset('all', 'Toàn thời gian')"
+                data-ia-on-click="h_5ea125de8519"
             >
                 Toàn thời gian
             </button>
@@ -542,7 +542,7 @@
 <div
     id="orderDeliveryCustomCalendarPopup"
     class="orderDelivery-time-popup"
-    onclick="event.stopPropagation()"
+    data-ia-on-click="h_2ce8cf9589ca"
 >
     <div class="orderDelivery-calendar-summary">
         Từ ngày:
@@ -568,7 +568,7 @@
         <button
             type="button"
             class="orderDelivery-calendar-today"
-            onclick="orderDeliveryCalendarChooseToday()"
+            data-ia-on-click="h_c8ccd21a2b45"
         >
             Hôm nay
         </button>
@@ -578,7 +578,7 @@
         <button
             type="button"
             class="orderDelivery-calendar-cancel"
-            onclick="orderDeliveryCloseTimePopups()"
+            data-ia-on-click="h_506750939233"
         >
             Bỏ qua
         </button>
@@ -587,7 +587,7 @@
             type="button"
             id="orderDeliveryCalendarApplyButton"
             class="orderDelivery-calendar-apply"
-            onclick="orderDeliveryApplyCustomCalendar()"
+            data-ia-on-click="h_ead93aa1da8a"
         >
             Áp dụng
         </button>

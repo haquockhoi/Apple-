@@ -90,7 +90,7 @@
                         <div class="sc-row-title">Danh mục phụ cấp</div>
                         <div class="sc-row-sub">Danh sách phụ cấp khoản tiền hỗ trợ nhân viên như ăn trưa, đi lại, điện thoại,...</div>
                     </div>
-                    <button type="button" class="sc-btn" onclick="window.location='{{ route('admin.employee-setup.allowance-list') }}'">Thêm phụ cấp</button>
+                    <button type="button" class="sc-btn" data-ia-on-click="dyn_go_allowances" data-ia-url="{{ route('admin.employee-setup.allowance-list') }}">Thêm phụ cấp</button>
                 </div>
 
                 <div class="sc-row">
@@ -98,7 +98,7 @@
                         <div class="sc-row-title">Danh mục giảm trừ</div>
                         <div class="sc-row-sub">Thiết lập khoản giảm trừ như đi muộn, về sớm, vi phạm nội quy,...</div>
                     </div>
-                    <button type="button" class="sc-btn" onclick="window.location='{{ route('admin.employee-setup.deduction-list') }}'">Thêm giảm trừ</button>
+                    <button type="button" class="sc-btn" data-ia-on-click="dyn_go_deductions" data-ia-url="{{ route('admin.employee-setup.deduction-list') }}">Thêm giảm trừ</button>
                 </div>
 
                 <hr class="sc-div">

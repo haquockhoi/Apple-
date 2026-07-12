@@ -19,9 +19,9 @@
 <link rel="stylesheet" href="{{ asset('assets/split-css/admin/purchase-orders/create.blade-style-1-96689fd4.css') }}?v=1">
 
 @if ($errors->any())
-    <div style="background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:12px 16px;border-radius:10px;margin-bottom:14px;">
+    <div class="ia_s_c4970f5dfed7">
         <strong>Có lỗi xảy ra:</strong>
-        <ul style="margin:6px 0 0 18px;">
+        <ul class="ia_s_d6d6b87b5eb5">
             @foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach
         </ul>
     </div>
@@ -46,23 +46,23 @@
                 <table class="po-table">
                     <thead>
                         <tr>
-                            <th class="po-c" style="width:50px;">STT</th>
-                            <th style="width:120px;">Mã hàng</th>
+                            <th class="po-c ia_s_bd5d2bd0e3d9">STT</th>
+                            <th class="ia_s_9fe45cd88ca2">Mã hàng</th>
                             <th>Tên hàng</th>
-                            <th class="po-c" style="width:70px;">ĐVT</th>
-                            <th class="po-c" style="width:100px;">Số lượng</th>
-                            <th style="width:140px;">Đơn giá</th>
-                            <th class="po-r" style="width:140px;">Thành tiền</th>
-                            <th style="width:50px;"></th>
+                            <th class="po-c ia_s_d26d79f4c2f6">ĐVT</th>
+                            <th class="po-c ia_s_af1d16440246">Số lượng</th>
+                            <th class="ia_s_7a1ab98a4edd">Đơn giá</th>
+                            <th class="po-r ia_s_7a1ab98a4edd">Thành tiền</th>
+                            <th class="ia_s_bd5d2bd0e3d9"></th>
                         </tr>
                     </thead>
                     <tbody id="poItems"></tbody>
                 </table>
                 <div id="poEmpty" class="po-empty">
                     <div class="po-imp-title">Thêm sản phẩm từ file excel</div>
-                    <div class="po-imp-sub">(Tải về file mẫu: <a href="#" onclick="downloadPoTemplate(event)">Excel file</a>)</div>
-                    <button type="button" class="po-imp-btn" onclick="document.getElementById('poExcelFile').click()">📋 Chọn file dữ liệu</button>
-                    <input type="file" id="poExcelFile" accept=".csv,.xlsx,.xls" style="display:none" onchange="handlePoExcel(this)">
+                    <div class="po-imp-sub">(Tải về file mẫu: <a href="#" data-ia-on-click="h_7ab840ffbd4a">Excel file</a>)</div>
+                    <button type="button" class="po-imp-btn" data-ia-on-click="h_c4e8f5f48532">📋 Chọn file dữ liệu</button>
+                    <input class="ia_s_6b99de8b696f" type="file" id="poExcelFile" accept=".csv,.xlsx,.xls" data-ia-on-change="h_f1165865fec6">
                 </div>
             </div>
         </div>
@@ -99,8 +99,8 @@
             <textarea name="note" class="po-note" placeholder="Ghi chú">{{ $cloneNote ?? '' }}</textarea>
 
             <div class="po-actions">
-                <button type="button" class="po-btn-draft" onclick="submitPO('draft')">Lưu tạm</button>
-                <button type="button" class="po-btn-done" onclick="submitPO('completed')">Hoàn thành</button>
+                <button type="button" class="po-btn-draft" data-ia-on-click="h_589c34ca4b6d">Lưu tạm</button>
+                <button type="button" class="po-btn-done" data-ia-on-click="h_22e862514254">Hoàn thành</button>
             </div>
         </div>
     </div>

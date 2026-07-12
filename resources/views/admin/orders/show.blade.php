@@ -26,7 +26,7 @@
 
                     <form action="{{ route('admin.orders.destroy', $order) }}"
                           method="POST"
-                          onsubmit="return confirm('Xóa đơn hàng này? Tồn kho sản phẩm sẽ được cộng lại.')">
+                          data-ia-on-submit="h_8f5b00d2995b">
                         @csrf
                         @method('DELETE')
 

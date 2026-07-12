@@ -10,18 +10,18 @@
         <aside class="cm-sidebar">
             <div class="cm-section-title">Kiểu hiển thị</div>
             <label class="cm-radio">
-                <input type="radio" name="cmView" value="product" {{ $viewMode === 'product' ? 'checked' : '' }} onchange="cmChangeView('product')">
+                <input type="radio" name="cmView" value="product" {{ $viewMode === 'product' ? 'checked' : '' }} data-ia-on-change="h_18f6f2d09389">
                 Hàng hóa
             </label>
             <label class="cm-radio">
-                <input type="radio" name="cmView" value="employee" {{ $viewMode === 'employee' ? 'checked' : '' }} onchange="cmChangeView('employee')">
+                <input type="radio" name="cmView" value="employee" {{ $viewMode === 'employee' ? 'checked' : '' }} data-ia-on-change="h_4c2c95a6f2e0">
                 Nhân viên áp dụng
             </label>
 
             <div class="cm-section-title mt">Bảng hoa hồng</div>
             <div class="cm-search-small">
                 <span>⌕</span>
-                <input placeholder="Tìm kiếm bảng hoa hồng" oninput="cmFilterRule(this.value)">
+                <input placeholder="Tìm kiếm bảng hoa hồng" data-ia-on-input="h_77a58f308f80">
             </div>
 
             <div class="cm-rule-list" id="cmRuleList">
@@ -34,7 +34,7 @@
             </div>
 
             <div class="cm-line"></div>
-            <button type="button" class="cm-add-rule" onclick="cmOpenCreate()">⊕ Thêm bảng</button>
+            <button type="button" class="cm-add-rule" data-ia-on-click="h_c1334449e728">⊕ Thêm bảng</button>
 
             @if($viewMode === 'product')
                 <div class="cm-section-title mt">Nhóm hàng</div>
@@ -57,7 +57,7 @@
 
         <main class="cm-main">
             <div class="cm-actions">
-                <button class="cm-btn" onclick="cmOpenImport()">↪ Import</button>
+                <button class="cm-btn" data-ia-on-click="h_c75dbbb4edea">↪ Import</button>
                 <a class="cm-btn" href="{{ route('admin.commissions.export', ['view' => $viewMode, 'rule_id' => optional($activeRule)->id]) }}">↱ Xuất file</a>
                 <button class="cm-icon">☷</button>
             </div>
@@ -67,14 +67,14 @@
                     @if($viewMode === 'product')
                         <thead>
                             <tr>
-                                <th style="width:42px"><input type="checkbox" checked></th>
-                                <th style="width:150px">Mã hàng</th>
+                                <th class="ia_s_8d5f089ef981"><input type="checkbox" checked></th>
+                                <th class="ia_s_7c07cdf8bde7">Mã hàng</th>
                                 <th>Tên hàng</th>
-                                <th style="width:140px">Đơn vị tính</th>
-                                <th style="width:150px;text-align:right">Giá bán chung</th>
-                                <th style="width:150px;text-align:right">Giá vốn</th>
-                                <th style="width:170px;text-align:right">Lợi nhuận tạm tính ⓘ</th>
-                                <th style="width:130px;text-align:right">% hoa hồng</th>
+                                <th class="ia_s_830eb98674b0">Đơn vị tính</th>
+                                <th class="ia_s_8af2e0d8d54b">Giá bán chung</th>
+                                <th class="ia_s_8af2e0d8d54b">Giá vốn</th>
+                                <th class="ia_s_4494b9d26ead">Lợi nhuận tạm tính ⓘ</th>
+                                <th class="ia_s_54d37423566c">% hoa hồng</th>
                             </tr>
                             <tr class="cm-filter-row">
                                 <td></td>
@@ -107,13 +107,13 @@
                     @else
                         <thead>
                             <tr>
-                                <th style="width:42px"><input type="checkbox" checked></th>
-                                <th style="width:160px">Loại hình</th>
-                                <th style="width:170px">Mã nhân viên</th>
+                                <th class="ia_s_8d5f089ef981"><input type="checkbox" checked></th>
+                                <th class="ia_s_28c0f6ec6e2b">Loại hình</th>
+                                <th class="ia_s_d52ddd0894ea">Mã nhân viên</th>
                                 <th>Tên nhân viên</th>
-                                <th style="width:170px">Phòng ban</th>
-                                <th style="width:220px">Bảng hoa hồng áp dụng</th>
-                                <th style="width:130px;text-align:right">% hoa hồng</th>
+                                <th class="ia_s_d52ddd0894ea">Phòng ban</th>
+                                <th class="ia_s_0fac9183d5af">Bảng hoa hồng áp dụng</th>
+                                <th class="ia_s_54d37423566c">% hoa hồng</th>
                             </tr>
                             <tr class="cm-filter-row">
                                 <td></td>
@@ -145,7 +145,7 @@
             @if($activeRule)
                 <div class="cm-save-bar">
                     <span>Đang áp dụng bảng: <b>{{ $activeRule->name }}</b></span>
-                    <button onclick="cmSaveItems()">Lưu hoa hồng</button>
+                    <button data-ia-on-click="h_b89dcde29615">Lưu hoa hồng</button>
                 </div>
             @endif
         </main>
@@ -153,11 +153,11 @@
 </div>
 
 <div class="cm-modal" id="cmCreateModal">
-    <div class="cm-backdrop" onclick="cmCloseCreate()"></div>
+    <div class="cm-backdrop" data-ia-on-click="h_9656b82741cd"></div>
     <div class="cm-create-box">
         <div class="cm-modal-head">
             <h2>Thêm mới điều kiện hoa hồng</h2>
-            <button onclick="cmCloseCreate()">×</button>
+            <button data-ia-on-click="h_9656b82741cd">×</button>
         </div>
         <div class="cm-form">
             <label>Tên</label>
@@ -177,41 +177,41 @@
             </div>
         </div>
         <div class="cm-modal-foot">
-            <button onclick="cmCloseCreate()">Bỏ qua</button>
-            <button class="primary" onclick="cmStoreRule()">Lưu</button>
+            <button data-ia-on-click="h_9656b82741cd">Bỏ qua</button>
+            <button class="primary" data-ia-on-click="h_003583dc87b5">Lưu</button>
         </div>
     </div>
 </div>
 
 <div class="cm-modal" id="cmImportModal">
-    <div class="cm-backdrop" onclick="cmCloseImport()"></div>
+    <div class="cm-backdrop" data-ia-on-click="h_9ce76eb58192"></div>
     <div class="cm-import-box">
         <div class="cm-modal-head">
             <h2>Thêm sản phẩm từ file excel</h2>
-            <button onclick="cmCloseImport()">×</button>
+            <button data-ia-on-click="h_9ce76eb58192">×</button>
         </div>
         <form id="cmImportForm" enctype="multipart/form-data">
     <div class="cm-import-body">
         Tải về file mẫu: <a href="javascript:void(0)">Excel file</a>
 
-        <input
+        <input class="ia_s_6b99de8b696f"
             type="file"
             id="cmImportFile"
             name="file"
             accept=".xlsx,.xls,.csv"
-            style="display:none"
-            onchange="cmShowImportFileName(this)"
+           
+            data-ia-on-change="h_655738b9b717"
         >
 
-        <div id="cmImportFileName" style="margin-top:16px;color:#334155;font-weight:700;"></div>
+        <div class="ia_s_5373726ea5fe" id="cmImportFileName"></div>
     </div>
 
     <div class="cm-modal-foot">
-        <button type="button" class="primary" onclick="document.getElementById('cmImportFile').click()">
+        <button type="button" class="primary" data-ia-on-click="h_f57638cb3e99">
             Chọn file dữ liệu
         </button>
 
-        <button type="button" class="primary" onclick="cmSubmitImport()">
+        <button type="button" class="primary" data-ia-on-click="h_16216a1fc697">
             Import
         </button>
     </div>

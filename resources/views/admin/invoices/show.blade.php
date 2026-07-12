@@ -24,14 +24,14 @@
                         ← Quay lại
                     </a>
 
-                    <button onclick="window.print()"
+                    <button data-ia-on-click="h_b7805e08b2a6"
                             class="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition">
                         In hóa đơn
                     </button>
 
                     <form action="{{ route('admin.invoices.destroy', $invoice) }}"
                           method="POST"
-                          onsubmit="return confirm('Xóa hóa đơn này?')">
+                          data-ia-on-submit="h_d229dc15b48d">
                         @csrf
                         @method('DELETE')
 

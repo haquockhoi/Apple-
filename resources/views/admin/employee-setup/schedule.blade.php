@@ -44,26 +44,26 @@
 
             <div class="lv-toolbar">
                 <div class="lv-search" id="lvSearchWrap">
-                    <input type="text" id="lvSearch" placeholder="Tìm kiếm nhân viên" oninput="lvSearchInput()" onfocus="lvSearchFocus()">
+                    <input type="text" id="lvSearch" placeholder="Tìm kiếm nhân viên" data-ia-on-input="h_162cca5b8adc" data-ia-on-focus="h_b25457f761e4">
                     <div class="lv-search-list" id="lvSearchList"></div>
                 </div>
 
                 <div class="lv-week-nav" id="lvWeekNav">
-                    <button type="button" class="lv-nav-btn" onclick="lvWeek(-7)">‹</button>
-                    <button type="button" class="lv-week-label" id="lvWeekLabel" onclick="lvToggleCalendar()">Đang tải...</button>
-                    <button type="button" class="lv-nav-btn" onclick="lvWeek(7)">›</button>
-                    <button type="button" class="lv-this-week" onclick="lvThisWeek()">Tuần này</button>
+                    <button type="button" class="lv-nav-btn" data-ia-on-click="h_c6725cfcc152">‹</button>
+                    <button type="button" class="lv-week-label" id="lvWeekLabel" data-ia-on-click="h_236b9a8acacd">Đang tải...</button>
+                    <button type="button" class="lv-nav-btn" data-ia-on-click="h_e99df9e5ee33">›</button>
+                    <button type="button" class="lv-this-week" data-ia-on-click="h_4574620e13a4">Tuần này</button>
                     <div class="lv-calendar" id="lvCalendar"></div>
                 </div>
 
-                <select id="lvViewMode" class="lv-view-select" onchange="lvRender()">
+                <select id="lvViewMode" class="lv-view-select" data-ia-on-change="h_8f70b5351463">
                     <option value="employee">Xem theo nhân viên</option>
                     <option value="shift">Xem theo ca</option>
                 </select>
 
-                <button type="button" class="sl-add-btn" onclick="lvImport()">Import</button>
-                <input type="file" id="lvImportFile" accept=".csv" hidden onchange="lvImportFile(event)">
-                <button type="button" class="sl-add-btn" onclick="lvExport()">Xuất file</button>
+                <button type="button" class="sl-add-btn" data-ia-on-click="h_289fd083bc36">Import</button>
+                <input type="file" id="lvImportFile" accept=".csv" hidden data-ia-on-change="h_bb39f5f15c46">
+                <button type="button" class="sl-add-btn" data-ia-on-click="h_218aa7865887">Xuất file</button>
             </div>
 
             <div class="lv-grid-wrap">
@@ -75,24 +75,24 @@
 
 {{-- ===== Modal: Gán nhân viên / Gán ca ===== --}}
 <div id="lvModal" class="emp-modal">
-    <div class="emp-modal-backdrop" onclick="lvModalClose()"></div>
-    <div class="emp-modal-dialog" style="width:min(420px,calc(100vw - 32px));">
+    <div class="emp-modal-backdrop" data-ia-on-click="h_838cc39b8cf1"></div>
+    <div class="emp-modal-dialog ia_s_34c8788d4a84">
         <div class="emp-modal-head">
             <div>
                 <h3 id="lvModalTitle">Gán nhân viên</h3>
                 <div class="lv-modal-subtitle" id="lvModalSubtitle"></div>
             </div>
-            <button type="button" class="emp-modal-x" onclick="lvModalClose()">&times;</button>
+            <button type="button" class="emp-modal-x" data-ia-on-click="h_838cc39b8cf1">&times;</button>
         </div>
         <div class="emp-modal-body">
-            <div class="emp-field" style="margin-bottom:10px;">
-                <input type="text" id="lvModalSearch" placeholder="Tìm theo tên hoặc mã..." oninput="lvModalRenderList()">
+            <div class="emp-field ia_s_af3fee87a1e7">
+                <input type="text" id="lvModalSearch" placeholder="Tìm theo tên hoặc mã..." data-ia-on-input="h_c69d08fe2347">
             </div>
             <div class="lv-modal-list" id="lvModalList"></div>
         </div>
         <div class="emp-modal-foot">
-            <button type="button" class="emp-btn-cancel" onclick="lvModalClose()">Bỏ qua</button>
-            <button type="button" class="emp-btn-save" id="lvModalSaveBtn" onclick="lvModalSave()">Lưu</button>
+            <button type="button" class="emp-btn-cancel" data-ia-on-click="h_838cc39b8cf1">Bỏ qua</button>
+            <button type="button" class="emp-btn-save" id="lvModalSaveBtn" data-ia-on-click="h_81f4f49973c8">Lưu</button>
         </div>
     </div>
 </div>

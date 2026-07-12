@@ -7,9 +7,9 @@
 
     <div class="form-grid-main">
         <div>
-            <div style="margin-bottom:14px;">
+            <div class="ia_s_a82d7062cc5e">
                 <label class="kiot-label">
-                    Tên nhân viên <span style="color:#ef4444;">*</span>
+                    Tên nhân viên <span class="ia_s_9dd1207e5849">*</span>
                 </label>
                 <input
                     type="text"
@@ -20,7 +20,7 @@
                 >
             </div>
 
-            <div style="margin-bottom:14px;">
+            <div class="ia_s_a82d7062cc5e">
                 <label class="kiot-label">Mã nhân viên</label>
                 <input
                     type="text"
@@ -48,19 +48,19 @@
                     name="avatar"
                     accept="image/jpeg,image/png,image/jpg,image/webp"
                     class="employee-avatar-input"
-                    onchange="previewEmployeeAvatar(this)"
+                    data-ia-on-change="h_6b52b9407629"
                 >
 
                 <img
-                    class="employee-avatar-preview"
+                    class="employee-avatar-preview ia_s_c8be1ccba60b"
                     src=""
                     alt="Ảnh nhân viên"
-                    style="display:none;"
+                   
                 >
 
                 <div class="employee-avatar-placeholder">
-                   <button type="button" onclick="this.closest('label').querySelector('input[type=file]').click()">Thêm ảnh</button>
-                    <div style="text-align:center;line-height:1.4;">
+                   <button type="button" data-ia-on-click="h_f49ba7da2073">Thêm ảnh</button>
+                    <div class="ia_s_8c95a82a10ea">
                         Mỗi ảnh không vượt quá<br>2Mb
                     </div>
                 </div>
@@ -70,7 +70,7 @@
 </div>
 
 <div class="employee-accordion">
-    <button type="button" class="employee-accordion-header" onclick="toggleEmployeeAccordion(this)">
+    <button type="button" class="employee-accordion-header" data-ia-on-click="h_4ef5f6ec2c26">
         <span>Thông tin công việc</span>
         <span class="employee-accordion-icon">⌄</span>
     </button>
@@ -142,7 +142,7 @@
 </div>
 
 <div class="employee-accordion">
-    <button type="button" class="employee-accordion-header" onclick="toggleEmployeeAccordion(this)">
+    <button type="button" class="employee-accordion-header" data-ia-on-click="h_4ef5f6ec2c26">
         <span>Thông tin cá nhân</span>
         <span class="employee-accordion-icon">⌄</span>
     </button>
@@ -253,7 +253,7 @@
 </div>
 
 <div class="employee-accordion">
-    <button type="button" class="employee-accordion-header" onclick="toggleEmployeeAccordion(this)">
+    <button type="button" class="employee-accordion-header" data-ia-on-click="h_4ef5f6ec2c26">
         <span>Thiết lập lương</span>
         <span class="employee-accordion-icon">⌄</span>
     </button>

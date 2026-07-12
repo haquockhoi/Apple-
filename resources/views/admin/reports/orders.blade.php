@@ -20,7 +20,7 @@
                 <span>Xuất tất cả</span>
             </button>
 
-            <label class="or-label">Kiểu hiển thị <span style="color:#0d75ed">•</span></label>
+            <label class="or-label">Kiểu hiển thị <span class="ia_s_2cf3706663ed">•</span></label>
             <div class="or-pills">
                 <button class="or-pill active" type="button" data-view="chart">Biểu đồ</button>
                 <button class="or-pill" type="button" data-view="report">Báo cáo</button>

@@ -90,8 +90,8 @@
                     <option value="employee">Nhân viên</option>
                     <option value="other">Khác</option>
                 </select>
-                <input id="cfPartyKeyword" class="cf-input" style="margin-top:8px" placeholder="Tên, mã người nộp/nhận">
-                <input id="cfPartyPhone" class="cf-input" style="margin-top:8px" placeholder="Số điện thoại">
+                <input id="cfPartyKeyword" class="cf-input ia_s_8a77e5a31140" placeholder="Tên, mã người nộp/nhận">
+                <input id="cfPartyPhone" class="cf-input ia_s_8a77e5a31140" placeholder="Số điện thoại">
             </div>
 
             <div class="cf-section">
@@ -138,8 +138,8 @@
                     <table class="cf-table">
                         <thead>
                             <tr>
-                                <th style="width:36px"><input id="cfCheckAll" type="checkbox"></th>
-                                <th style="width:36px"><svg class="cf-icon star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2 7.5 14 3 9.6l6.2-.9L12 3z"></path></svg></th>
+                                <th class="ia_s_3872989743da"><input id="cfCheckAll" type="checkbox"></th>
+                                <th class="ia_s_3872989743da"><svg class="cf-icon star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2 7.5 14 3 9.6l6.2-.9L12 3z"></path></svg></th>
                                 <th>Mã phiếu</th>
                                 <th>Thời gian</th>
                                 <th>Loại thu chi</th>
@@ -152,7 +152,7 @@
                 </div>
                 <div class="cf-pagination">
                     <span>Hiển thị</span>
-                    <select id="cfPerPage" class="cf-select" style="width:78px;height:31px">
+                    <select id="cfPerPage" class="cf-select ia_s_9f5135bd372f">
                         <option>15</option><option>30</option><option>50</option><option>100</option>
                     </select>
                     <button id="cfPrev" class="cf-page-btn" type="button" aria-label="Trang trước"><svg class="cf-icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></svg></button>

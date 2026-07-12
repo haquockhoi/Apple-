@@ -42,7 +42,7 @@
                 </div>
 
                 <div class="kiot-actions">
-                <button type="button" class="kiot-btn-primary-outline" onclick="openProductCreateModal()">+ Tạo mới</button>
+                <button type="button" class="kiot-btn-primary-outline" data-ia-on-click="h_64550dee9c21">+ Tạo mới</button>
 
                     <form id="productImportForm"
                         action="{{ route('admin.products.import') }}"
@@ -59,7 +59,7 @@
 
                         <button type="button"
                                 class="kiot-btn-normal"
-                                onclick="document.getElementById('productImportInput').click()">
+                                data-ia-on-click="h_79b1a040bb3f">
                             📥 Import file
                         </button>
                     </form>
@@ -92,7 +92,7 @@
         <div class="filter-group">
             <div class="filter-title-row">
                 <h3>Nhóm hàng</h3>
-                <a href="javascript:void(0)" onclick="openCategoryQuickModal('productCreateForm')">Tạo mới</a>
+                <a href="javascript:void(0)" data-ia-on-click="h_3c7447591919">Tạo mới</a>
             </div>
 
             <select
@@ -163,7 +163,7 @@
             </label>
 
             @if (request('stock_time') === 'custom')
-                <div style="display: grid; gap: 6px; margin-top: 6px;">
+                <div class="ia_s_f068575358fe">
                     <input
                         type="date"
                         name="stock_from"
@@ -216,7 +216,7 @@
                 </span>
                 <b>📅</b>
             </label>
-<div id="createdTimeCustom" style="display: {{ request('created_time') === 'custom' ? 'grid' : 'none' }}; gap: 6px; margin-top: 6px;">
+<div id="createdTimeCustom" class="ia-date-custom {{ request('created_time') === 'custom' ? 'is-visible' : '' }}">
                 <input
                     type="date"
                     name="created_from"
@@ -433,8 +433,8 @@
             <div class="filter-group">
                 <a
                     href="{{ route('admin.products.index') }}"
-                    class="kiot-btn-normal"
-                    style="width: 100%; height: 34px;"
+                    class="kiot-btn-normal ia_s_77964e13bf61"
+                   
                 >
                     Xóa bộ lọc
                 </a>
@@ -466,9 +466,9 @@
                     </div>
 
                     {{-- Table --}}
-                  <div id="productBulkBar" style="display:none;align-items:center;gap:12px;margin-bottom:10px;padding:8px 14px;background:var(--app-soft,#f1f5f9);border:1px solid var(--app-border,#cbd5e1);border-radius:8px;">
+                  <div class="ia_s_77037b4291f5" id="productBulkBar">
                         <span>Đã chọn <strong id="productSelectedCount">0</strong> hàng hóa</span>
-                        <button type="button" onclick="productBulkDelete()" style="margin-left:auto;height:34px;padding:0 14px;border:1px solid #ef4444;background:#ef4444;color:#fff;border-radius:7px;font-weight:700;cursor:pointer;">🗑 Xóa</button>
+                        <button class="ia_s_597a68f9c598" type="button" data-ia-on-click="h_367e97c32f06">🗑 Xóa</button>
                     </div>
                     <div class="kiot-table-card">
                         <div class="kiot-table-wrap">
@@ -488,7 +488,7 @@
                                 <thead>
                                     <tr>
                                         <th class="check-col">
-        <input type="checkbox" id="selectAllProducts" onclick="productToggleAll(this)" style="cursor: pointer;">
+        <input class="ia_s_8410c989c9a4" type="checkbox" id="selectAllProducts" data-ia-on-click="h_daee688ee8cb">
     </th>
                                         <th class="star-col">☆</th>
                                         <th>Mã hàng</th>
@@ -521,9 +521,9 @@
                                     @endif
 
                                     @forelse ($products as $product)
-                                        <tr class="kiot-product-row" onclick="toggleProductDetail({{ $product->id }})">
+                                        <tr class="kiot-product-row" data-ia-on-click="dyn_product_toggle" data-ia-id="{{ $product->id }}">
                                             <td class="text-center">
-        <input type="checkbox" class="product-checkbox" value="{{ $product->id }}" onclick="event.stopPropagation()" style="cursor: pointer;">
+        <input type="checkbox" class="product-checkbox ia_s_8410c989c9a4" value="{{ $product->id }}" data-ia-on-click="h_2ce8cf9589ca">
     </td>
 
                                             <td class="text-center star">☆</td>
@@ -583,10 +583,10 @@
                                                 <div class="kiot-detail-box">
 
                                                     <div class="kiot-detail-tabs">
-                                                        <button class="active" type="button" data-detail-tab="{{ $product->id }}:info" onclick="event.stopPropagation(); switchProductDetailTab('{{ $product->id }}', 'info')">Thông tin</button>
-                                                        <button type="button" data-detail-tab="{{ $product->id }}:description" onclick="event.stopPropagation(); switchProductDetailTab('{{ $product->id }}', 'description')">Mô tả, ghi chú</button>
-                                                        <button type="button" data-detail-tab="{{ $product->id }}:card" onclick="event.stopPropagation(); switchProductDetailTab('{{ $product->id }}', 'card')">Thẻ kho</button>
-                                                        <button type="button" data-detail-tab="{{ $product->id }}:stock" onclick="event.stopPropagation(); switchProductDetailTab('{{ $product->id }}', 'stock')">Tồn kho</button>
+                                                        <button class="active" type="button" data-detail-tab="{{ $product->id }}:info" data-ia-on-click="dyn_product_tab_info" data-ia-id="{{ $product->id }}">Thông tin</button>
+                                                        <button type="button" data-detail-tab="{{ $product->id }}:description" data-ia-on-click="dyn_product_tab_description" data-ia-id="{{ $product->id }}">Mô tả, ghi chú</button>
+                                                        <button type="button" data-detail-tab="{{ $product->id }}:card" data-ia-on-click="dyn_product_tab_card" data-ia-id="{{ $product->id }}">Thẻ kho</button>
+                                                        <button type="button" data-detail-tab="{{ $product->id }}:stock" data-ia-on-click="dyn_product_tab_stock" data-ia-id="{{ $product->id }}">Tồn kho</button>
                                                     </div>
 
                                                     <div class="kiot-detail-body kiot-detail-panel active" data-detail-panel="{{ $product->id }}:info">
@@ -745,7 +745,7 @@
                                                                 @method('DELETE')
 
                                                                 <button type="button"
-                                                                        onclick="openDeleteModal('delete-product-detail-{{ $product->id }}', 'Sản phẩm: {{ $product->name }}')"
+                                                                        data-ia-on-click="dyn_product_delete" data-ia-form-id="delete-product-detail-{{ $product->id }}" data-ia-label="Sản phẩm: {{ $product->name }}"
                                                                         class="footer-delete">
                                                                     🗑 Xóa
                                                                 </button>
@@ -782,7 +782,7 @@
                                                                     "image_urls" => collect($productImages ?? [])->filter()->map(fn ($path) => asset("storage/" . $path))->values(),
                                                                         "product_attributes" => $product->product_attributes ?? [],
                                                                     ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) !!}'
-                                                                    onclick="event.stopPropagation(); openProductCopyModalFromButton(this)">
+                                                                    data-ia-on-click="h_285a9fd8b562">
                                                                 📋 Sao chép
                                                             </button>
                                                         </div>
@@ -790,7 +790,7 @@
                                                         <div class="footer-right">
                                                             <button type="button"
                                                                     class="detail-edit-btn"
-                                                                    onclick='event.stopPropagation(); openProductEditModal({!! json_encode([
+                                                                    data-ia-on-click="dyn_product_edit_payload" data-ia-payload='{!! e(json_encode([
                                                                         "id" => $product->id,
                                                                         "update_url" => route("admin.products.update", $product),
                                                                         "code" => $product->code,
@@ -814,7 +814,7 @@
                                                                         "image_url" => $productMainImage ? asset("storage/" . $productMainImage) : null,
                                                                         "image_urls" => collect($productImages)->map(fn ($path) => asset("storage/" . $path))->values(),
                                                                         "product_attributes" => $product->product_attributes ?? [],
-                                                                    ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) !!})'>
+                                                                    ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT)) !!}'>
                                                                 ✎ Chỉnh sửa
                                                             </button>
 
@@ -825,7 +825,7 @@
                                                                         "name" => $product->name,
                                                                         "selling_price" => $product->selling_price,
                                                                     ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) !!}'
-                                                                    onclick="event.stopPropagation(); printProductLabelFromButton(this)">
+                                                                    data-ia-on-click="h_6b4b8a2f3ea4">
                                                                 🖨 In tem mã
                                                             </button>
 
@@ -844,7 +844,7 @@
                                                     <div>💻</div>
                                                     <h3>Chưa có hàng hóa nào</h3>
                                                     <p>Hãy thêm sản phẩm đầu tiên vào hệ thống.</p>
-                                                    <button type="button" onclick="openProductCreateModal()">+ Tạo mới</button>
+                                                    <button type="button" data-ia-on-click="h_64550dee9c21">+ Tạo mới</button>
                                                 </div>
                                             </td>
                                         </tr>
@@ -876,14 +876,14 @@
 
 
         {{-- Modal tạo hàng hóa giống Kiot, vẫn submit về backend cũ --}}
-        <div id="productCreateModal" class="product-modal-overlay hidden" onclick="closeProductCreateModal()">
-            <div class="product-modal" onclick="event.stopPropagation()">
+        <div id="productCreateModal" class="product-modal-overlay hidden" data-ia-on-click="h_2684b6fda269">
+            <div class="product-modal" data-ia-on-click="h_2ce8cf9589ca">
                 <form id="productCreateForm" action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data" class="product-modal-form">
                     @csrf
 
                     <div class="product-modal-header">
                         <h2>Tạo hàng hóa</h2>
-                        <button type="button" class="product-modal-close" onclick="closeProductCreateModal()">×</button>
+                        <button type="button" class="product-modal-close" data-ia-on-click="h_2684b6fda269">×</button>
                     </div>
 
                     <div class="product-modal-tabs">
@@ -933,7 +933,7 @@
                                         <div class="product-field">
                                             <div class="label-row">
                                                 <label>Nhóm hàng / Danh mục</label>
-                                                <button type="button" class="inline-create-link" onclick="openCategoryQuickModal('productCreateForm')">
+                                                <button type="button" class="inline-create-link" data-ia-on-click="h_3c7447591919">
                                                     + Tạo nhóm hàng
                                                 </button>
                                             </div>
@@ -955,7 +955,7 @@
                                         <div class="product-field">
                                             <div class="label-row">
                                                 <label>Thương hiệu</label>
-                                                <button type="button" class="inline-create-link" onclick="openBrandQuickModal()">
+                                                <button type="button" class="inline-create-link" data-ia-on-click="h_f207786d5b08">
                                                     + Tạo thương hiệu
                                                 </button>
                                             </div>
@@ -1110,7 +1110,7 @@
                                         <div class="product-attribute-box">
                                             <div class="attribute-title-row">
                                                 <strong>Thuộc tính</strong>
-                                                <button type="button" onclick="addProductAttributeRow('createProductAttributes')">+ Thêm thuộc tính</button>
+                                                <button type="button" data-ia-on-click="h_5605645c1ff5">+ Thêm thuộc tính</button>
                                             </div>
 
                                             <input type="hidden" name="attributes_json" id="createProductAttributesJson">
@@ -1128,7 +1128,7 @@
 
                                                     <input type="text" class="attribute-value" placeholder="Nhập giá trị, VD: Đen, 16GB, 512GB">
 
-                                                    <button type="button" onclick="removeProductAttributeRow(this)">×</button>
+                                                    <button type="button" data-ia-on-click="h_3dd961b37c29">×</button>
                                                 </div>
                                             </div>
                                         </div>
@@ -1140,7 +1140,7 @@
                                         <input id="productModalMainImageInput" type="file" name="image" accept="image/*" hidden>
                                         <img id="productModalMainImagePreview" class="hidden" alt="Ảnh chính hàng hóa">
                                         <div id="productModalMainImagePlaceholder" class="kiot-upload-placeholder">
-                                            <button type="button" onclick="this.closest('.image-upload-box').querySelector('input[type=file]').click()">+ Thêm ảnh</button>
+                                            <button type="button" data-ia-on-click="h_5f9d423fca3f">+ Thêm ảnh</button>
                                             <small>Mỗi ảnh không quá 2 MB</small>
                                         </div>
                                     </label>
@@ -1148,7 +1148,7 @@
                                     <input id="productModalGalleryImageInput" type="file" name="images[]" accept="image/*" multiple hidden>
 
                                     <div id="productModalGalleryImageMiniList" class="image-mini-list">
-                                        <button type="button" class="image-mini-add" title="Thêm ảnh phụ" onclick="document.getElementById('productModalGalleryImageInput')?.click()">+</button>
+                                        <button type="button" class="image-mini-add" title="Thêm ảnh phụ" data-ia-on-click="h_397c5eee26a1">+</button>
                                         <div class="image-mini-placeholder"><div class="kiot-mini-image-icon"><span></span></div></div>
                                         <div class="image-mini-placeholder"><div class="kiot-mini-image-icon"><span></span></div></div>
                                         <div class="image-mini-placeholder"><div class="kiot-mini-image-icon"><span></span></div></div>
@@ -1162,9 +1162,9 @@
                                 <label>Mô tả hàng hóa</label>
 
                                 <div class="kiot-editor-toolbar">
-                                    <button type="button" onclick="formatProductEditor('createProductDescriptionEditor', 'bold')"><b>B</b></button>
-                                    <button type="button" onclick="formatProductEditor('createProductDescriptionEditor', 'italic')"><i>I</i></button>
-                                    <button type="button" onclick="formatProductEditor('createProductDescriptionEditor', 'insertUnorderedList')">• List</button>
+                                    <button type="button" data-ia-on-click="h_529978ba7ef8"><b>B</b></button>
+                                    <button type="button" data-ia-on-click="h_924c62f35135"><i>I</i></button>
+                                    <button type="button" data-ia-on-click="h_639f42c49368">• List</button>
                                 </div>
 
                                 <div id="createProductDescriptionEditor"
@@ -1187,7 +1187,7 @@
                                     Bật/tắt trạng thái bảo hành để bộ lọc Bảo hành, bảo trì có thể lọc đúng sản phẩm.
                                 </p>
 
-                                <label class="product-checkbox" style="margin-bottom: 12px;">
+                                <label class="product-checkbox ia_s_72d6c38e5fbe">
                                     <input type="checkbox" name="has_warranty" value="1" {{ old('has_warranty') ? 'checked' : '' }}>
                                     Có bảo hành, bảo trì
                                 </label>
@@ -1208,20 +1208,20 @@
                     </div>
 
                     <div class="product-modal-footer">
-                    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; overflow: hidden;">
-     <label class="product-checkbox" style="white-space: nowrap;">
+                    <div class="ia_s_953a1a6d4ad4">
+     <label class="product-checkbox ia_s_93c6e1d4bb7e">
             <input id="createProductStatusInput" type="checkbox" name="status" value="1">
             Đang kinh doanh
         </label>
 
-        <label class="product-checkbox" style="white-space: nowrap;">
+        <label class="product-checkbox ia_s_93c6e1d4bb7e">
             <input id="createProductChannelLinkedInput" type="checkbox" name="is_channel_linked" value="1">
             Kênh bán
         </label>
     </div>
 
                         <div class="footer-actions">
-                            <button type="button" class="modal-btn-cancel" onclick="closeProductCreateModal()">Bỏ qua</button>
+                            <button type="button" class="modal-btn-cancel" data-ia-on-click="h_2684b6fda269">Bỏ qua</button>
                             <button type="submit" name="save_action" value="continue" class="modal-btn-secondary">Lưu & Tạo thêm hàng</button>
                             <button type="submit" name="save_action" value="save" class="modal-btn-primary">Lưu</button>
                         </div>
@@ -1232,15 +1232,15 @@
 
 
         {{-- Modal sửa hàng hóa giống Kiot: không nhảy qua trang /edit nữa --}}
-        <div id="productEditModal" class="product-modal-overlay hidden" onclick="closeProductEditModal()">
-            <div class="product-modal" onclick="event.stopPropagation()">
+        <div id="productEditModal" class="product-modal-overlay hidden" data-ia-on-click="h_ab051af6b0fb">
+            <div class="product-modal" data-ia-on-click="h_2ce8cf9589ca">
                 <form id="productEditForm" action="" method="POST" enctype="multipart/form-data" class="product-modal-form">
                     @csrf
                     @method('PUT')
 
                     <div class="product-modal-header">
                         <h2>Sửa hàng hóa</h2>
-                        <button type="button" class="product-modal-close" onclick="closeProductEditModal()">×</button>
+                        <button type="button" class="product-modal-close" data-ia-on-click="h_ab051af6b0fb">×</button>
                     </div>
 
                     <div class="product-modal-tabs">
@@ -1277,7 +1277,7 @@
                                         <div class="product-field">
                                             <div class="label-row">
                                                 <label>Nhóm hàng / Danh mục</label>
-                                                <button type="button" class="inline-create-link" onclick="openCategoryQuickModal('productEditForm')">
+                                                <button type="button" class="inline-create-link" data-ia-on-click="h_b5dd13cc867a">
                                                     + Tạo nhóm hàng
                                                 </button>
                                             </div>
@@ -1297,7 +1297,7 @@
                                         <div class="product-field">
                                             <div class="label-row">
                                                 <label>Thương hiệu</label>
-                                                <button type="button" class="inline-create-link" onclick="openBrandQuickModal('editProductBrandInput')">
+                                                <button type="button" class="inline-create-link" data-ia-on-click="h_a2bd7407dc3c">
                                                     + Tạo thương hiệu
                                                 </button>
                                             </div>
@@ -1452,7 +1452,7 @@
                                         <div class="product-attribute-box">
                                             <div class="attribute-title-row">
                                                 <strong>Thuộc tính</strong>
-                                                <button type="button" onclick="addProductAttributeRow('editProductAttributes')">+ Thêm thuộc tính</button>
+                                                <button type="button" data-ia-on-click="h_d6cc4b587b8d">+ Thêm thuộc tính</button>
                                             </div>
 
                                             <input type="hidden" name="attributes_json" id="editProductAttributesJson">
@@ -1470,7 +1470,7 @@
 
                                                     <input type="text" class="attribute-value" placeholder="Nhập giá trị, VD: Đen, 16GB, 512GB">
 
-                                                    <button type="button" onclick="removeProductAttributeRow(this)">×</button>
+                                                    <button type="button" data-ia-on-click="h_3dd961b37c29">×</button>
                                                 </div>
                                             </div>
                                         </div>
@@ -1490,7 +1490,7 @@
                                     <input id="editProductGalleryImageInput" type="file" name="images[]" accept="image/*" multiple hidden>
 
                                     <div id="editProductGalleryImageMiniList" class="image-mini-list">
-                                        <button type="button" class="image-mini-add" title="Thêm ảnh phụ" onclick="document.getElementById('editProductGalleryImageInput')?.click()">+</button>
+                                        <button type="button" class="image-mini-add" title="Thêm ảnh phụ" data-ia-on-click="h_39f831a942c7">+</button>
                                         <div class="image-mini-placeholder"><div class="kiot-mini-image-icon"><span></span></div></div>
                                         <div class="image-mini-placeholder"><div class="kiot-mini-image-icon"><span></span></div></div>
                                         <div class="image-mini-placeholder"><div class="kiot-mini-image-icon"><span></span></div></div>
@@ -1504,9 +1504,9 @@
                                 <label>Mô tả hàng hóa</label>
 
                                 <div class="kiot-editor-toolbar">
-                                    <button type="button" onclick="formatProductEditor('editProductDescriptionEditor', 'bold')"><b>B</b></button>
-                                    <button type="button" onclick="formatProductEditor('editProductDescriptionEditor', 'italic')"><i>I</i></button>
-                                    <button type="button" onclick="formatProductEditor('editProductDescriptionEditor', 'insertUnorderedList')">• List</button>
+                                    <button type="button" data-ia-on-click="h_7c00407f651c"><b>B</b></button>
+                                    <button type="button" data-ia-on-click="h_342c995c21c9"><i>I</i></button>
+                                    <button type="button" data-ia-on-click="h_c88f6fd88fc2">• List</button>
                                 </div>
 
                                 <div id="editProductDescriptionEditor"
@@ -1529,7 +1529,7 @@
                                     Bật/tắt trạng thái bảo hành để bộ lọc Bảo hành, bảo trì có thể lọc đúng sản phẩm.
                                 </p>
 
-                                <label class="product-checkbox" style="margin-bottom: 12px;">
+                                <label class="product-checkbox ia_s_72d6c38e5fbe">
                                     <input id="editProductWarrantyInput" type="checkbox" name="has_warranty" value="1">
                                     Có bảo hành, bảo trì
                                 </label>
@@ -1550,7 +1550,7 @@
                     </div>
 
 <div class="product-modal-footer">
-                    <div style="display: flex; align-items: center; gap: 12px;">
+                    <div class="ia_s_e2ff0fd1a780">
         <label class="product-checkbox">
             <input id="editProductDirectSaleInput" type="checkbox" name="is_direct_sale" value="1" checked>
             Bán trực tiếp
@@ -1563,7 +1563,7 @@
     </div>
 
                         <div class="footer-actions">
-                            <button type="button" class="modal-btn-cancel" onclick="closeProductEditModal()">Bỏ qua</button>
+                            <button type="button" class="modal-btn-cancel" data-ia-on-click="h_ab051af6b0fb">Bỏ qua</button>
                             <button type="submit" class="modal-btn-primary">Lưu</button>
                         </div>
                     </div>
@@ -1573,11 +1573,11 @@
 
 
         {{-- Modal tạo nhanh nhóm hàng giống Kiot: mở trong modal, không chuyển trang --}}
-        <div id="categoryQuickModal" class="brand-mini-overlay hidden" onclick="closeCategoryQuickModal()">
-            <div class="brand-mini-modal" onclick="event.stopPropagation()">
+        <div id="categoryQuickModal" class="brand-mini-overlay hidden" data-ia-on-click="h_cd7550d80a2b">
+            <div class="brand-mini-modal" data-ia-on-click="h_2ce8cf9589ca">
                 <div class="brand-mini-header">
                     <h3>Tạo nhóm hàng nhanh</h3>
-                    <button type="button" onclick="closeCategoryQuickModal()">×</button>
+                    <button type="button" data-ia-on-click="h_cd7550d80a2b">×</button>
                 </div>
 
                 <div class="brand-mini-body">
@@ -1592,18 +1592,18 @@
                 </div>
 
                 <div class="brand-mini-footer">
-                    <button type="button" class="brand-mini-cancel" onclick="closeCategoryQuickModal()">Bỏ qua</button>
-                    <button type="button" class="brand-mini-save" onclick="applyQuickCategory()">Áp dụng</button>
+                    <button type="button" class="brand-mini-cancel" data-ia-on-click="h_cd7550d80a2b">Bỏ qua</button>
+                    <button type="button" class="brand-mini-save" data-ia-on-click="h_7e7771c22c08">Áp dụng</button>
                 </div>
             </div>
         </div>
 
         {{-- Modal tạo nhanh thương hiệu: dùng được với backend hiện tại vì brand đang là text --}}
-        <div id="brandQuickModal" class="brand-mini-overlay hidden" onclick="closeBrandQuickModal()">
-            <div class="brand-mini-modal" onclick="event.stopPropagation()">
+        <div id="brandQuickModal" class="brand-mini-overlay hidden" data-ia-on-click="h_857dc991ce9c">
+            <div class="brand-mini-modal" data-ia-on-click="h_2ce8cf9589ca">
                 <div class="brand-mini-header">
                     <h3>Tạo thương hiệu nhanh</h3>
-                    <button type="button" onclick="closeBrandQuickModal()">×</button>
+                    <button type="button" data-ia-on-click="h_857dc991ce9c">×</button>
                 </div>
 
                 <div class="brand-mini-body">
@@ -1619,8 +1619,8 @@
                 </div>
 
                 <div class="brand-mini-footer">
-                    <button type="button" class="brand-mini-cancel" onclick="closeBrandQuickModal()">Bỏ qua</button>
-                    <button type="button" class="brand-mini-save" onclick="applyQuickBrand()">Áp dụng</button>
+                    <button type="button" class="brand-mini-cancel" data-ia-on-click="h_857dc991ce9c">Bỏ qua</button>
+                    <button type="button" class="brand-mini-save" data-ia-on-click="h_afafb4406565">Áp dụng</button>
                 </div>
             </div>
         </div>
@@ -1629,11 +1629,11 @@
 
 
         {{-- Modal chọn mẫu in tem mã giống Kiot --}}
-        <div id="productPrintLabelModal" class="product-print-overlay hidden" onclick="closeProductPrintLabelModal()">
-            <div class="product-print-modal" onclick="event.stopPropagation()">
+        <div id="productPrintLabelModal" class="product-print-overlay hidden" data-ia-on-click="h_d7d40a68703e">
+            <div class="product-print-modal" data-ia-on-click="h_2ce8cf9589ca">
                 <div class="product-print-header">
                     <h2>Chọn loại giấy in tem mã</h2>
-                    <button type="button" onclick="closeProductPrintLabelModal()">×</button>
+                    <button type="button" data-ia-on-click="h_d7d40a68703e">×</button>
                 </div>
 
                 <div class="product-print-body">
@@ -1661,7 +1661,7 @@
                             <option value="show">In tên cửa hàng</option>
                         </select>
 
-                        <button type="button" class="product-print-export-btn" onclick="exportProductPrintSample()">
+                        <button type="button" class="product-print-export-btn" data-ia-on-click="h_a88156585404">
                             📄 Xuất file Excel
                         </button>
 
@@ -1677,7 +1677,7 @@
                             <div class="product-print-template-img label-roll-3"></div>
                             <div>
                                 <p>Mẫu giấy cuộn 3 nhãn (Khổ giấy in nhãn 104×22mm)</p>
-                                <button type="button" onclick="printProductLabelSheet('roll_3')">▥ Xem bản in</button>
+                                <button type="button" data-ia-on-click="h_0ce82a87eab6">▥ Xem bản in</button>
                             </div>
                         </div>
 
@@ -1685,7 +1685,7 @@
                             <div class="product-print-template-img label-a4-12"></div>
                             <div>
                                 <p>Mẫu giấy 12 nhãn (Khổ giấy in nhãn Tomy 103 202×162mm)</p>
-                                <button type="button" onclick="printProductLabelSheet('a4_12')">▥ Xem bản in</button>
+                                <button type="button" data-ia-on-click="h_075e0488b060">▥ Xem bản in</button>
                             </div>
                         </div>
 
@@ -1693,7 +1693,7 @@
                             <div class="product-print-template-img label-roll-2"></div>
                             <div>
                                 <p>Mẫu giấy cuộn 2 nhãn (Khổ giấy in nhãn 72×22mm)</p>
-                                <button type="button" onclick="printProductLabelSheet('roll_2')">▥ Xem bản in</button>
+                                <button type="button" data-ia-on-click="h_13aa3861f249">▥ Xem bản in</button>
                             </div>
                         </div>
 
@@ -1701,7 +1701,7 @@
                             <div class="product-print-template-img label-a4-65"></div>
                             <div>
                                 <p>Mẫu giấy 65 nhãn (Khổ giấy in nhãn A4 - Tomy 145)</p>
-                                <button type="button" onclick="printProductLabelSheet('a4_65')">▥ Xem bản in</button>
+                                <button type="button" data-ia-on-click="h_2034f9800f65">▥ Xem bản in</button>
                             </div>
                         </div>
 
@@ -1709,7 +1709,7 @@
                             <div class="product-print-template-img label-roll-1"></div>
                             <div>
                                 <p>Mẫu giấy cuộn 1 nhãn (Khổ giấy in tem nhãn 50×30mm)</p>
-                                <button type="button" onclick="printProductLabelSheet('roll_1')">▥ Xem bản in</button>
+                                <button type="button" data-ia-on-click="h_650e857032d5">▥ Xem bản in</button>
                             </div>
                         </div>
 
@@ -1717,7 +1717,7 @@
                             <div class="product-print-template-img label-jewelry"></div>
                             <div>
                                 <p>Mẫu tem hàng trang sức (Khổ nhãn 75mm × 10mm)</p>
-                                <button type="button" onclick="printProductLabelSheet('jewelry')">▥ Xem bản in</button>
+                                <button type="button" data-ia-on-click="h_2374d807787f">▥ Xem bản in</button>
                             </div>
                         </div>
                     </div>

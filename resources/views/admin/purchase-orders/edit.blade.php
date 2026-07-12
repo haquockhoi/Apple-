@@ -15,9 +15,9 @@
 <link rel="stylesheet" href="{{ asset('assets/split-css/admin/purchase-orders/edit.blade-style-1-cc83524e.css') }}?v=1">
 
 @if ($errors->any())
-    <div style="background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:12px 16px;border-radius:10px;margin-bottom:14px;">
+    <div class="ia_s_c4970f5dfed7">
         <strong>Có lỗi xảy ra:</strong>
-        <ul style="margin:6px 0 0 18px;">
+        <ul class="ia_s_d6d6b87b5eb5">
             @foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach
         </ul>
     </div>
@@ -43,14 +43,14 @@
                 <table class="po-table">
                     <thead>
                         <tr>
-                            <th class="po-c" style="width:50px;">STT</th>
-                            <th style="width:120px;">Mã hàng</th>
+                            <th class="po-c ia_s_bd5d2bd0e3d9">STT</th>
+                            <th class="ia_s_9fe45cd88ca2">Mã hàng</th>
                             <th>Tên hàng</th>
-                            <th class="po-c" style="width:70px;">ĐVT</th>
-                            <th class="po-c" style="width:100px;">Số lượng</th>
-                            <th style="width:140px;">Đơn giá</th>
-                            <th class="po-r" style="width:140px;">Thành tiền</th>
-                            <th style="width:50px;"></th>
+                            <th class="po-c ia_s_d26d79f4c2f6">ĐVT</th>
+                            <th class="po-c ia_s_af1d16440246">Số lượng</th>
+                            <th class="ia_s_7a1ab98a4edd">Đơn giá</th>
+                            <th class="po-r ia_s_7a1ab98a4edd">Thành tiền</th>
+                            <th class="ia_s_bd5d2bd0e3d9"></th>
                         </tr>
                     </thead>
                     <tbody id="poItems"></tbody>
@@ -91,7 +91,7 @@
             <textarea name="note" class="po-note" placeholder="Ghi chú">{{ $purchaseOrder->note }}</textarea>
 
             <div class="po-actions">
-                <button type="button" class="po-btn-done" onclick="submitPO()">Lưu</button>
+                <button type="button" class="po-btn-done" data-ia-on-click="h_53580af56536">Lưu</button>
             </div>
         </div>
     </div>
