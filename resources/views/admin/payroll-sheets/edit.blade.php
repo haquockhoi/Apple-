@@ -5,17 +5,17 @@
 @section('content')
 <div class="pe-page">
     <div class="pe-head">
-        <button onclick="location.href='{{ route('admin.payroll-sheets.index') }}'">‹</button>
+        <button data-ia-on-click="dyn_payroll_index" data-ia-url="{{ route('admin.payroll-sheets.index') }}">‹</button>
         <h1>Cập nhật bảng tính lương</h1>
         <div class="pe-search">
             <span>⌕</span>
-            <input id="peSearch" placeholder="Tìm nhân viên theo mã hoặc tên" oninput="peFilter()">
+            <input id="peSearch" placeholder="Tìm nhân viên theo mã hoặc tên" data-ia-on-input="h_19874ac05672">
             <span>⌄</span>
         </div>
         <div class="pe-spacer"></div>
-        <button class="pe-btn" onclick="peSave()">▣ Lưu tạm</button>
-        <button class="pe-btn" onclick="pePay()">▣ Thanh toán</button>
-        <button class="pe-btn primary" onclick="peLock()">✓ Chốt lương</button>
+        <button class="pe-btn" data-ia-on-click="h_50ed946291aa">▣ Lưu tạm</button>
+        <button class="pe-btn" data-ia-on-click="h_cfadc5e43ab9">▣ Thanh toán</button>
+        <button class="pe-btn primary" data-ia-on-click="h_5cc47ada6007">✓ Chốt lương</button>
         <button class="pe-icon">☰</button>
     </div>
 
@@ -23,9 +23,9 @@
         <table class="pe-table" id="peTable">
             <thead>
                 <tr>
-                    <th style="width:45px"></th>
-                    <th style="width:60px">STT</th>
-                    <th style="width:210px">Tên nhân viên</th>
+                    <th class="ia_s_52b3a503a6d9"></th>
+                    <th class="ia_s_bd09c419b5c2">STT</th>
+                    <th class="ia_s_4854a4d713fb">Tên nhân viên</th>
                     <th>Lương chính</th>
                     <th>Làm thêm</th>
                     <th>Hoa hồng</th>
@@ -57,13 +57,13 @@
                         <div class="pe-emp-name">{{ $item->employee->name ?? '—' }}</div>
                         <div class="pe-emp-code">{{ $item->employee->code ?? '' }}</div>
                     </td>
-                    <td><input class="money main_salary" value="{{ (float)$item->main_salary }}" oninput="peCalc()"></td>
-                    <td><input class="money overtime" value="{{ (float)$item->overtime }}" oninput="peCalc()"></td>
-                    <td><input class="money commission" value="{{ (float)$item->commission }}" oninput="peCalc()"></td>
-                    <td><input class="money allowance" value="{{ (float)$item->allowance }}" oninput="peCalc()"></td>
-                    <td><input class="money bonus" value="{{ (float)$item->bonus }}" oninput="peCalc()"></td>
+                    <td><input class="money main_salary" value="{{ (float)$item->main_salary }}" data-ia-on-input="h_80321719821a"></td>
+                    <td><input class="money overtime" value="{{ (float)$item->overtime }}" data-ia-on-input="h_80321719821a"></td>
+                    <td><input class="money commission" value="{{ (float)$item->commission }}" data-ia-on-input="h_80321719821a"></td>
+                    <td><input class="money allowance" value="{{ (float)$item->allowance }}" data-ia-on-input="h_80321719821a"></td>
+                    <td><input class="money bonus" value="{{ (float)$item->bonus }}" data-ia-on-input="h_80321719821a"></td>
                     <td class="total_income">0</td>
-                    <td><input class="money deduction" value="{{ (float)$item->deduction }}" oninput="peCalc()"></td>
+                    <td><input class="money deduction" value="{{ (float)$item->deduction }}" data-ia-on-input="h_80321719821a"></td>
                     <td class="net_salary">0</td>
                 </tr>
                 @endforeach

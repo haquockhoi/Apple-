@@ -21,15 +21,15 @@
     <div class="profile-shell">
         <aside class="profile-side">
             <div class="profile-side-group">Gian hàng</div>
-            <button type="button" class="profile-side-item active" data-sec="shop" onclick="profileShowSection('shop', this)"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5a6 6 0 0 1 11 0"/></svg></span> Thông tin gian hàng</button>
-            <button type="button" class="profile-side-item" data-sec="purchase" onclick="profileShowSection('purchase', this)"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 4v4h4"/><path d="M12 8v4l3 2"/></svg></span> Lịch sử mua hàng</button>
+            <button type="button" class="profile-side-item active" data-sec="shop" data-ia-on-click="h_db91356b9319"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5a6 6 0 0 1 11 0"/></svg></span> Thông tin gian hàng</button>
+            <button type="button" class="profile-side-item" data-sec="purchase" data-ia-on-click="h_95c25cc24657"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 4v4h4"/><path d="M12 8v4l3 2"/></svg></span> Lịch sử mua hàng</button>
         </aside>
 
         <div class="profile-main">
             <div class="profile-section" data-sec="shop">
                 <div class="profile-subtabs">
-                    <button type="button" class="profile-subtab active" data-pane="info" onclick="profileShowPane('info', this)">Thông tin chung</button>
-                    <button type="button" class="profile-subtab" data-pane="history" onclick="profileShowPane('history', this)">Lịch sử cập nhật</button>
+                    <button type="button" class="profile-subtab active" data-pane="info" data-ia-on-click="h_d78bab043c82">Thông tin chung</button>
+                    <button type="button" class="profile-subtab" data-pane="history" data-ia-on-click="h_bcf68a6761c4">Lịch sử cập nhật</button>
                 </div>
 
                 <div class="profile-pane" data-pane="info">
@@ -134,7 +134,7 @@
                     </div>
                 </div>
 
-                <div class="profile-pane" data-pane="history" style="display:none;">
+                <div class="profile-pane ia_s_c8be1ccba60b" data-pane="history">
                     <div class="profile-card">
                         <div class="kvp-section-title">Lịch sử cập nhật</div>
                         <div class="profile-timeline">
@@ -158,7 +158,7 @@
                 </div>
             </div>
 
-            <div class="profile-section" data-sec="purchase" style="display:none;">
+            <div class="profile-section ia_s_c8be1ccba60b" data-sec="purchase">
                 <div class="profile-card">
                     <div class="kvp-section-title">Lịch sử mua hàng</div>
                     @if (count($orders ?? []) > 0)

@@ -3,7 +3,7 @@
 
     <h2>Báo cáo cuối ngày về bán hàng</h2>
 
-    <div style="text-align:center;margin-bottom:25px">
+    <div class="ia_s_0c30ee2b21fc">
         Ngày bán: {{ $date }}<br>
         Ngày thanh toán: {{ $date }}<br>
         Chi nhánh: Chi nhánh trung tâm

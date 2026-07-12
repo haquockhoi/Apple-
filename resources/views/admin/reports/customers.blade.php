@@ -10,7 +10,7 @@
 
     <div class="cr-layout">
         <aside class="cr-sidebar">
-            <button id="crExport" class="cr-export" type="button" style="display:none">
+            <button id="crExport" class="cr-export ia_s_6b99de8b696f" type="button">
                 <svg viewBox="0 0 24 24">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                     <path d="M14 2v6h6M12 12v6m-3-3 3 3 3-3"/>
@@ -19,14 +19,14 @@
             </button>
 
             <div class="cr-section">
-                <span class="cr-label">Kiểu hiển thị <span style="color:#0877ee">•</span></span>
+                <span class="cr-label">Kiểu hiển thị <span class="ia_s_c218032cfec8">•</span></span>
                 <div class="cr-view-switch">
                     <button type="button" class="cr-view-btn active" data-view="chart">Biểu đồ</button>
                     <button type="button" class="cr-view-btn" data-view="report">Báo cáo</button>
                 </div>
             </div>
 
-            <div id="crOrientationWrap" class="cr-section" style="display:none">
+            <div id="crOrientationWrap" class="cr-section ia_s_6b99de8b696f">
                 <select id="crOrientation" class="cr-orientation">
                     <option value="vertical">Hiển thị dọc</option>
                     <option value="horizontal">Hiển thị ngang</option>
@@ -99,7 +99,7 @@
                     <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
                     <svg viewBox="0 0 24 24"><path d="M11 19 4 12l7-7"/><path d="M20 19 13 12l7-7"/></svg>
                     <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
-                    <input value="1" readonly style="width:36px;height:24px;text-align:center;border:0">
+                    <input class="ia_s_45a8440e5a11" value="1" readonly>
                     <span>/ 1</span>
                     <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
                     <svg viewBox="0 0 24 24"><path d="m13 19 7-7-7-7"/><path d="m4 19 7-7-7-7"/></svg>

@@ -33,12 +33,12 @@
                 </a>
 
                 <div class="kiot-top-actions">
-                    <span class="kiot-theme-group" style="display:inline-flex;align-items:center;gap:6px;">
-    <button type="button" class="kiot-top-icon" title="Chủ đề" aria-label="Chủ đề" style="padding:0;width:auto;">🎨</button>
-    <span class="kiot-top-label" style="cursor:pointer;" onclick="event.stopPropagation(); this.previousElementSibling.click();">Chủ đề</span>
+                    <span class="kiot-theme-group ia_s_23fa5889253e">
+    <button type="button" class="kiot-top-icon ia_s_5b542e03bca5" title="Chủ đề" aria-label="Chủ đề">🎨</button>
+    <span class="kiot-top-label ia_s_63d058f84965" data-ia-on-click="h_ee72466b0b5e">Chủ đề</span>
 </span>
-                    <div class="kiot-help-box" style="position:relative;display:inline-flex;">
-                        <button type="button" class="kiot-top-icon" title="Hỗ trợ" onclick="event.stopPropagation(); this.closest('.kiot-help-box').classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.2a2.8 2.8 0 0 1 5.4 1c0 1.8-2.6 2.4-2.6 2.4"/>
+                    <div class="kiot-help-box ia_s_be673bae7ac8">
+                        <button type="button" class="kiot-top-icon" title="Hỗ trợ" data-ia-on-click="h_3b7b0d13ccba"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.2a2.8 2.8 0 0 1 5.4 1c0 1.8-2.6 2.4-2.6 2.4"/>
                        <circle cx="12" cy="16.6" r=".6" fill="currentColor"/></svg> <span class="kiot-top-label">Hỗ trợ</span></button>
                         <div class="kiot-help-menu">
                             <a href="#" class="kiot-help-item"><span>📘</span> Hướng dẫn sử dụng</a>
@@ -48,28 +48,28 @@
                             <a href="tel:0899019125" class="kiot-help-item kiot-help-hot"><span>📞</span> Hotline: 0899019125</a>
                         </div>
                     </div>
-                    <button type="button" class="kiot-top-icon" title="Góp ý" onclick="appFeedbackOpen()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.38 8.38 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.38 8.38 0 0 1 21 11.5z"/></svg> <span class="kiot-top-label">Góp ý</span></button>
-                   <div class="kiot-language" onclick="event.stopPropagation(); this.classList.toggle('open')" style="cursor:pointer;position:relative;">
+                    <button type="button" class="kiot-top-icon" title="Góp ý" data-ia-on-click="h_d8921bc56392"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.38 8.38 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.38 8.38 0 0 1 21 11.5z"/></svg> <span class="kiot-top-label">Góp ý</span></button>
+                   <div class="kiot-language ia_s_674ab4fc1811" data-ia-on-click="h_770451efcbae">
                         <span>🇻🇳</span>
                         <strong>Tiếng Việt</strong>
                         <span>⌄</span>
                         <div class="kiot-lang-menu">
                             <a class="kiot-lang-item active"><span>🇻🇳</span> Tiếng Việt <span class="kiot-lang-check">✓</span></a>
-                            <a class="kiot-lang-item" onclick="event.stopPropagation(); appToast('Tính năng đổi ngôn ngữ đang phát triển', true); this.closest('.kiot-language').classList.remove('open');"><span>🇬🇧</span> English</a>
+                            <a class="kiot-lang-item" data-ia-on-click="h_ef2c85d0b0e5"><span>🇬🇧</span> English</a>
                         </div>
                     </div>
 
                     <button type="button" class="kiot-top-icon" title="Cài đặt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
                    <div class="kiot-user-box">
                         <script src="{{ asset('assets/admin/layouts/admin-layout-script-1.js') }}?v=1"></script>
-                        <button type="button" class="kiot-user-avatar" onclick="event.stopPropagation(); this.closest('.kiot-user-box').classList.toggle('open')">
-                           @if (!empty(auth()->user()->avatar))<img src="{{ asset('storage/' . auth()->user()->avatar) }}" alt="avatar" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">@else{{ strtoupper(mb_substr(auth()->user()->name ?? 'A', 0, 1)) }}@endif
+                        <button type="button" class="kiot-user-avatar" data-ia-on-click="h_dbb15c477258">
+                           @if (!empty(auth()->user()->avatar))<img class="ia_s_0c9434a7e512" src="{{ asset('storage/' . auth()->user()->avatar) }}" alt="avatar">@else{{ strtoupper(mb_substr(auth()->user()->name ?? 'A', 0, 1)) }}@endif
                         </button>
 
                         <div class="kiot-user-dropdown">
                             <div class="kiot-user-info">
                                 <div class="kiot-user-circle">
-                                 @if (!empty(auth()->user()->avatar))<img src="{{ asset('storage/' . auth()->user()->avatar) }}" alt="avatar" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">@else{{ strtoupper(mb_substr(auth()->user()->name ?? 'A', 0, 1)) }}@endif
+                                 @if (!empty(auth()->user()->avatar))<img class="ia_s_0c9434a7e512" src="{{ asset('storage/' . auth()->user()->avatar) }}" alt="avatar">@else{{ strtoupper(mb_substr(auth()->user()->name ?? 'A', 0, 1)) }}@endif
                                 </div>
 
                                 <div>
@@ -282,8 +282,8 @@
     <div id="deleteModal"
          class="fixed inset-0 z-[9999] hidden items-center justify-center bg-slate-900/55 px-4">
 
-        <div class="rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden"
-             style="width: 420px; max-width: calc(100vw - 32px);">
+        <div class="rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden ia_s_18a9644d39dd"
+            >
 
             <div class="px-6 py-5 border-b border-slate-200">
                 <div class="flex items-start gap-4">
@@ -317,13 +317,13 @@
 
             <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end gap-3">
                 <button type="button"
-                        onclick="closeDeleteModal()"
+                        data-ia-on-click="h_53b715b90572"
                         class="h-10 px-4 rounded-lg border border-slate-300 bg-white text-slate-700 font-semibold hover:bg-slate-100 transition">
                     Hủy
                 </button>
 
                 <button type="button"
-                        onclick="submitDeleteForm()"
+                        data-ia-on-click="h_b4660dab4007"
                         class="h-10 px-4 rounded-lg bg-red-600 text-white font-semibold hover:bg-red-700 transition">
                     Xóa
                 </button>
@@ -357,44 +357,44 @@
 
 <link rel="stylesheet" href="{{ asset('assets/admin/layouts/admin-layout-style-5.css') }}?v=5">
 <div id="appFeedbackModal" class="fb-modal">
-    <div class="fb-backdrop" onclick="appFeedbackClose()"></div>
+    <div class="fb-backdrop" data-ia-on-click="h_3720a0f31485"></div>
     <div class="fb-dialog">
-        <div class="fb-head"><h3>Góp ý về Apple Admin</h3><button type="button" class="fb-close" onclick="appFeedbackClose()">×</button></div>
+        <div class="fb-head"><h3>Góp ý về Apple Admin</h3><button type="button" class="fb-close" data-ia-on-click="h_3720a0f31485">×</button></div>
         <div class="fb-label">Chọn tính năng bạn muốn góp ý</div>
         <div class="fb-chips" id="fbChips">
-            <button type="button" class="fb-chip" onclick="this.classList.toggle('on')">Giao diện</button>
-            <button type="button" class="fb-chip" onclick="this.classList.toggle('on')">Bán online</button>
-            <button type="button" class="fb-chip" onclick="this.classList.toggle('on')">Quản lý hàng hóa</button>
-            <button type="button" class="fb-chip" onclick="this.classList.toggle('on')">Bán hàng</button>
-            <button type="button" class="fb-chip" onclick="this.classList.toggle('on')">Nhập hàng</button>
-            <button type="button" class="fb-chip" onclick="this.classList.toggle('on')">Kiểm kho</button>
-            <button type="button" class="fb-chip" onclick="this.classList.toggle('on')">Xem báo cáo</button>
-            <button type="button" class="fb-chip" onclick="this.classList.toggle('on')">Công nợ khách hàng</button>
-            <button type="button" class="fb-chip" onclick="this.classList.toggle('on')">Khác</button>
+            <button type="button" class="fb-chip" data-ia-on-click="h_f273ab73fb07">Giao diện</button>
+            <button type="button" class="fb-chip" data-ia-on-click="h_f273ab73fb07">Bán online</button>
+            <button type="button" class="fb-chip" data-ia-on-click="h_f273ab73fb07">Quản lý hàng hóa</button>
+            <button type="button" class="fb-chip" data-ia-on-click="h_f273ab73fb07">Bán hàng</button>
+            <button type="button" class="fb-chip" data-ia-on-click="h_f273ab73fb07">Nhập hàng</button>
+            <button type="button" class="fb-chip" data-ia-on-click="h_f273ab73fb07">Kiểm kho</button>
+            <button type="button" class="fb-chip" data-ia-on-click="h_f273ab73fb07">Xem báo cáo</button>
+            <button type="button" class="fb-chip" data-ia-on-click="h_f273ab73fb07">Công nợ khách hàng</button>
+            <button type="button" class="fb-chip" data-ia-on-click="h_f273ab73fb07">Khác</button>
         </div>
         <div class="fb-label">Chi tiết góp ý của bạn</div>
         <textarea class="fb-text" id="fbText" placeholder="Nhập nội dung góp ý..."></textarea>
         <div class="fb-label">Chúng tôi có thể liên hệ với bạn qua số điện thoại nào?</div>
         <input type="text" class="fb-phone" id="fbPhone" value="0899019125">
-        <button type="button" class="fb-send" onclick="appFeedbackSend()">Gửi</button>
+        <button type="button" class="fb-send" data-ia-on-click="h_eb55bf575e0f">Gửi</button>
         <div class="fb-foot">Nếu bạn đang cần hỗ trợ gấp, hãy liên hệ <b>0899019125</b></div>
     </div>
 </div>
 <script src="{{ asset('assets/admin/layouts/admin-layout-script-6.js') }}?v=6"></script>
 {{-- Modal xác nhận dùng chung (kiểu Kiot) --}}
 <div id="appConfirmModal" class="app-confirm-modal" aria-hidden="true">
-    <div class="app-confirm-backdrop" onclick="appConfirmCancel()"></div>
+    <div class="app-confirm-backdrop" data-ia-on-click="h_1856822649c3"></div>
     <div class="app-confirm-dialog">
         <div class="app-confirm-header">
             <h3 id="appConfirmTitle">Xác nhận</h3>
-            <button type="button" class="app-confirm-close" onclick="appConfirmCancel()">×</button>
+            <button type="button" class="app-confirm-close" data-ia-on-click="h_1856822649c3">×</button>
         </div>
         <div class="app-confirm-body">
             <p id="appConfirmMessage"></p>
         </div>
         <div class="app-confirm-footer">
-            <button type="button" class="app-confirm-cancel" onclick="appConfirmCancel()">Bỏ qua</button>
-            <button type="button" class="app-confirm-ok" onclick="appConfirmAccept()">Đồng ý</button>
+            <button type="button" class="app-confirm-cancel" data-ia-on-click="h_1856822649c3">Bỏ qua</button>
+            <button type="button" class="app-confirm-ok" data-ia-on-click="h_45f36d656f8a">Đồng ý</button>
         </div>
     </div>
 </div>
@@ -458,6 +458,8 @@
 
 <script src="{{ asset('assets/admin/layouts/admin-layout-script-9.js') }}?v=9"></script>
 <!-- CUTE_NOTICE_V3_END -->
+    <link rel="stylesheet" href="{{ asset('assets/refactor/inline-attributes.css') }}?v=2">
+    <script src="{{ asset('assets/refactor/inline-events.js') }}?v=2"></script>
     @stack('scripts')
 </body>
 </html>

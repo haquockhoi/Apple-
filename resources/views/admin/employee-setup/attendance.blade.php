@@ -69,7 +69,7 @@
                     <input type="number" id="tkStdHours" class="tk-auto tk-num" min="0" step="0.5" value="{{ $stdHours }}"><span class="tk-unit">giờ</span>
                 </div>
 
-                <label class="tk-check"><input type="checkbox" id="tkHalf" class="tk-auto" onchange="tkToggleHalf()" {{ $tk && $tk->half_day_enabled ? 'checked' : '' }}> Tính nửa công nếu nhân viên làm dưới</label>
+                <label class="tk-check"><input type="checkbox" id="tkHalf" class="tk-auto" data-ia-on-change="h_dfb05cf3e97b" {{ $tk && $tk->half_day_enabled ? 'checked' : '' }}> Tính nửa công nếu nhân viên làm dưới</label>
                 <div id="tkHalfOpts" class="tk-indent">
                     <div class="tk-line">
                         <span class="tk-line-label">Làm tối đa</span>

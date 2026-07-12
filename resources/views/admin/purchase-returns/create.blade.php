@@ -31,14 +31,14 @@
             <table class="pr-table">
                 <thead>
                     <tr>
-                        <th style="width:36px">STT</th>
+                        <th class="ia_s_3872989743da">STT</th>
                         <th>Mã hàng</th>
                         <th>Tên hàng</th>
                         <th>ĐVT</th>
-                        <th style="width:96px">Số lượng</th>
-                        <th style="width:110px">Giá trả lại</th>
-                        <th style="width:110px">Thành tiền</th>
-                        <th style="width:30px"></th>
+                        <th class="ia_s_bbc1f8772b36">Số lượng</th>
+                        <th class="ia_s_60746827b09e">Giá trả lại</th>
+                        <th class="ia_s_60746827b09e">Thành tiền</th>
+                        <th class="ia_s_322e3f5e05bc"></th>
                     </tr>
                 </thead>
                 <tbody id="prItems"></tbody>
@@ -57,17 +57,17 @@
             </div>
             <div class="pr-field">
                 <label class="pr-label">Mã trả hàng</label>
-                <input type="text" class="pr-input" value="Tự động" readonly style="background:#f7f7f7;color:#999">
+                <input type="text" class="pr-input ia_s_857f932fc987" value="Tự động" readonly>
             </div>
             <div class="pr-total-row"><span>Tổng tiền hàng</span><span id="prTotalGoods">0</span></div>
             <div class="pr-total-row big"><span>NCC cần trả</span><span id="prTotalPay">0</span></div>
-            <div class="pr-field" style="margin-top:12px">
+            <div class="pr-field ia_s_56f435629905">
                 <label class="pr-label">Ghi chú</label>
                 <textarea name="note" class="pr-input" rows="2" placeholder="Ghi chú..."></textarea>
             </div>
             <div class="pr-actions">
-                <button type="button" class="pr-btn pr-btn-draft" onclick="submitPR('draft')">Lưu tạm</button>
-                <button type="button" class="pr-btn pr-btn-done" onclick="submitPR('completed')">Hoàn thành</button>
+                <button type="button" class="pr-btn pr-btn-draft" data-ia-on-click="h_a9daa00d1146">Lưu tạm</button>
+                <button type="button" class="pr-btn pr-btn-done" data-ia-on-click="h_bddd9f8482ea">Hoàn thành</button>
             </div>
         </div>
     </div>

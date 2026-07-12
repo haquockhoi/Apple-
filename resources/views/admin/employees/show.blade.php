@@ -45,8 +45,8 @@
 
         <div class="show-actions">
             <a href="{{ route('admin.employees.index') }}" class="show-btn">← Quay lại</a>
-            <button type="button" class="show-btn show-btn-primary" onclick='openShowEmployeeEditModal(@json($employeePayload))'>✎ Sửa</button>
-            <button type="button" class="show-btn show-btn-danger" onclick='openShowEmployeeDeleteModal(@json($employeePayload))'>🗑 Xóa</button>
+            <button type="button" class="show-btn show-btn-primary" data-ia-on-click="dyn_employee_show_edit" data-ia-payload='{!! e(json_encode($employeePayload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) !!}'>✎ Sửa</button>
+            <button type="button" class="show-btn show-btn-danger" data-ia-on-click="dyn_employee_show_delete" data-ia-payload='{!! e(json_encode($employeePayload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) !!}'>🗑 Xóa</button>
         </div>
     </div>
 
@@ -85,7 +85,7 @@
                     <div class="info-item"><div class="info-label">CMND/CCCD</div><div class="info-value">{{ $employee->identity_number ?? 'Chưa có' }}</div></div>
                     <div class="info-item"><div class="info-label">Email</div><div class="info-value">{{ $employee->email ?: 'Chưa có' }}</div></div>
                     <div class="info-item"><div class="info-label">Điện thoại</div><div class="info-value">{{ $employee->phone ?: 'Chưa có' }}</div></div>
-                    <div class="info-item" style="grid-column:1 / -1;"><div class="info-label">Địa chỉ</div><div class="info-value">{{ $employee->address ?: 'Chưa có' }}</div></div>
+                    <div class="info-item ia_s_804ac9edc8ee"><div class="info-label">Địa chỉ</div><div class="info-value">{{ $employee->address ?: 'Chưa có' }}</div></div>
                 </div>
             </div>
 
@@ -112,7 +112,7 @@
 
             <div class="show-card side-card">
                 <div class="section-title">Thông tin hệ thống</div>
-                <div style="line-height:1.9;color:#334155;">
+                <div class="ia_s_b7878391fe23">
                     <div><strong>Ngày tạo:</strong> {{ optional($employee->created_at)->format('d/m/Y H:i') }}</div>
                     <div><strong>Cập nhật:</strong> {{ optional($employee->updated_at)->format('d/m/Y H:i') }}</div>
                 </div>
@@ -129,7 +129,7 @@
 
             <div class="modal-header">
                 <div class="modal-title">Sửa nhân viên</div>
-                <button type="button" class="modal-close" onclick="closeShowEmployeeEditModal()">×</button>
+                <button type="button" class="modal-close" data-ia-on-click="h_85f2271798cc">×</button>
             </div>
 
             <div class="modal-tabs">
@@ -142,15 +142,15 @@
             </div>
 
             <div class="modal-footer">
-                <button type="button" class="kiot-btn" onclick="closeShowEmployeeEditModal()">Bỏ qua</button>
+                <button type="button" class="kiot-btn" data-ia-on-click="h_85f2271798cc">Bỏ qua</button>
                 <button type="submit" class="kiot-btn kiot-btn-primary">Lưu</button>
             </div>
         </form>
     </div>
 </div>
 
-<div id="showEmployeeDeleteModal" class="kiot-modal-backdrop" onclick="closeShowEmployeeDeleteModal()">
-    <div class="employee-delete-dialog" onclick="event.stopPropagation()">
+<div id="showEmployeeDeleteModal" class="kiot-modal-backdrop" data-ia-on-click="h_25d462e0b441">
+    <div class="employee-delete-dialog" data-ia-on-click="h_2ce8cf9589ca">
         <div class="employee-delete-head">
             <div class="employee-delete-icon">⚠</div>
             <div>
@@ -167,7 +167,7 @@
         </div>
 
         <div class="employee-delete-footer">
-            <button type="button" class="employee-delete-cancel" onclick="closeShowEmployeeDeleteModal()">Hủy</button>
+            <button type="button" class="employee-delete-cancel" data-ia-on-click="h_25d462e0b441">Hủy</button>
             <button type="button" class="employee-delete-confirm" id="showConfirmDeleteEmployeeBtn">Xóa</button>
         </div>
     </div>

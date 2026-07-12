@@ -51,7 +51,7 @@
                                 </label>
 
                                 <select name="order_id"
-                                        onchange="fillOrderInfo(this)"
+                                        data-ia-on-change="h_2b3167716778"
                                         class="w-full rounded-lg border-slate-300 focus:border-blue-500 focus:ring-blue-500"
                                         required>
                                     <option value="">-- Chọn đơn hàng chưa có hóa đơn --</option>

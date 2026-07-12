@@ -45,10 +45,10 @@
             <a href="{{ route('admin.orders.index') }}" title="Mở danh sách đơn hàng">
                 <span>🧾</span><b>Đơn hàng</b>
             </a>
-            <button type="button" title="Làm mới trang" onclick="window.location.reload()">
+            <button type="button" title="Làm mới trang" data-ia-on-click="h_189fb081df23">
                 <span>↻</span><b>Làm mới</b>
             </button>
-            <button type="button" title="In hóa đơn hiện tại" onclick="window.print()">
+            <button type="button" title="In hóa đơn hiện tại" data-ia-on-click="h_b7805e08b2a6">
                 <span>🖨</span><b>In</b>
             </button>
             <strong>{{ auth()->user()->name ?? 'admin apple' }}</strong>
@@ -151,7 +151,7 @@
             <div class="pos-receiver-box">
                 <div class="pos-receiver-title">
                     <strong>Thông tin người nhận</strong>
-                    <button type="button" onclick="fillReceiverFromCustomer()">Lấy từ KH</button>
+                    <button type="button" data-ia-on-click="h_bd6a1c52c9ea">Lấy từ KH</button>
                 </div>
 
                 <label>Người nhận</label>
@@ -180,7 +180,7 @@
                     <strong id="grandTotalText">0</strong>
                 </div>
 
-                <div @if($returnMode ?? false) style="display:none" @endif>
+                <div class="ia_s_6b99de8b696f" @if($returnMode ?? false) @endif>
                     <span>Khách thanh toán</span>
                     <input id="customerPaymentInput" name="customer_payment" type="number" min="0" step="1000" value="0">
                 </div>
@@ -188,7 +188,7 @@
                 @if ($returnMode ?? false)
                 <div>
                     <span>Phí trả hàng</span>
-                    <input id="returnFeeInput" name="return_fee" type="number" min="0" step="1000" value="0" oninput="updateReturnRefund()">
+                    <input id="returnFeeInput" name="return_fee" type="number" min="0" step="1000" value="0" data-ia-on-input="h_ff35c6f6e62a">
                 </div>
                 @endif
             </div>

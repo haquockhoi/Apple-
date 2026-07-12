@@ -11,7 +11,7 @@
 <div class="report-page">
     <aside class="report-sidebar">
         <div class="fg">
-            <label>Kiểu hiển thị <span style="color:#0d6efd">•</span></label>
+            <label>Kiểu hiển thị <span class="ia_s_27c308cd0cdc">•</span></label>
             <div class="report-pill">Báo cáo</div>
         </div>
 
@@ -41,7 +41,7 @@
 
             <label class="radio-row">
                 <input id="timeSingle" type="radio" name="time_type" value="single" checked>
-                <div class="field-icon" style="flex:1">
+                <div class="field-icon ia_s_97445a8d9342">
                     <input id="singleDate" type="text" value="{{ \Carbon\Carbon::parse($date)->format('d/m/Y') }}" readonly>
                     <span>›</span>
                 </div>
@@ -54,7 +54,7 @@
 
             <label class="radio-row">
                 <input id="timeCustom" type="radio" name="time_type" value="custom">
-                <div class="field-icon" style="flex:1">
+                <div class="field-icon ia_s_97445a8d9342">
                     <input id="customRange" type="text" value="Tùy chỉnh" readonly>
                     <span>▣</span>
                 </div>
@@ -91,7 +91,7 @@
             <span class="report-tool"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></span>
             <span class="report-tool"><svg viewBox="0 0 24 24"><path d="M11 19 4 12l7-7"/><path d="M20 19 13 12l7-7"/></svg></span>
             <span class="report-tool"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></span>
-            <input value="1" style="width:36px;height:24px;text-align:center;border:0"><span>/ 1</span>
+            <input class="ia_s_45a8440e5a11" value="1"><span>/ 1</span>
             <span class="report-tool"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span>
             <span class="report-tool"><svg viewBox="0 0 24 24"><path d="m13 19 7-7-7-7"/><path d="m4 19 7-7-7-7"/></svg></span>
             <span class="report-tool"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>

@@ -10,7 +10,7 @@
 
     <div class="sc-shell">
         <aside class="sc-sidebar" id="salesChannelSidebar">
-            <div class="sc-group" id="scExportGroup" style="display:none">
+            <div class="sc-group ia_s_6b99de8b696f" id="scExportGroup">
                 <button class="sc-export" id="scExportBtn" type="button">
                     <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
                         <path d="M12 3v12m0 0 4-4m-4 4-4-4"/>
@@ -28,7 +28,7 @@
                 </div>
             </div>
 
-            <div class="sc-group" id="scOrientationGroup" style="display:none">
+            <div class="sc-group ia_s_6b99de8b696f" id="scOrientationGroup">
                 <select class="sc-select" id="scOrientation">
                     <option value="vertical">Hiển thị dọc</option>
                     <option value="horizontal">Hiển thị ngang</option>
@@ -100,7 +100,7 @@
                 </div>
             </div>
 
-            <div id="scReportView" style="display:none">
+            <div class="ia_s_6b99de8b696f" id="scReportView">
                 <div class="sc-toolbar">
                     <button class="sc-tool" id="scRefresh" title="Tải lại">
                         <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0 2 5"/><path d="M20 4v7h-7"/></svg>
@@ -185,7 +185,7 @@
             <div class="sc-cal-head">
                 <button type="button" id="scPrevMonth">‹</button>
                 <div class="sc-cal-title" id="scLeftTitle"></div>
-                <span style="width:26px"></span>
+                <span class="ia_s_4b2fb45b482c"></span>
             </div>
             <div class="sc-week">
                 <div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div>T7</div><div>CN</div>
@@ -195,7 +195,7 @@
 
         <div>
             <div class="sc-cal-head">
-                <span style="width:26px"></span>
+                <span class="ia_s_4b2fb45b482c"></span>
                 <div class="sc-cal-title" id="scRightTitle"></div>
                 <button type="button" id="scNextMonth">›</button>
             </div>

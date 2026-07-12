@@ -10,64 +10,64 @@
     </div>
 
     @if(session('success'))
-        <div class="kiot-success" style="margin-bottom:12px; padding:10px 14px; border:1px solid #bbf7d0; border-radius:8px; background:#f0fdf4; color:#15803d; font-size:14px;">
+        <div class="kiot-success ia_s_d76ce59a73a3">
             {{ session('success') }}
         </div>
     @endif
 
     {{-- Filter trạng thái --}}
-    <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+    <div class="ia_s_cdd5a2781324">
         <a href="{{ route('admin.reviews.index') }}"
-           style="height:32px; padding:0 14px; border-radius:6px; border:1px solid #cbd5e1; background:{{ !request('status') ? 'var(--app-primary)' : '#fff' }}; color:{{ !request('status') ? '#fff' : '#334155' }}; display:inline-flex; align-items:center; font-size:13px; font-weight:700; text-decoration:none;">
+           class="ia-review-filter {{ !request('status') ? 'is-active' : '' }}">
             Tất cả
         </a>
         @foreach(['pending' => '⏳ Chờ duyệt', 'approved' => '✅ Đã duyệt', 'rejected' => '❌ Từ chối'] as $val => $label)
             <a href="{{ route('admin.reviews.index', ['status' => $val]) }}"
-               style="height:32px; padding:0 14px; border-radius:6px; border:1px solid #cbd5e1; background:{{ request('status') === $val ? 'var(--app-primary)' : '#fff' }}; color:{{ request('status') === $val ? '#fff' : '#334155' }}; display:inline-flex; align-items:center; font-size:13px; font-weight:700; text-decoration:none;">
+               class="ia-review-filter {{ request('status') === $val ? 'is-active' : '' }}">
                 {{ $label }}
             </a>
         @endforeach
     </div>
 
     {{-- Bảng --}}
-    <div style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; overflow:hidden;">
-        <table style="width:100%; border-collapse:collapse; font-size:13px;">
+    <div class="ia_s_a365e5babe90">
+        <table class="ia_s_a5bfff65236c">
             <thead>
-                <tr style="background:var(--app-primary-soft); border-bottom:1px solid var(--app-primary-border);">
-                    <th style="padding:10px 12px; text-align:left; font-weight:800;">#</th>
-                    <th style="padding:10px 12px; text-align:left; font-weight:800;">Khách hàng</th>
-                    <th style="padding:10px 12px; text-align:left; font-weight:800;">Sản phẩm</th>
-                    <th style="padding:10px 12px; text-align:center; font-weight:800;">Sao</th>
-                    <th style="padding:10px 12px; text-align:left; font-weight:800;">Nội dung</th>
-                    <th style="padding:10px 12px; text-align:center; font-weight:800;">Trạng thái</th>
-                    <th style="padding:10px 12px; text-align:center; font-weight:800;">Thời gian</th>
-                    <th style="padding:10px 12px; text-align:center; font-weight:800;">Thao tác</th>
+                <tr class="ia_s_e0b82d31eda4">
+                    <th class="ia_s_7ee95224b7d5">#</th>
+                    <th class="ia_s_7ee95224b7d5">Khách hàng</th>
+                    <th class="ia_s_7ee95224b7d5">Sản phẩm</th>
+                    <th class="ia_s_eb15b8707a01">Sao</th>
+                    <th class="ia_s_7ee95224b7d5">Nội dung</th>
+                    <th class="ia_s_eb15b8707a01">Trạng thái</th>
+                    <th class="ia_s_eb15b8707a01">Thời gian</th>
+                    <th class="ia_s_eb15b8707a01">Thao tác</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse($reviews as $review)
-                    <tr style="border-bottom:1px solid #f1f5f9;">
-                        <td style="padding:10px 12px; color:#64748b;">{{ $review->id }}</td>
-                        <td style="padding:10px 12px; font-weight:700;">
+                    <tr class="ia_s_d79f50296b36">
+                        <td class="ia_s_f3d8d69bea17">{{ $review->id }}</td>
+                        <td class="ia_s_ba8463c71321">
                             {{ $review->customer?->name ?? 'Khách ẩn danh' }}
                         </td>
-                        <td style="padding:10px 12px;">
+                        <td class="ia_s_76bb143b4824">
                             {{ $review->product?->name ?? '---' }}
                         </td>
-                        <td style="padding:10px 12px; text-align:center;">
+                        <td class="ia_s_aca144746d7c">
                             @for($i = 1; $i <= 5; $i++)
-                                <span style="color:{{ $i <= $review->rating ? '#f59e0b' : '#cbd5e1' }};">★</span>
+                                <span class="ia-review-star {{ $i <= $review->rating ? 'is-filled' : '' }}">★</span>
                             @endfor
                         </td>
-                        <td style="padding:10px 12px; max-width:220px;">
+                        <td class="ia_s_7ed339772bb6">
                             @if($review->title)
-                                <div style="font-weight:700; margin-bottom:2px;">{{ $review->title }}</div>
+                                <div class="ia_s_6c738dd01da3">{{ $review->title }}</div>
                             @endif
-                            <div style="color:#64748b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:200px;">
+                            <div class="ia_s_9282dfbfefd2">
                                 {{ $review->comment ?? '---' }}
                             </div>
                         </td>
-                        <td style="padding:10px 12px; text-align:center;">
+                        <td class="ia_s_aca144746d7c">
                             @php
                                 $statusMap = [
                                     'pending'  => ['label' => 'Chờ duyệt', 'bg' => '#fef9c3', 'color' => '#854d0e'],
@@ -76,21 +76,21 @@
                                 ];
                                 $s = $statusMap[$review->status] ?? $statusMap['pending'];
                             @endphp
-                            <span style="padding:3px 10px; border-radius:999px; background:{{ $s['bg'] }}; color:{{ $s['color'] }}; font-size:12px; font-weight:700;">
+                            <span class="ia-review-status ia-dynamic-colors" data-ia-bg="{{ $s['bg'] }}" data-ia-color="{{ $s['color'] }}">
                                 {{ $s['label'] }}
                             </span>
                         </td>
-                        <td style="padding:10px 12px; text-align:center; color:#64748b; font-size:12px;">
+                        <td class="ia_s_1690c8a9c817">
                             {{ $review->created_at->format('d/m/Y H:i') }}
                         </td>
-                        <td style="padding:10px 12px; text-align:center;">
-                            <div style="display:flex; gap:6px; justify-content:center; align-items:center;">
+                        <td class="ia_s_aca144746d7c">
+                            <div class="ia_s_48622a7f8e91">
                                 {{-- Duyệt --}}
                                 @if($review->status !== 'approved')
                                     <form action="{{ route('admin.reviews.update-status', $review) }}" method="POST">
                                         @csrf @method('PATCH')
                                         <input type="hidden" name="status" value="approved">
-                                        <button type="submit" style="height:28px; padding:0 10px; border-radius:6px; background:#16a34a; color:#fff; font-size:12px; font-weight:700; border:none; cursor:pointer;">
+                                        <button class="ia_s_142ed1f899ff" type="submit">
                                             Duyệt
                                         </button>
                                     </form>
@@ -101,7 +101,7 @@
                                     <form action="{{ route('admin.reviews.update-status', $review) }}" method="POST">
                                         @csrf @method('PATCH')
                                         <input type="hidden" name="status" value="rejected">
-                                        <button type="submit" style="height:28px; padding:0 10px; border-radius:6px; background:#dc2626; color:#fff; font-size:12px; font-weight:700; border:none; cursor:pointer;">
+                                        <button class="ia_s_ef3fd9a94b4e" type="submit">
                                             Từ chối
                                         </button>
                                     </form>
@@ -109,9 +109,9 @@
 
                                 {{-- Xóa --}}
                                 <form action="{{ route('admin.reviews.destroy', $review) }}" method="POST"
-                                      onsubmit="return confirm('Xóa đánh giá này?')">
+                                      data-ia-on-submit="h_734d9c9935a2">
                                     @csrf @method('DELETE')
-                                    <button type="submit" style="height:28px; padding:0 10px; border-radius:6px; background:#fff; color:#dc2626; font-size:12px; font-weight:700; border:1px solid #fecaca; cursor:pointer;">
+                                    <button class="ia_s_d28b209c2623" type="submit">
                                         Xóa
                                     </button>
                                 </form>
@@ -120,10 +120,10 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="8" style="padding:48px; text-align:center; color:#64748b;">
-                            <div style="font-size:48px; margin-bottom:10px;">⭐</div>
-                            <div style="font-size:16px; font-weight:700; color:#0f172a;">Chưa có đánh giá nào</div>
-                            <div style="margin-top:6px; font-size:13px;">Đánh giá từ khách hàng sẽ hiển thị ở đây.</div>
+                        <td class="ia_s_d9b8f6f6f290" colspan="8">
+                            <div class="ia_s_17407aa71dc2">⭐</div>
+                            <div class="ia_s_fd2a6284dbfe">Chưa có đánh giá nào</div>
+                            <div class="ia_s_7809a51a9e6a">Đánh giá từ khách hàng sẽ hiển thị ở đây.</div>
                         </td>
                     </tr>
                 @endforelse
@@ -133,7 +133,7 @@
 
     {{-- Pagination --}}
     @if($reviews->hasPages())
-        <div style="margin-top:12px; display:flex; justify-content:flex-end;">
+        <div class="ia_s_363c2c50a05b">
             {{ $reviews->links() }}
         </div>
     @endif

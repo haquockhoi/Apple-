@@ -9,14 +9,14 @@
     <div class="ps-layout">
         <aside class="ps-filter">
             <div class="ps-filter-title">Kỳ hạn trả lương</div>
-            <div class="ps-select" onclick="psToggleCycle()">
+            <div class="ps-select" data-ia-on-click="h_4ca80e8fda6a">
                 <span id="psCycleText">Chọn kỳ hạn trả lương</span>
                 <span>⌄</span>
             </div>
             <div class="ps-menu" id="psCycleMenu">
-                <button onclick="psSetCycle('all', 'Chọn kỳ hạn trả lương')">Chọn kỳ hạn trả lương ✓</button>
-                <button onclick="psSetCycle('monthly', 'Hàng tháng')">Hàng tháng</button>
-                <button onclick="psSetCycle('custom', 'Tùy chọn')">Tùy chọn</button>
+                <button data-ia-on-click="h_7a4eb86479f2">Chọn kỳ hạn trả lương ✓</button>
+                <button data-ia-on-click="h_06502d180823">Hàng tháng</button>
+                <button data-ia-on-click="h_c9d981d6bb03">Tùy chọn</button>
             </div>
 
             <div class="ps-filter-title mt">Trạng thái</div>
@@ -31,16 +31,16 @@
                 <div class="ps-search">
                     <span>⌕</span>
                     <input id="psSearch" value="{{ request('q') }}" placeholder="Theo mã, tên bảng lương">
-                    <button onclick="psOpenAdvanced()">≛</button>
+                    <button data-ia-on-click="h_3e240d6b2e60">≛</button>
                     <div class="ps-advanced" id="psAdvanced">
                         <input id="psAdvSheet" placeholder="Theo mã, tên bảng lương">
                         <input id="psAdvEmp" placeholder="Theo mã, tên nhân viên">
-                        <div class="ps-adv-actions"><button onclick="psApplySearch()">⌕ Lọc</button></div>
+                        <div class="ps-adv-actions"><button data-ia-on-click="h_a16f82165279">⌕ Lọc</button></div>
                     </div>
                 </div>
 
                 <div class="ps-spacer"></div>
-                <button class="ps-btn primary-soft" onclick="psOpenCreate()">＋ Bảng tính lương</button>
+                <button class="ps-btn primary-soft" data-ia-on-click="h_c204b35acd26">＋ Bảng tính lương</button>
                <a class="ps-btn" href="{{ route('admin.payroll-sheets.export-all') }}">⇱ Xuất file</a>
                 <button class="ps-icon">☷</button>
             </div>
@@ -49,15 +49,15 @@
                 <table class="ps-table">
                     <thead>
                         <tr>
-                            <th style="width:38px"><input type="checkbox"></th>
-                            <th style="width:130px">Mã</th>
+                            <th class="ia_s_048f8c7ca1cc"><input type="checkbox"></th>
+                            <th class="ia_s_c6fffdfe9612">Mã</th>
                             <th>Tên</th>
-                            <th style="width:130px">Kỳ hạn trả</th>
-                            <th style="width:190px">Kỳ làm việc</th>
-                            <th style="width:130px;text-align:right">Tổng lương</th>
-                            <th style="width:130px;text-align:right">Đã trả nhân viên</th>
-                            <th style="width:130px;text-align:right">Còn cần trả</th>
-                            <th style="width:120px">Trạng thái</th>
+                            <th class="ia_s_c6fffdfe9612">Kỳ hạn trả</th>
+                            <th class="ia_s_fc2c71fca879">Kỳ làm việc</th>
+                            <th class="ia_s_54d37423566c">Tổng lương</th>
+                            <th class="ia_s_54d37423566c">Đã trả nhân viên</th>
+                            <th class="ia_s_54d37423566c">Còn cần trả</th>
+                            <th class="ia_s_465bfea3edc5">Trạng thái</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -70,8 +70,8 @@
                         </tr>
 
                         @forelse($sheets as $sheet)
-                            <tr class="ps-row" onclick="psToggleDetail({{ $sheet->id }})">
-                                <td><input type="checkbox" onclick="event.stopPropagation()"></td>
+                            <tr class="ps-row" data-ia-on-click="dyn_payroll_toggle" data-ia-id="{{ $sheet->id }}">
+                                <td><input type="checkbox" data-ia-on-click="h_2ce8cf9589ca"></td>
                                 <td>{{ $sheet->code }}</td>
                                 <td>{{ $sheet->name }}</td>
                                 <td>{{ $sheet->pay_cycle === 'monthly' ? 'Hàng tháng' : 'Tùy chọn' }}</td>
@@ -81,7 +81,7 @@
                                 <td class="num">{{ number_format($sheet->total_salary - $sheet->paid_amount, 0, ',', '.') }}</td>
                                 <td>{{ ['creating'=>'Đang tạo','draft'=>'Tạm tính','locked'=>'Đã chốt lương','paid'=>'Đã thanh toán','cancelled'=>'Đã hủy'][$sheet->status] ?? $sheet->status }}</td>
                             </tr>
-                            <tr class="ps-detail-row" id="psDetail{{ $sheet->id }}" style="display:none">
+                            <tr class="ps-detail-row ia_s_6b99de8b696f" id="psDetail{{ $sheet->id }}">
                                 <td colspan="9">
                                     <div class="ps-detail">
                                         <div class="ps-tabs">
@@ -108,11 +108,11 @@
                                         </div>
                                         <div class="ps-detail-actions">
                                             @if($sheet->status !== 'cancelled')
-                                                <button onclick="event.stopPropagation(); psOpenCancel({{ $sheet->id }}, '{{ $sheet->code }}')">🗑 Hủy bỏ</button>
+                                                <button data-ia-on-click="dyn_payroll_cancel" data-ia-id="{{ $sheet->id }}" data-ia-code="{{ $sheet->code }}">🗑 Hủy bỏ</button>
                                             @endif
                                             <span>Dữ liệu được cập nhật vào: <b>{{ now()->format('d/m/Y H:i:s') }}</b></span>
-                                            <button onclick="event.stopPropagation(); location.href='{{ route('admin.payroll-sheets.edit', $sheet) }}'">☑ Xem bảng lương</button>
-                                            <a onclick="event.stopPropagation()" href="{{ route('admin.payroll-sheets.export', $sheet) }}">⇱ Xuất file</a>
+                                            <button data-ia-on-click="dyn_payroll_edit" data-ia-url="{{ route('admin.payroll-sheets.edit', $sheet) }}">☑ Xem bảng lương</button>
+                                            <a data-ia-on-click="h_2ce8cf9589ca" href="{{ route('admin.payroll-sheets.export', $sheet) }}">⇱ Xuất file</a>
                                         </div>
                                     </div>
                                 </td>
@@ -126,7 +126,7 @@
 
             <div class="ps-paging">
                 <span>Hiển thị</span>
-              <select id="psPerPage" onchange="psChangePerPage(this.value)">
+              <select id="psPerPage" data-ia-on-change="h_06b405fa63f3">
     @foreach([10,15,20,30,50,100] as $n)
         <option value="{{ $n }}" {{ request('per_page', 15) == $n ? 'selected' : '' }}>
             {{ $n }} bản ghi
@@ -140,9 +140,9 @@
 </div>
 
 <div class="ps-modal" id="psCreateModal">
-    <div class="ps-backdrop" onclick="psCloseCreate()"></div>
+    <div class="ps-backdrop" data-ia-on-click="h_a7072eec4819"></div>
     <div class="ps-create-box">
-        <div class="ps-modal-head"><h2>Thêm bảng tính lương</h2><button onclick="psCloseCreate()">×</button></div>
+        <div class="ps-modal-head"><h2>Thêm bảng tính lương</h2><button data-ia-on-click="h_a7072eec4819">×</button></div>
         <div class="ps-form">
             <label>Kỳ hạn trả lương</label>
             <select id="newPayCycle">
@@ -160,20 +160,20 @@
             </div>
         </div>
         <div class="ps-modal-foot">
-            <button onclick="psCloseCreate()">Bỏ qua</button>
-            <button class="primary" onclick="psStoreSheet()">Lưu</button>
+            <button data-ia-on-click="h_a7072eec4819">Bỏ qua</button>
+            <button class="primary" data-ia-on-click="h_eac010c79755">Lưu</button>
         </div>
     </div>
 </div>
 
 <div class="ps-modal" id="psCancelModal">
-    <div class="ps-backdrop" onclick="psCloseCancel()"></div>
+    <div class="ps-backdrop" data-ia-on-click="h_f32255ee874c"></div>
     <div class="ps-cancel-box">
-        <div class="ps-modal-head"><h2>Hủy bỏ bảng lương</h2><button onclick="psCloseCancel()">×</button></div>
+        <div class="ps-modal-head"><h2>Hủy bỏ bảng lương</h2><button data-ia-on-click="h_f32255ee874c">×</button></div>
         <div class="ps-cancel-text">Bạn có chắc chắn muốn hủy bảng lương <b id="psCancelCode"></b> này không?</div>
         <div class="ps-modal-foot">
-            <button onclick="psCloseCancel()">Bỏ qua</button>
-            <button class="primary" onclick="psCancelSheet()">Đồng ý</button>
+            <button data-ia-on-click="h_f32255ee874c">Bỏ qua</button>
+            <button class="primary" data-ia-on-click="h_ec184be1e9e2">Đồng ý</button>
         </div>
     </div>
 </div>

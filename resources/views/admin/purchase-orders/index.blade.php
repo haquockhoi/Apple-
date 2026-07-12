@@ -13,7 +13,7 @@
             </div>
             <div class="kiot-actions">
                 <a href="{{ route('admin.purchase-orders.create') }}" class="kiot-btn-primary-outline">+ Nhập hàng</a>
-                <a href="{{ route('admin.purchase-orders.export') }}" class="kiot-btn-normal" style="display:inline-flex;align-items:center;text-decoration:none;">📤 Xuất file</a>
+                <a href="{{ route('admin.purchase-orders.export') }}" class="kiot-btn-normal ia_s_766c5a818a68">📤 Xuất file</a>
                 <button type="button" class="kiot-icon-btn">☰</button>
                 <button type="button" class="kiot-icon-btn">⚙</button>
                 <button type="button" class="kiot-icon-btn">?</button>
@@ -45,7 +45,7 @@
                         <span><input type="radio" name="purchase_time" value="custom" {{ (request('date_from') || request('date_to')) ? 'checked' : '' }}> Tùy chỉnh</span>
                         <b>📅</b>
                     </label>
-                    <div id="poDateCustom" style="display:{{ (request('date_from') || request('date_to')) ? 'grid' : 'none' }}; grid-template-columns:1fr; gap:6px; margin-top:6px;">
+                    <div id="poDateCustom" class="ia-date-custom {{ (request('date_from') || request('date_to')) ? 'is-visible' : '' }}">
                         <input type="date" id="poDateFrom" class="kiot-input" value="{{ request('date_from') }}">
                         <input type="date" id="poDateTo" class="kiot-input" value="{{ request('date_to') }}">
                     </div>
@@ -91,9 +91,9 @@
                 </div>
 
                 <div id="poResults">
-                    <div id="poBulkBar" style="display:none;align-items:center;gap:12px;margin-bottom:10px;padding:8px 14px;background:var(--app-soft,#f1f5f9);border:1px solid var(--app-border,#cbd5e1);border-radius:8px;">
+                    <div class="ia_s_77037b4291f5" id="poBulkBar">
                         <span>Đã chọn <strong id="poSelectedCount">0</strong> phiếu nhập</span>
-                        <button type="button" onclick="poBulkDelete()" style="margin-left:auto;height:34px;padding:0 14px;border:1px solid #ef4444;background:#ef4444;color:#fff;border-radius:7px;font-weight:700;cursor:pointer;">🗑 Xóa</button>
+                        <button class="ia_s_597a68f9c598" type="button" data-ia-on-click="h_a9b2822ba0fd">🗑 Xóa</button>
                     </div>
                     <div class="kiot-table-card">
                         <div class="kiot-table-wrap">
@@ -123,8 +123,8 @@
                                     @endif
 
                                     @forelse ($purchaseOrders as $purchaseOrder)
-                                        <tr class="kiot-purchase-row" onclick="togglePurchaseDetail({{ $purchaseOrder->id }})">
-                                            <td class="text-center"><input type="checkbox" class="po-row-check" value="{{ $purchaseOrder->id }}" onclick="event.stopPropagation()"></td>
+                                        <tr class="kiot-purchase-row" data-ia-on-click="dyn_purchase_toggle" data-ia-id="{{ $purchaseOrder->id }}">
+                                            <td class="text-center"><input type="checkbox" class="po-row-check" value="{{ $purchaseOrder->id }}" data-ia-on-click="h_2ce8cf9589ca"></td>
                                             <td class="code-col">{{ $purchaseOrder->code }}</td>
                                             <td>{{ $purchaseOrder->created_at ? $purchaseOrder->created_at->format('d/m/Y H:i') : '' }}</td>
                                             <td>{{ $purchaseOrder->supplier->code ?? '' }}</td>
@@ -153,8 +153,8 @@
                                             <td colspan="7">
                                                 <div class="kiot-detail-box">
                                                     <div class="kiot-detail-tabs">
-                                                        <button class="active" id="pdTabInfo-{{ $purchaseOrder->id }}" onclick="switchPdTab({{ $purchaseOrder->id }}, 'info')">Thông tin</button>
-                                                      <button id="pdTabPay-{{ $purchaseOrder->id }}" onclick="switchPdTab({{ $purchaseOrder->id }}, 'pay')">Lịch sử thanh toán</button>
+                                                        <button class="active" id="pdTabInfo-{{ $purchaseOrder->id }}" data-ia-on-click="dyn_purchase_tab_info" data-ia-id="{{ $purchaseOrder->id }}">Thông tin</button>
+                                                      <button id="pdTabPay-{{ $purchaseOrder->id }}" data-ia-on-click="dyn_purchase_tab_pay" data-ia-id="{{ $purchaseOrder->id }}">Lịch sử thanh toán</button>
                                                     </div>
 
                                                    <div class="kiot-detail-body" id="pdPaneInfo-{{ $purchaseOrder->id }}">
@@ -227,7 +227,7 @@
                                                         </div>
                                                     </div>
 
-                                                    <div class="kiot-detail-body" id="pdPanePay-{{ $purchaseOrder->id }}" style="display:none;">
+                                                    <div class="kiot-detail-body ia_s_c8be1ccba60b" id="pdPanePay-{{ $purchaseOrder->id }}">
     @if ($purchaseOrder->status === 'completed')
         <table class="detail-products-table">
             <thead>
@@ -252,7 +252,7 @@
             </tbody>
         </table>
     @else
-        <div style="padding:28px;text-align:center;color:#94a3b8;font-size:13px;">Chưa có lịch sử thanh toán cho phiếu này.</div>
+        <div class="ia_s_60355c281aee">Chưa có lịch sử thanh toán cho phiếu này.</div>
     @endif
 </div>
 <div class="kiot-detail-footer">
@@ -260,17 +260,17 @@
                                                             <form id="delete-purchase-detail-{{ $purchaseOrder->id }}" action="{{ route('admin.purchase-orders.destroy', $purchaseOrder) }}" method="POST">
                                                                 @csrf
                                                                 @method('DELETE')
-                                                                <button type="button" onclick="openDeleteModal('delete-purchase-detail-{{ $purchaseOrder->id }}', 'Phiếu nhập: {{ $purchaseOrder->code }}')" class="footer-delete">🗑 Hủy</button>
+                                                                <button type="button" data-ia-on-click="dyn_purchase_delete" data-ia-form-id="delete-purchase-detail-{{ $purchaseOrder->id }}" data-ia-label="Phiếu nhập: {{ $purchaseOrder->code }}" class="footer-delete">🗑 Hủy</button>
                                                             </form>
-                                                           <a href="{{ route('admin.purchase-orders.create', ['clone' => $purchaseOrder->id]) }}" class="footer-copy" style="text-decoration:none;">📋 Sao chép</a>
-                                                            <a href="{{ route('admin.purchase-orders.export-detail', $purchaseOrder) }}" class="footer-copy" style="text-decoration:none;">📤 Xuất file</a>
+                                                           <a href="{{ route('admin.purchase-orders.create', ['clone' => $purchaseOrder->id]) }}" class="footer-copy ia_s_4edeb9e71d86">📋 Sao chép</a>
+                                                            <a href="{{ route('admin.purchase-orders.export-detail', $purchaseOrder) }}" class="footer-copy ia_s_4edeb9e71d86">📤 Xuất file</a>
                                                         </div>
                                                         <div class="footer-right">
                                                             <a href="{{ route('admin.purchase-orders.edit', $purchaseOrder) }}" class="detail-print-btn">Mở phiếu</a>
-                                                           <button type="button" onclick="savePurchaseDetail({{ $purchaseOrder->id }})" class="detail-print-btn" style="background:var(--app-primary);border-color:var(--app-primary);color:#fff;">💾 Lưu</button>
-                                                            <a href="{{ route('admin.purchase-returns.create', ['purchase_order' => $purchaseOrder->id]) }}" class="detail-print-btn" style="text-decoration:none;display:inline-flex;align-items:center;">↩ Trả hàng nhập</a>
+                                                           <button type="button" data-ia-on-click="dyn_purchase_save" data-ia-id="{{ $purchaseOrder->id }}" class="detail-print-btn ia_s_a8b617cd879e">💾 Lưu</button>
+                                                            <a href="{{ route('admin.purchase-returns.create', ['purchase_order' => $purchaseOrder->id]) }}" class="detail-print-btn ia_s_c799d6183e13">↩ Trả hàng nhập</a>
                                                             @php $poLabels = $purchaseOrder->items->map(function ($it) { return ['code' => $it->product->code ?? '', 'name' => $it->product->name ?? '', 'price' => (float) ($it->import_price ?? 0), 'qty' => (int) ($it->quantity ?? 0)]; })->values(); @endphp
-                                                        <button type="button" data-labels="{{ json_encode($poLabels, JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_TAG | JSON_HEX_AMP) }}" data-code="{{ $purchaseOrder->code }}" onclick="openLabelModal(this)" class="detail-print-btn">🏷 In tem mã</button>
+                                                        <button type="button" data-labels="{{ json_encode($poLabels, JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_TAG | JSON_HEX_AMP) }}" data-code="{{ $purchaseOrder->code }}" data-ia-on-click="h_6ad84cbe5ec4" class="detail-print-btn">🏷 In tem mã</button>
                                                             <button type="button" class="detail-more-btn">⋯</button>
                                                         </div>
                                                     </div>
@@ -321,21 +321,21 @@
 
 <link rel="stylesheet" href="{{ asset('assets/admin/purchase-orders/index-style-2.css') }}?v=2">
 
-<div id="poLabelModal" class="po-modal-overlay" style="display:none;">
+<div id="poLabelModal" class="po-modal-overlay ia_s_c8be1ccba60b">
     <div class="po-modal">
         <div class="po-modal-head">
             <h3>In tem mã</h3>
-            <button type="button" onclick="closeLabelModal()" class="po-modal-x">&times;</button>
+            <button type="button" data-ia-on-click="h_7311e0dda1de" class="po-modal-x">&times;</button>
         </div>
         <div class="po-modal-body">
             <table class="po-modal-table">
-                <thead><tr><th>Mã hàng</th><th>Tên hàng</th><th style="width:120px" class="text-center">Số lượng tem</th></tr></thead>
+                <thead><tr><th>Mã hàng</th><th>Tên hàng</th><th class="text-center ia_s_465bfea3edc5">Số lượng tem</th></tr></thead>
                 <tbody id="poLabelRows"></tbody>
             </table>
         </div>
         <div class="po-modal-foot">
-            <button type="button" onclick="closeLabelModal()" class="po-modal-btn ghost">Bỏ qua</button>
-            <button type="button" onclick="printLabels()" class="po-modal-btn primary">🖨 In tem mã</button>
+            <button type="button" data-ia-on-click="h_7311e0dda1de" class="po-modal-btn ghost">Bỏ qua</button>
+            <button type="button" data-ia-on-click="h_b859ef164c13" class="po-modal-btn primary">🖨 In tem mã</button>
         </div>
     </div>
 </div>
@@ -348,18 +348,18 @@
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
 <link rel="stylesheet" href="{{ asset('assets/admin/purchase-orders/index-style-4.css') }}?v=4">
 
-<div id="poPreviewModal" class="po-modal-overlay" style="display:none;">
+<div id="poPreviewModal" class="po-modal-overlay ia_s_c8be1ccba60b">
     <div class="po-modal">
         <div class="po-modal-head">
             <h3>Xem trước tem mã</h3>
-            <button type="button" onclick="closePreview()" class="po-modal-x">&times;</button>
+            <button type="button" data-ia-on-click="h_0e056a9273cd" class="po-modal-x">&times;</button>
         </div>
         <div class="po-modal-body">
             <div id="poPrintArea"></div>
         </div>
         <div class="po-modal-foot">
-            <button type="button" onclick="closePreview()" class="po-modal-btn ghost">Quay lại</button>
-            <button type="button" onclick="window.print()" class="po-modal-btn primary">🖨 In</button>
+            <button type="button" data-ia-on-click="h_0e056a9273cd" class="po-modal-btn ghost">Quay lại</button>
+            <button type="button" data-ia-on-click="h_b7805e08b2a6" class="po-modal-btn primary">🖨 In</button>
         </div>
     </div>
 </div>

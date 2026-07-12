@@ -9,7 +9,7 @@
 <div class="kvdb">
     <div class="kvdb-grid">
         <main>
-            <section class="kvdb-card kvdb-pad" style="margin-bottom:14px">
+            <section class="kvdb-card kvdb-pad ia_s_2b583d738981">
                 <h2 class="kvdb-title">Kết quả bán hàng hôm nay</h2>
                 <div class="kvdb-summary">
                     <div class="kvdb-stat">
@@ -29,9 +29,9 @@
                 </div>
             </section>
 
-            <section class="kvdb-card kvdb-pad" style="margin-bottom:14px">
+            <section class="kvdb-card kvdb-pad ia_s_2b583d738981">
                 <div class="kvdb-head">
-                    <div style="display:flex;align-items:center;gap:9px">
+                    <div class="ia_s_0c88fe3a80f2">
                         <h2 class="kvdb-title">Doanh thu thuần</h2>
                         <span class="kvdb-number" id="chartTotal">0</span>
                     </div>
@@ -58,7 +58,7 @@
                 <section class="kvdb-card kvdb-pad">
                     <div class="kvdb-head">
                         <h2 class="kvdb-title">Top 10 hàng bán chạy</h2>
-                        <div style="display:flex;gap:7px;flex-wrap:wrap">
+                        <div class="ia_s_baf00a60de98">
                             <select class="kvdb-select" id="productMetric">
                                 <option value="revenue">Theo doanh thu thuần</option>
                                 <option value="quantity">Theo số lượng</option>
@@ -96,7 +96,7 @@
                 </section>
             </div>
 
-            <section class="kvdb-card kvdb-pad" style="margin-top:14px">
+            <section class="kvdb-card kvdb-pad ia_s_d6f2af6e0a73">
                 <h2 class="kvdb-title">Tình hình cửa hàng</h2>
                 <div class="kvdb-store">
                     <div><span class="kvdb-label">Sản phẩm đang bán</span><strong id="storeProducts">0</strong></div>

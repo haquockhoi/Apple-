@@ -43,8 +43,7 @@
                             @csrf
 
                             <x-dropdown-link :href="route('logout')"
-                                    onclick="event.preventDefault();
-                                                this.closest('form').submit();">
+                                    data-ia-on-click="h_9878e51c8ebf">
                                 {{ __('Log Out') }}
                             </x-dropdown-link>
                         </form>
@@ -89,8 +88,7 @@
                     @csrf
 
                     <x-responsive-nav-link :href="route('logout')"
-                            onclick="event.preventDefault();
-                                        this.closest('form').submit();">
+                            data-ia-on-click="h_24a6c1a2befd">
                         {{ __('Log Out') }}
                     </x-responsive-nav-link>
                 </form>

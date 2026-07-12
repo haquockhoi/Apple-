@@ -108,7 +108,7 @@
 
                                         <form action="{{ route('admin.invoices.destroy', $invoice) }}"
                                               method="POST"
-                                              onsubmit="return confirm('Xóa hóa đơn này?')">
+                                              data-ia-on-submit="h_d229dc15b48d">
                                             @csrf
                                             @method('DELETE')
 

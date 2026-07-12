@@ -11,10 +11,10 @@
             <div class="dl-head">
                 <a href="{{ route('admin.employee-setup.salary-config') }}" class="dl-back" title="Quay lại">‹</a>
                 <h2 class="dl-title">Danh mục phụ cấp</h2>
-                <button type="button" class="dl-add-btn" onclick="alOpen()">+ Thêm phụ cấp</button>
+                <button type="button" class="dl-add-btn" data-ia-on-click="h_4360268c7a90">+ Thêm phụ cấp</button>
             </div>
             <table class="dl-table">
-                <thead><tr><th style="width:60px;">STT</th><th>Tên phụ cấp</th><th>Loại phụ cấp</th><th>Phụ cấp thụ hưởng</th><th style="width:100px;">Thao tác</th></tr></thead>
+                <thead><tr><th class="ia_s_2b12d8628e6d">STT</th><th>Tên phụ cấp</th><th>Loại phụ cấp</th><th>Phụ cấp thụ hưởng</th><th class="ia_s_af1d16440246">Thao tác</th></tr></thead>
                 <tbody>
                     @forelse($allowances as $i => $a)
                         <tr data-id="{{ $a->id }}" data-name="{{ $a->name }}" data-type="{{ $a->type }}" data-amount="{{ (int) $a->amount }}" data-atype="{{ $a->amount_type }}">
@@ -23,8 +23,8 @@
                             <td>@switch($a->type)@case('fixed_daily')Cố định theo ngày @break @case('monthly_standard_day')Hàng tháng theo ngày công chuẩn @break @default Hàng tháng cố định @endswitch</td>
                             <td>{{ number_format($a->amount, 0, '', '.') }} {{ $a->amount_type === 'percent' ? '% lương chính' : 'đ' }}</td>
                             <td class="dl-actions">
-                                <button type="button" class="dl-icon" onclick="alEdit(this)" title="Sửa"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></button>
-                                <button type="button" class="dl-icon dl-del" onclick="alDelete({{ $a->id }})" title="Xóa"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button>
+                                <button type="button" class="dl-icon" data-ia-on-click="h_e4985c965198" title="Sửa"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></button>
+                                <button type="button" class="dl-icon dl-del" data-ia-on-click="dyn_al_delete" data-ia-id="{{ $a->id }}" title="Xóa"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button>
                             </td>
                         </tr>
                     @empty
@@ -37,9 +37,9 @@
 </div>
 
 <div id="alModal" class="emp-modal">
-    <div class="emp-modal-backdrop" onclick="alClose()"></div>
-    <div class="emp-modal-dialog" style="width:min(620px,calc(100vw - 32px));">
-        <div class="emp-modal-head"><h3 id="alTitle">Thêm mới loại phụ cấp</h3><button type="button" class="emp-modal-x" onclick="alClose()">&times;</button></div>
+    <div class="emp-modal-backdrop" data-ia-on-click="h_7e8ed4f61c44"></div>
+    <div class="emp-modal-dialog ia_s_e29ea8d36df2">
+        <div class="emp-modal-head"><h3 id="alTitle">Thêm mới loại phụ cấp</h3><button type="button" class="emp-modal-x" data-ia-on-click="h_7e8ed4f61c44">&times;</button></div>
         <div class="emp-modal-body">
             <div class="emp-field"><label>Tên phụ cấp</label><input type="text" id="alName" placeholder="Nhập tên phụ cấp"></div>
             <div class="emp-field">
@@ -49,7 +49,7 @@
                 <label class="dl-radio"><input type="radio" name="alType" value="monthly_standard_day"> Phụ cấp hàng tháng tính trên số ngày công chuẩn</label>
             </div>
             <div class="dl-grid2">
-                <div class="emp-field"><label>Phụ cấp thụ hưởng</label><input type="text" id="alAmount" inputmode="numeric" value="0" oninput="alFmt(this)"></div>
+                <div class="emp-field"><label>Phụ cấp thụ hưởng</label><input type="text" id="alAmount" inputmode="numeric" value="0" data-ia-on-input="h_4a3741ea1d30"></div>
                 <div class="emp-field">
                     <label>Hình thức thụ hưởng</label>
                     <div class="dl-radios-h">
@@ -59,7 +59,7 @@
                 </div>
             </div>
         </div>
-        <div class="emp-modal-foot"><button type="button" class="emp-btn-cancel" onclick="alClose()">Bỏ qua</button><button type="button" class="emp-btn-save" id="alSaveBtn" onclick="alSave()">Lưu</button></div>
+        <div class="emp-modal-foot"><button type="button" class="emp-btn-cancel" data-ia-on-click="h_7e8ed4f61c44">Bỏ qua</button><button type="button" class="emp-btn-save" id="alSaveBtn" data-ia-on-click="h_725f5b483c99">Lưu</button></div>
     </div>
 </div>
 

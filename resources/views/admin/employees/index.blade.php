@@ -21,16 +21,16 @@
         </div>
 
         <div class="employee-actions">
-            <button type="button" class="kiot-btn kiot-btn-primary" onclick="openEmployeeCreateModal()">
+            <button type="button" class="kiot-btn kiot-btn-primary" data-ia-on-click="h_249788ac5d4d">
                 + Nhân viên
             </button>
-            <form id="employeeImportForm" action="{{ route('admin.employees.import') }}"
-      method="POST" enctype="multipart/form-data" style="display:inline;">
+            <form class="ia_s_0cd28ce9bac5" id="employeeImportForm" action="{{ route('admin.employees.import') }}"
+      method="POST" enctype="multipart/form-data">
     @csrf
-    <input id="employeeImportInput" type="file" name="import_file"
-           accept=".csv,.txt" style="display:none;">
+    <input class="ia_s_c8be1ccba60b" id="employeeImportInput" type="file" name="import_file"
+           accept=".csv,.txt">
     <button type="button" class="kiot-btn"
-            onclick="document.getElementById('employeeImportInput').click()">
+            data-ia-on-click="h_3d986df59ca9">
         📥 Import file
     </button>
 </form>
@@ -43,7 +43,7 @@
     </div>
 
     @if (session('success'))
-        <div style="background:#ecfdf5;border:1px solid #bbf7d0;color:#15803d;padding:10px 12px;border-radius:8px;margin-bottom:10px;font-weight:700;">
+        <div class="ia_s_282201146335">
             {{ session('success') }}
         </div>
     @endif
@@ -53,9 +53,9 @@
             <div class="filter-group">
                <div class="filter-title">
     Nhóm nhân viên
-    <a href="javascript:void(0)"
-       style="float:right;color:#0078ff;text-decoration:none;font-weight:600;"
-       onclick="openEmployeeGroupModal()">
+    <a class="ia_s_d245f622ff41" href="javascript:void(0)"
+      
+       data-ia-on-click="h_eaa085ebaa87">
         Tạo mới
     </a>
 </div>
@@ -112,12 +112,12 @@
 
             <div class="filter-group">
                 <div class="filter-title">Lương</div>
-                <div style="display:grid;grid-template-columns:40px 1fr;gap:6px;margin-bottom:8px;">
-                    <button class="kiot-btn" type="button" style="height:32px;padding:0;">Từ</button>
+                <div class="ia_s_2b3381ac6112">
+                    <button class="kiot-btn ia_s_1550827b196e" type="button">Từ</button>
                    <input class="filter-input" id="salaryFromInput" placeholder="Nhập giá trị">
                 </div>
-                <div style="display:grid;grid-template-columns:40px 1fr;gap:6px;">
-                    <button class="kiot-btn" type="button" style="height:32px;padding:0;">Tới</button>
+                <div class="ia_s_d83d8aa26dc5">
+                    <button class="kiot-btn ia_s_1550827b196e" type="button">Tới</button>
                   <input class="filter-input" id="salaryToInput" placeholder="Nhập giá trị">
                 </div>
             </div>
@@ -133,17 +133,17 @@
                 <div class="employee-total">Tổng: <strong>{{ $employees->total() }}</strong> nhân viên</div>
             </div>
 
-      <div id="employeeBulkBar" style="display:none;align-items:center;gap:12px;margin-bottom:10px;padding:8px 14px;background:var(--app-soft,#f1f5f9);border:1px solid var(--app-border,#cbd5e1);border-radius:8px;">
+      <div class="ia_s_77037b4291f5" id="employeeBulkBar">
                 <span>Đã chọn <strong id="employeeSelectedCount">0</strong> nhân viên</span>
-                <button type="button" onclick="employeeBulkDelete()" style="margin-left:auto;height:34px;padding:0 14px;border:1px solid #ef4444;background:#ef4444;color:#fff;border-radius:7px;font-weight:700;cursor:pointer;">🗑 Xóa</button>
+                <button class="ia_s_597a68f9c598" type="button" data-ia-on-click="h_bf5a6ae6e1ab">🗑 Xóa</button>
             </div>
             <div class="employee-table-wrap">
                 <div class="employee-table-scroll">
                     <table class="employee-table">
                         <thead>
                             <tr>
-                              <th style="width:36px;"><input type="checkbox" id="employeeCheckAll"></th>
-                                <th style="width:34px;">★</th>
+                              <th class="ia_s_dc6e62a444f6"><input type="checkbox" id="employeeCheckAll"></th>
+                                <th class="ia_s_2f5e11e6a509">★</th>
                                 <th>Mã nhân viên</th>
                                 <th>Tên nhân viên</th>
                                 <th>Điện thoại</th>
@@ -184,9 +184,9 @@
                                     ];
                                 @endphp
 
-                                <tr class="employee-row" data-employee-id="{{ $employee->id }}" onclick="toggleEmployeeDetail({{ $employee->id }})">
-                                   <td><input type="checkbox" class="employee-row-check" onclick="event.stopPropagation()"></td>
-                                    <td style="color:#94a3b8;">☆</td>
+                                <tr class="employee-row" data-employee-id="{{ $employee->id }}" data-ia-on-click="dyn_employee_toggle" data-ia-id="{{ $employee->id }}">
+                                   <td><input type="checkbox" class="employee-row-check" data-ia-on-click="h_2ce8cf9589ca"></td>
+                                    <td class="ia_s_aa3ee35a7236">☆</td>
                                     <td><strong>{{ $employee->code }}</strong></td>
                                     <td>
                                         <div class="employee-name-cell">
@@ -217,15 +217,15 @@
 
                                 </tr>
 
-                                <tr id="employee-detail-{{ $employee->id }}" class="employee-detail-row" style="display:none;">
+                                <tr id="employee-detail-{{ $employee->id }}" class="employee-detail-row ia_s_c8be1ccba60b">
                                     <td colspan="9">
                                         <div class="employee-detail">
                                             <div class="detail-tabs">
-                                                <button type="button" class="detail-tab active" onclick="event.stopPropagation(); switchEmployeeTab({{ $employee->id }}, 'info')">Thông tin</button>
-                                                <button type="button" class="detail-tab" onclick="event.stopPropagation(); switchEmployeeTab({{ $employee->id }}, 'schedule')">Lịch làm việc</button>
-                                                <button type="button" class="detail-tab" onclick="event.stopPropagation(); switchEmployeeTab({{ $employee->id }}, 'salary')">Thiết lập lương</button>
-                                                <button type="button" class="detail-tab" onclick="event.stopPropagation(); switchEmployeeTab({{ $employee->id }}, 'payroll')">Phiếu lương</button>
-                                                <button type="button" class="detail-tab" onclick="event.stopPropagation(); switchEmployeeTab({{ $employee->id }}, 'debt')">Nợ và tạm ứng</button>
+                                                <button type="button" class="detail-tab active" data-ia-on-click="dyn_employee_tab_info" data-ia-id="{{ $employee->id }}">Thông tin</button>
+                                                <button type="button" class="detail-tab" data-ia-on-click="dyn_employee_tab_schedule" data-ia-id="{{ $employee->id }}">Lịch làm việc</button>
+                                                <button type="button" class="detail-tab" data-ia-on-click="dyn_employee_tab_salary" data-ia-id="{{ $employee->id }}">Thiết lập lương</button>
+                                                <button type="button" class="detail-tab" data-ia-on-click="dyn_employee_tab_payroll" data-ia-id="{{ $employee->id }}">Phiếu lương</button>
+                                                <button type="button" class="detail-tab" data-ia-on-click="dyn_employee_tab_debt" data-ia-id="{{ $employee->id }}">Nợ và tạm ứng</button>
                                             </div>
 
                                             <div class="employee-detail-pane active" data-employee-pane="{{ $employee->id }}-info">
@@ -242,7 +242,7 @@
                                                             <span class="detail-name">{{ $employee->name }}</span>
                                                             <span class="detail-code">{{ $employee->code }}</span>
                                                         </div>
-                                                        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+                                                        <div class="ia_s_48013b9ff416">
                                                             <span class="status-badge status-active">{{ $employee->position ?: 'Nhân viên' }}</span>
                                                             @if ($employee->status)
                                                                 <span class="status-badge status-active">Đang làm</span>
@@ -281,10 +281,10 @@
                                             </div>
 
                                             <div class="employee-detail-pane" data-employee-pane="{{ $employee->id }}-schedule">
-                                                <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-                                                    <button type="button" class="kiot-btn" onclick="event.stopPropagation()">‹</button>
-                                                    <button type="button" class="kiot-btn" onclick="event.stopPropagation()">Tuần này</button>
-                                                    <button type="button" class="kiot-btn" onclick="event.stopPropagation()">›</button>
+                                                <div class="ia_s_5bfd641986d3">
+                                                    <button type="button" class="kiot-btn" data-ia-on-click="h_2ce8cf9589ca">‹</button>
+                                                    <button type="button" class="kiot-btn" data-ia-on-click="h_2ce8cf9589ca">Tuần này</button>
+                                                    <button type="button" class="kiot-btn" data-ia-on-click="h_2ce8cf9589ca">›</button>
                                                 </div>
                                                 <table class="kiot-detail-table">
                                                     <thead><tr><th>Ca</th><th>Thứ hai</th><th>Thứ ba</th><th>Thứ tư</th><th>Thứ năm</th><th>Thứ sáu</th><th>Thứ bảy</th><th>Chủ nhật</th></tr></thead>
@@ -303,7 +303,7 @@
                                             </div>
 
                                             <div class="employee-detail-pane" data-employee-pane="{{ $employee->id }}-payroll">
-                                                <select class="filter-select" style="width:150px;margin-bottom:10px;"><option>Tất cả trạng thái</option></select>
+                                                <select class="filter-select ia_s_6a71e4b878c9"><option>Tất cả trạng thái</option></select>
                                                 <table class="kiot-detail-table">
                                                     <thead><tr><th>Mã phiếu</th><th>Kỳ làm việc</th><th>Tổng lương</th><th>Đã trả</th><th>Còn cần trả</th><th>Trạng thái</th></tr></thead>
                                                     <tbody><tr><td colspan="6" class="kiot-empty-line">Không tìm thấy kết quả phù hợp</td></tr></tbody>
@@ -315,9 +315,9 @@
                                                     <thead><tr><th>Mã phiếu</th><th>Thời gian</th><th>Loại phiếu</th><th>Giá trị</th><th>Nợ và tạm ứng</th></tr></thead>
                                                     <tbody><tr><td colspan="5" class="kiot-empty-line">Không tìm thấy kết quả phù hợp</td></tr></tbody>
                                                 </table>
-                                                <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
-                                                    <button type="button" class="kiot-btn kiot-btn-primary" onclick="event.stopPropagation()">Thanh toán lương</button>
-                                                    <button type="button" class="kiot-btn" onclick="event.stopPropagation()">Xuất file nợ lương</button>
+                                                <div class="ia_s_495e07e40ae3">
+                                                    <button type="button" class="kiot-btn kiot-btn-primary" data-ia-on-click="h_2ce8cf9589ca">Thanh toán lương</button>
+                                                    <button type="button" class="kiot-btn" data-ia-on-click="h_2ce8cf9589ca">Xuất file nợ lương</button>
                                                 </div>
                                             </div>
 
@@ -326,7 +326,7 @@
                                                     <button
                                                         type="button"
                                                         class="kiot-btn js-employee-stop-work"
-                                                        onclick='event.preventDefault(); event.stopPropagation(); openEmployeeStopWorkModal(@json($employeePayload), event);'
+                                                        data-ia-on-click="dyn_employee_stop" data-ia-payload='{!! e(json_encode($employeePayload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) !!}'
                                                         data-employee='@json($employeePayload)'>
                                                         ⚭ Ngừng làm việc
                                                     </button>
@@ -335,7 +335,7 @@
                                                     <button
                                                         type="button"
                                                         class="kiot-btn kiot-btn-primary js-employee-update"
-                                                        onclick='event.preventDefault(); event.stopPropagation(); openEmployeeEditModal(@json($employeePayload), event);'
+                                                        data-ia-on-click="dyn_employee_edit" data-ia-payload='{!! e(json_encode($employeePayload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) !!}'
                                                         data-employee='@json($employeePayload)'>
                                                         ✎ Cập nhật
                                                     </button>
@@ -349,9 +349,9 @@
                                     <td colspan="9">
                                         <div class="empty-box">
                                             <div class="empty-icon">🧑‍💼</div>
-                                            <div style="font-weight:800;color:#0f172a;">Chưa có nhân viên nào</div>
-                                            <div style="margin-top:4px;">Thêm nhân viên đầu tiên vào hệ thống.</div>
-                                            <button type="button" class="kiot-btn kiot-btn-primary" style="margin-top:14px;" onclick="openEmployeeCreateModal()">+ Thêm nhân viên</button>
+                                            <div class="ia_s_90a4f38409f0">Chưa có nhân viên nào</div>
+                                            <div class="ia_s_a3a5568692be">Thêm nhân viên đầu tiên vào hệ thống.</div>
+                                            <button type="button" class="kiot-btn kiot-btn-primary ia_s_88b9d5c61441" data-ia-on-click="h_249788ac5d4d">+ Thêm nhân viên</button>
                                         </div>
                                     </td>
                                 </tr>
@@ -365,7 +365,7 @@
                 <span>Hiển thị</span>
                 <button type="button" class="kiot-btn">15 dòng</button>
                 @if ($employees->hasPages())
-                    <div style="margin-left:auto;">{{ $employees->links() }}</div>
+                    <div class="ia_s_690f054c4e44">{{ $employees->links() }}</div>
                 @endif
             </div>
         </main>
@@ -378,7 +378,7 @@
             @csrf
             <div class="modal-header">
                 <div class="modal-title">Thêm mới nhân viên</div>
-                <button type="button" class="modal-close" onclick="closeEmployeeCreateModal()">×</button>
+                <button type="button" class="modal-close" data-ia-on-click="h_ca3ba09a074d">×</button>
             </div>
 
             <div class="modal-tabs">
@@ -391,7 +391,7 @@
             </div>
 
             <div class="modal-footer">
-                <button type="button" class="kiot-btn" onclick="closeEmployeeCreateModal()">Bỏ qua</button>
+                <button type="button" class="kiot-btn" data-ia-on-click="h_ca3ba09a074d">Bỏ qua</button>
                 <button type="submit" class="kiot-btn kiot-btn-primary">Lưu</button>
             </div>
         </form>
@@ -408,7 +408,7 @@
                     <div class="modal-title">Cập nhật nhân viên</div>
                     <div class="modal-subtitle" id="employeeEditSubtitle"></div>
                 </div>
-                <button type="button" class="modal-close" onclick="closeEmployeeEditModal()">×</button>
+                <button type="button" class="modal-close" data-ia-on-click="h_22c4d1a5359f">×</button>
             </div>
 
             <div class="modal-tabs">
@@ -421,18 +421,18 @@
             </div>
 
             <div class="modal-footer">
-                <button type="button" class="kiot-btn" onclick="closeEmployeeEditModal()">Bỏ qua</button>
+                <button type="button" class="kiot-btn" data-ia-on-click="h_22c4d1a5359f">Bỏ qua</button>
                 <button type="submit" class="kiot-btn kiot-btn-primary">Lưu</button>
             </div>
         </form>
     </div>
 </div>
 
-<div id="employeeStopWorkModal" class="kiot-modal-backdrop" onclick="closeEmployeeStopWorkModal()">
-    <div class="employee-stop-dialog" onclick="event.stopPropagation()">
+<div id="employeeStopWorkModal" class="kiot-modal-backdrop" data-ia-on-click="h_55d0d1d87935">
+    <div class="employee-stop-dialog" data-ia-on-click="h_2ce8cf9589ca">
         <div class="employee-stop-header">
             <div class="employee-stop-title">Xác nhận nhân viên ngừng làm việc?</div>
-            <button type="button" class="employee-stop-close" onclick="closeEmployeeStopWorkModal()">×</button>
+            <button type="button" class="employee-stop-close" data-ia-on-click="h_55d0d1d87935">×</button>
         </div>
         <div class="employee-stop-body">
             <p>
@@ -443,7 +443,7 @@
             <p>Bạn có chắc chắn ngừng làm việc nhân viên này?</p>
         </div>
         <div class="employee-stop-footer">
-            <button type="button" class="employee-stop-cancel" onclick="closeEmployeeStopWorkModal()">Bỏ qua</button>
+            <button type="button" class="employee-stop-cancel" data-ia-on-click="h_55d0d1d87935">Bỏ qua</button>
             <button type="button" class="employee-stop-confirm" id="confirmStopWorkEmployeeBtn">Đồng ý</button>
         </div>
     </div>
@@ -455,25 +455,25 @@
 
 
 {{-- Modal tạo nhóm nhân viên --}}
-<div id="employeeGroupModal" class="kiot-modal-backdrop" onclick="closeEmployeeGroupModal()">
-    <div class="employee-stop-dialog" onclick="event.stopPropagation()">
+<div id="employeeGroupModal" class="kiot-modal-backdrop" data-ia-on-click="h_0c0797cfcf92">
+    <div class="employee-stop-dialog" data-ia-on-click="h_2ce8cf9589ca">
         <div class="employee-stop-header">
             <div class="employee-stop-title">Tạo nhóm nhân viên</div>
-            <button type="button" class="employee-stop-close" onclick="closeEmployeeGroupModal()">×</button>
+            <button type="button" class="employee-stop-close" data-ia-on-click="h_0c0797cfcf92">×</button>
         </div>
         <div class="employee-stop-body">
-            <label style="display:block;margin-bottom:6px;font-weight:700;color:#334155;font-size:13px;">
-                Tên nhóm nhân viên <span style="color:red;">*</span>
+            <label class="ia_s_7738d2cac078">
+                Tên nhóm nhân viên <span class="ia_s_0d7010b7732e">*</span>
             </label>
             <input type="text" id="employeeGroupNameInput"
-                   class="filter-input"
+                   class="filter-input ia_s_bc3f71b13fc2"
                    placeholder="VD: Bộ phận kinh doanh, Nhân viên kho..."
-                   style="width:100%;margin-bottom:8px;">
-            <div id="employeeGroupError" style="color:#dc2626;font-size:12px;display:none;"></div>
+                  >
+            <div class="ia_s_12d27c5628c6" id="employeeGroupError"></div>
         </div>
         <div class="employee-stop-footer">
-            <button type="button" class="employee-stop-cancel" onclick="closeEmployeeGroupModal()">Bỏ qua</button>
-            <button type="button" class="employee-stop-confirm" id="saveEmployeeGroupBtn" onclick="saveEmployeeGroup()">Lưu</button>
+            <button type="button" class="employee-stop-cancel" data-ia-on-click="h_0c0797cfcf92">Bỏ qua</button>
+            <button type="button" class="employee-stop-confirm" id="saveEmployeeGroupBtn" data-ia-on-click="h_3136ff4bac4b">Lưu</button>
         </div>
     </div>
 </div>

@@ -20,11 +20,11 @@
 
                         <div class="dv-step">
                             <span class="dv-step-badge">Bước 1</span>
-                            <span>Tải phần mềm kết nối của KiotViet. <a href="#" onclick="dvPlaceholder(event, 'Chưa có file cài đặt, liên hệ bộ phận hỗ trợ để được cấp.')">Tải về</a></span>
+                            <span>Tải phần mềm kết nối của KiotViet. <a href="#" data-ia-on-click="h_45b3b564068a">Tải về</a></span>
                         </div>
                         <div class="dv-step">
                             <span class="dv-step-badge">Bước 2</span>
-                            <span>Kết nối máy chấm công của bạn vào phần mềm. <a href="#" onclick="dvPlaceholder(event, 'Hướng dẫn đang được cập nhật.')">Xem hướng dẫn</a></span>
+                            <span>Kết nối máy chấm công của bạn vào phần mềm. <a href="#" data-ia-on-click="h_5d3add31dd05">Xem hướng dẫn</a></span>
                         </div>
                     </div>
                 </div>

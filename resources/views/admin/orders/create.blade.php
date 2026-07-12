@@ -96,7 +96,7 @@
                             </div>
 
                             <button type="button"
-                                    onclick="addRow()"
+                                    data-ia-on-click="h_985ccc687a59"
                                     class="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition">
                                 + Thêm dòng
                             </button>
@@ -119,7 +119,7 @@
                                     <tr class="item-row">
                                         <td class="px-6 py-4">
                                             <select name="product_id[]"
-                                                    onchange="fillProductInfo(this)"
+                                                    data-ia-on-change="h_594841d18238"
                                                     class="product-select w-full rounded-lg border-slate-300 focus:border-blue-500 focus:ring-blue-500"
                                                     required>
                                                 <option value="">-- Chọn laptop --</option>
@@ -145,7 +145,7 @@
                                                    name="quantity[]"
                                                    value="1"
                                                    min="1"
-                                                   oninput="calculateRow(this)"
+                                                   data-ia-on-input="h_d4a70cbd06cb"
                                                    class="quantity-input w-full rounded-lg border-slate-300 text-center focus:border-blue-500 focus:ring-blue-500"
                                                    required>
                                         </td>
@@ -155,7 +155,7 @@
                                                    name="selling_price[]"
                                                    value="0"
                                                    min="0"
-                                                   oninput="calculateRow(this)"
+                                                   data-ia-on-input="h_d4a70cbd06cb"
                                                    class="price-input w-full rounded-lg border-slate-300 text-right focus:border-blue-500 focus:ring-blue-500"
                                                    required>
                                         </td>
@@ -166,7 +166,7 @@
 
                                         <td class="px-6 py-4 text-center">
                                             <button type="button"
-                                                    onclick="removeRow(this)"
+                                                    data-ia-on-click="h_9047edd7b4f4"
                                                     class="px-3 py-1.5 rounded-lg bg-red-50 text-red-700 hover:bg-red-100 transition">
                                                 Xóa
                                             </button>
