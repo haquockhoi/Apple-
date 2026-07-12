@@ -1,0 +1,86 @@
+/* Tách từ resources/views/admin/commissions/index.blade.php */
+
+.cm-page {
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+body:has(.cm-page) .kiot-topbar,
+body:has(.cm-page) .kiot-navbar,
+main.kiot-admin-main:has(.cm-page) {
+    max-width: none !important;
+    padding-left: 120px !important;
+    padding-right: 120px !important;
+}
+.cm-title { font-size: 18px; font-weight: 800; margin: 0 0 14px; color: #0f172a; }
+.cm-layout { display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 10px; }
+.cm-sidebar { background: #fff; border-radius: 8px; padding: 14px 12px; min-height: 620px; }
+.cm-section-title { font-weight: 800; margin: 0 0 10px; color: #0f172a; }
+.cm-section-title.mt { margin-top: 24px; }
+.cm-radio { display:block; margin:11px 0; color:#334155; }
+.cm-radio input { accent-color:#476781; }
+.cm-search-small { height:34px; border:1px solid #cbd5e1; border-radius:7px; display:flex; align-items:center; gap:7px; padding:0 9px; background:#fff; }
+.cm-search-small input { border:0; outline:0; min-width:0; width:100%; }
+.cm-rule-list { margin-top:10px; max-height:120px; overflow:auto; }
+.cm-rule { display:block; padding:8px 9px; border-radius:6px; color:#334155; text-decoration:none; font-weight:600; }
+.cm-rule.active,.cm-rule:hover { background:#eef3f8; color:#0b74de; }
+.cm-line { border-top:1px solid #d8dee6; margin:18px 0 10px; }
+.cm-add-rule { border:0; background:transparent; font-weight:800; cursor:pointer; padding:7px 0; }
+.cm-cat { display:block; padding:7px 4px; color:#0f172a; text-decoration:none; }
+.cm-cat.active { font-weight:800; }
+.cm-select-disabled { height:34px; border:1px solid #cbd5e1; border-radius:7px; display:flex; align-items:center; padding:0 10px; color:#64748b; background:#f8fafc; }
+
+.cm-main { min-width:0; }
+.cm-actions { height:34px; display:flex; justify-content:flex-end; gap:8px; margin-bottom:12px; }
+.cm-btn,.cm-icon { height:34px; border:1px solid #cbd5e1; background:#fff; border-radius:7px; padding:0 14px; font-weight:700; color:#334155; text-decoration:none; display:inline-flex; align-items:center; cursor:pointer; }
+.cm-icon { width:34px; padding:0; justify-content:center; }
+.cm-table-card { background:#fff; border:1px solid #e2e8f0; border-radius:8px; overflow:auto; min-height:610px; }
+.cm-table { width:100%; border-collapse:collapse; min-width:940px; }
+.cm-table th { background:#eef3f8; height:38px; padding:0 12px; text-align:left; font-size:13px; color:#0f172a; }
+.cm-table td { height:44px; padding:7px 12px; border-bottom:1px solid #e5e7eb; color:#334155; font-size:14px; }
+.cm-filter-row td { height:42px; border-bottom:1px solid #d5dee8; }
+.cm-filter-row input {
+    height: 30px;
+    border: 0;
+    border-bottom: 1px solid #d9e2ef;
+    outline: 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 4px;
+    background: transparent;
+    font-size: 11px;
+    color: #334155;
+    box-sizing: border-box;
+}
+
+.cm-filter-row input::placeholder {
+    font-size: 11px;
+    color: #9aa5b1;
+}
+.cm-empty { text-align:center; color:#64748b; padding:22px!important; }
+.cm-table .num { text-align:right; }
+.cm-money { width:90px; height:30px; border:1px solid #cbd5e1; border-radius:7px; text-align:right; padding:0 8px; }
+.cm-save-bar { margin-top:10px; height:42px; display:flex; justify-content:flex-end; align-items:center; gap:12px; }
+.cm-save-bar button { height:34px; border:0; border-radius:7px; padding:0 16px; background:#476781; color:#fff; font-weight:800; cursor:pointer; }
+
+.cm-modal { display:none; position:fixed; inset:0; z-index:9999; }
+.cm-modal.open { display:block; }
+.cm-backdrop { position:absolute; inset:0; background:rgba(0,0,0,.52); }
+.cm-create-box,.cm-import-box { position:relative; margin:70px auto; background:#fff; border-radius:10px; box-shadow:0 20px 60px rgba(0,0,0,.25); }
+.cm-create-box { width:570px; }
+.cm-import-box { width:430px; }
+.cm-modal-head { height:58px; display:flex; align-items:center; justify-content:space-between; padding:0 20px; }
+.cm-modal-head h2 { margin:0; font-size:18px; font-weight:800; }
+.cm-modal-head button { border:0; background:transparent; font-size:24px; cursor:pointer; }
+.cm-form { display:grid; grid-template-columns:110px 1fr; gap:16px; padding:12px 20px 28px; align-items:center; }
+.cm-form > label { font-weight:800; }
+.cm-form input[type="text"], .cm-form > input { height:34px; border:1px solid #cbd5e1; border-radius:7px; padding:0 10px; }
+.cm-form-radios { display:flex; flex-direction:column; gap:12px; }
+.cm-form-radios label { font-weight:500; }
+.cm-form-radios input { accent-color:#476781; }
+.cm-branch { grid-column:2; background:#f1f5f9; color:#64748b; }
+.cm-import-body { padding:20px; min-height:72px; }
+.cm-modal-foot { height:56px; border-top:1px solid #e5e7eb; display:flex; justify-content:flex-end; align-items:center; gap:8px; padding:0 20px; }
+.cm-modal-foot button { height:36px; padding:0 16px; border:1px solid #cbd5e1; border-radius:7px; background:#fff; font-weight:800; cursor:pointer; }
+.cm-modal-foot button.primary { background:#476781; color:#fff; border-color:#476781; }

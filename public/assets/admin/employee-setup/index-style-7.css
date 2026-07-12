@@ -1,0 +1,19 @@
+/* Tách từ resources/views/admin/employee-setup/index.blade.php */
+
+.emp-sal-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .emp-sal-hint { font-size: 13px; color: #64748b; }
+    .emp-sal-bulk { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #334155; }
+    .emp-sal-bulk select { height: 34px; padding: 0 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; background: #fff; }
+    .emp-sal-wrap { overflow-x: auto; border: 1px solid #eef2f7; border-radius: 8px; }
+    .emp-sal-table { width: 100%; border-collapse: collapse; min-width: 900px; }
+    .emp-sal-table th { position: sticky; top: 0; background: #f8fafc; padding: 10px 8px; font-size: 13px; font-weight: 700; color: #334155; text-align: right; white-space: nowrap; border-bottom: 1px solid #eef2f7; }
+    .emp-sal-table th:first-child, .emp-sal-table th:nth-child(2) { text-align: left; }
+    .emp-sal-table td { padding: 6px 8px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    .emp-sal-sticky { position: sticky; left: 0; background: #fff; z-index: 1; min-width: 160px; }
+    .emp-sal-table th.emp-sal-sticky { z-index: 2; background: #f8fafc; }
+    .emp-sal-name { font-size: 14px; font-weight: 600; color: #0f172a; }
+    .emp-sal-code { font-size: 12px; color: #94a3b8; }
+    .emp-sal-type { width: 100%; height: 36px; padding: 0 8px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 13px; background: #fff; outline: none; }
+    .emp-sal-money { width: 110px; height: 36px; padding: 0 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; text-align: right; outline: none; }
+    .emp-sal-money:focus, .emp-sal-type:focus { border-color: var(--app-primary); box-shadow: 0 0 0 1px var(--app-primary); }
+    .emp-sal-empty { text-align: center; color: #94a3b8; padding: 24px; }

@@ -1,0 +1,252 @@
+/* Tách từ resources/views/admin/orders/edit.blade.php */
+
+.order-edit-page {
+            width: 100%;
+            min-height: calc(100vh - 116px);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .edit-card {
+            max-width: 980px;
+            margin: 0 auto;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .edit-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .edit-header h1 {
+            margin: 0;
+            color: #0f172a;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .edit-header p {
+            margin-top: 5px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .btn-back,
+        .btn-cancel {
+            height: 36px;
+            padding: 0 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: #fff;
+            color: #334155;
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .btn-back:hover,
+        .btn-cancel:hover {
+            background: #f8fafc;
+        }
+
+        .error-box {
+            margin-bottom: 16px;
+            padding: 12px;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            background: #fef2f2;
+            color: #b91c1c;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .form-group.full {
+            grid-column: span 3;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #334155;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            outline: none;
+            color: #0f172a;
+            font-size: 14px;
+            background: #fff;
+        }
+
+        .form-group input,
+        .form-group select {
+            height: 38px;
+            padding: 0 10px;
+        }
+
+        .form-group textarea {
+            padding: 10px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--app-primary);
+            box-shadow: 0 0 0 1px var(--app-primary);
+        }
+
+        .items-box {
+            margin-top: 22px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .items-header {
+            height: 44px;
+            padding: 0 14px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .items-header h2 {
+            margin: 0;
+            color: #0f172a;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .items-header span {
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .items-box table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .items-box th {
+            height: 38px;
+            padding: 8px;
+            background: var(--app-primary-soft);
+            border-bottom: 1px solid var(--app-primary-border);
+            text-align: left;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .items-box td {
+            height: 40px;
+            padding: 8px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #0f172a;
+        }
+
+        .empty-text {
+            text-align: center;
+            color: #64748b !important;
+            padding: 22px !important;
+        }
+
+        .total-box {
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 8px;
+            background: #f8fafc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15px;
+        }
+
+        .total-box span {
+            color: #334155;
+            font-weight: 700;
+        }
+
+        .total-box strong {
+            color: #0f172a;
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        .form-actions {
+            margin-top: 20px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-save {
+            height: 38px;
+            padding: 0 18px;
+            border-radius: 7px;
+            background: var(--app-primary);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .btn-save:hover {
+            background: var(--app-primary-dark);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .font-bold {
+            font-weight: 800;
+        }
+
+        @media (max-width: 900px) {
+            .edit-header {
+                flex-direction: column;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: span 1;
+            }
+
+            .items-box {
+                overflow-x: auto;
+            }
+
+            .items-box table {
+                min-width: 720px;
+            }
+        }

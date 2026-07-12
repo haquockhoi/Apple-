@@ -1,0 +1,52 @@
+/* Tách từ resources/views/admin/reports/end-of-day.blade.php */
+
+.report-page{display:grid;grid-template-columns:270px minmax(0,1fr);gap:12px;height:calc(100vh - 118px)}
+.report-sidebar{background:#fff;border-radius:8px;padding:14px;overflow-y:auto;overflow-x:hidden}
+.report-sidebar::-webkit-scrollbar{width:5px}.report-sidebar::-webkit-scrollbar-thumb{background:#94a3b8;border-radius:999px}
+.report-main{background:#8d99a6;border-radius:8px;padding:0 22px 22px;overflow:auto}
+.report-toolbar{position:sticky;top:0;height:42px;display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;background:#8d99a6;z-index:5}
+.report-tool{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.report-tool svg{width:16px;height:16px;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.paper{background:#fff;margin:0 auto;box-shadow:0 1px 8px rgba(15,23,42,.18)}
+.paper.vertical{width:820px;min-height:1160px}.paper.horizontal{width:1120px;min-height:790px}
+.paper-body{padding:24px 28px}.report-created{font-size:12px;margin-bottom:8px}
+.report-title{text-align:center;font-size:24px;font-weight:700;margin:4px 0 8px}
+.report-sub{text-align:center;font-size:13px;line-height:1.8;margin-bottom:34px}
+.report-table{width:100%;border-collapse:collapse;font-size:13px}.report-table th{background:#aee3ff;border:1px solid #d8e2ea;padding:8px;text-align:center;font-weight:700}
+.report-table td{border:1px solid #e5e7eb;padding:8px;text-align:right}.report-table td:first-child{text-align:left;font-weight:700}.report-total{background:#fff9db;font-weight:700}
+.fg{margin-bottom:14px}.fg label{display:block;font-weight:700;margin-bottom:7px;font-size:14px}
+.fg input,.fg select{width:100%;height:34px;border:1px solid #cbd5e1;border-radius:7px;padding:0 10px;font-size:13px;background:#fff}
+.report-pill{display:inline-flex;height:34px;align-items:center;justify-content:center;padding:0 16px;border-radius:18px;background:#0d6efd;color:#fff;font-weight:700}
+.radio-row{display:flex;align-items:center;gap:8px;margin:8px 0}.radio-row input[type=radio]{width:16px!important;height:16px!important;min-width:16px!important;margin:0!important;accent-color:#0d6efd}
+.date-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 8px 24px}
+.field-icon{position:relative}.field-icon span{position:absolute;right:9px;top:8px;color:#64748b}.sidebar-line{border:0;border-top:1px solid #e5e7eb;margin:14px 0}
+.rp-pop{display:none;position:fixed;z-index:99999;background:#fff;border-radius:10px;box-shadow:0 14px 40px rgba(15,23,42,.28)}
+.rp-date{width:312px;padding:14px}.rp-cal-head{display:flex;justify-content:space-between;align-items:center;margin:12px 0}.rp-cal-head button{border:0;background:#f1f5f9;border-radius:6px;width:30px;height:28px;cursor:pointer}
+.rp-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.rp-cal-grid div{font-size:12px;color:#94a3b8}.rp-cal-grid button{border:0;background:#fff;border-radius:50%;height:32px;cursor:pointer}.rp-cal-grid button.active{background:#0d6efd;color:#fff}
+.rp-time{width:120px;max-height:230px;overflow:auto}.rp-time div{padding:9px 14px;cursor:pointer}.rp-time div:hover{background:#eff6ff}
+/* FIX_TIME_KIOT */
+
+.report-tool.is-busy{
+    opacity:.45;
+    pointer-events:none;
+}
+
+.report-export-toast{
+    display:none;
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    z-index:100000;
+    min-width:280px;
+    max-width:420px;
+    padding:13px 16px;
+    border-radius:9px;
+    color:#fff;
+    background:#0f172a;
+    box-shadow:0 12px 35px rgba(15,23,42,.3);
+    font-size:14px;
+    font-weight:600;
+}
+
+.report-export-toast.success{background:#15803d}
+.report-export-toast.error{background:#b91c1c}

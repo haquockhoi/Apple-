@@ -1,0 +1,8 @@
+/* Tách từ resources/views/admin/reports/end-of-day.blade.php */
+
+.report-sidebar .fg label{line-height:1.25}
+.report-sidebar .radio-row{display:grid!important;grid-template-columns:16px minmax(0,1fr)!important;align-items:center!important;gap:8px!important;margin:8px 0!important}
+.report-sidebar .radio-row input[type="radio"]{appearance:auto!important;-webkit-appearance:radio!important;width:16px!important;height:16px!important;margin:0!important;padding:0!important;accent-color:#0d6efd!important}
+.report-sidebar .radio-row .field-icon input{height:36px!important;border:1px solid #cbd5e1!important;border-radius:7px!important;font-weight:600!important}
+.report-sidebar .date-row{margin-left:24px!important}
+.report-sidebar .date-row input{height:34px!important;font-weight:400!important}

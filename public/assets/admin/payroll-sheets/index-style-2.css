@@ -1,0 +1,43 @@
+/* Tách từ resources/views/admin/payroll-sheets/index.blade.php */
+
+/* FIX_PAYROLL_PAGE_SIZE_SELECT */
+
+/* Ô chọn số bản ghi */
+select[name="per_page"],
+#perPage,
+.per-page-select,
+.page-size-select,
+.pagination-size select,
+.table-pagination select,
+.payroll-pagination select {
+    height: 36px !important;
+    min-height: 36px !important;
+    line-height: normal !important;
+    padding: 0 34px 0 12px !important;
+    font-size: 14px !important;
+    vertical-align: middle !important;
+    overflow: visible !important;
+}
+
+/* Khung chứa phân trang không được cắt nội dung */
+.pagination,
+.table-pagination,
+.payroll-pagination,
+.pagination-bar,
+.page-size,
+.per-page {
+    min-height: 44px !important;
+    overflow: visible !important;
+    align-items: center !important;
+}
+
+/* Sửa cả ô select cuối bảng trong trường hợp chưa có class riêng */
+table + div select,
+.table-wrapper + div select,
+.payroll-table-wrap + div select {
+    height: 36px !important;
+    min-height: 36px !important;
+    line-height: normal !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}

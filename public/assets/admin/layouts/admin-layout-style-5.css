@@ -1,0 +1,34 @@
+/* Tách từ resources/views/layouts/admin.blade.php */
+
+.kiot-top-icon { display: inline-flex; align-items: center; gap: 7px; width: auto; padding: 0 10px; }
+    .kiot-top-icon svg { display: block; flex-shrink: 0; }
+    .kiot-top-label { font-size: 14px; font-weight: 600; color: #475569; white-space: nowrap; }
+    .kiot-help-menu, .kiot-lang-menu { position: absolute; top: calc(100% + 10px); right: 0; min-width: 240px; background: #fff; border: 1px solid #e8edf3; border-radius: 12px; box-shadow: 0 16px 40px rgba(15,23,42,.16); padding: 8px; display: none; z-index: 9000; }
+    .kiot-help-box.open .kiot-help-menu, .kiot-language.open .kiot-lang-menu { display: block; }
+    .kiot-help-item, .kiot-lang-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 9px; font-size: 14px; color: #334155; text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .kiot-help-item:hover, .kiot-lang-item:hover { background: #f4f7fb; }
+    .kiot-help-hot { color: var(--app-primary, #ea580c); font-weight: 700; margin-top: 4px; border-top: 1px solid #eef2f7; }
+    .kiot-lang-menu { min-width: 180px; }
+    .kiot-lang-item.active { color: var(--app-primary, #ea580c); font-weight: 700; }
+    .kiot-lang-check { margin-left: auto; }
+    .fb-modal { position: fixed; inset: 0; z-index: 100001; display: none; align-items: flex-start; justify-content: center; padding: 80px 16px 16px; }
+    .fb-modal.open { display: flex; }
+    .fb-backdrop { position: absolute; inset: 0; background: rgba(15,23,42,.5); }
+    .fb-dialog { position: relative; z-index: 1; width: min(540px, 100%); background: #fff; border-radius: 14px; box-shadow: 0 24px 60px rgba(15,23,42,.3); padding: 22px 24px 24px; }
+    .fb-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .fb-head h3 { margin: 0; font-size: 18px; font-weight: 800; color: #0f172a; }
+    .fb-close { border: none; background: transparent; font-size: 22px; line-height: 1; color: #94a3b8; cursor: pointer; }
+    .fb-label { font-size: 14px; color: #475569; margin: 14px 0 10px; }
+    .fb-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .fb-chip { padding: 7px 14px; border: 1px solid #d8e0ea; border-radius: 999px; background: #fff; font-size: 13px; color: #475569; cursor: pointer; }
+    .fb-chip.on { background: var(--app-soft, #fff7ed); border-color: var(--app-primary, #ea580c); color: var(--app-primary, #ea580c); font-weight: 700; }
+    .fb-text { width: 100%; min-height: 110px; border: 1px solid #d8e0ea; border-radius: 10px; padding: 10px 12px; font-size: 14px; resize: vertical; outline: none; box-sizing: border-box; }
+    .fb-text:focus, .fb-phone:focus { border-color: var(--app-primary, #ea580c); }
+    .fb-phone { width: 100%; height: 42px; border: 1px solid #d8e0ea; border-radius: 10px; padding: 0 12px; font-size: 14px; outline: none; box-sizing: border-box; }
+    .fb-send { width: 100%; height: 46px; margin-top: 18px; border: none; border-radius: 10px; background: var(--app-primary, #ea580c); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .fb-send:hover { background: var(--app-primary-dark, #c2410c); }
+    .fb-foot { text-align: center; font-size: 13px; color: #94a3b8; margin-top: 14px; }
+    .fb-foot b { color: #475569; }
+    #appToastBox { position: fixed; top: 80px; right: 24px; z-index: 100002; display: flex; flex-direction: column; gap: 10px; }
+    .app-toast { padding: 12px 18px; border-radius: 10px; font-size: 14px; font-weight: 600; color: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.18); opacity: 0; transform: translateY(-8px); transition: opacity .25s, transform .25s; }
+    .app-toast.show { opacity: 1; transform: translateY(0); }

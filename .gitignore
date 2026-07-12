@@ -49,3 +49,10 @@ install_*.sh
 /storage/account_module_source_*
 /storage/supplier_date_filter_source_*
 /public/nhap_hang_20_sp_hop_le.csv
+
+# Local backup files from refactor/split-css-js
+*.backup_*
+*.backup*
+resources/views/**/*.backup_*
+resources/views/**/*.backup*
+inline_css_js_*.txt

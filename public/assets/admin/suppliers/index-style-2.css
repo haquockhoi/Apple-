@@ -1,0 +1,317 @@
+/* Tách từ resources/views/admin/suppliers/index.blade.php */
+
+.supplier-kiot-time-filter {
+    position: relative;
+}
+
+.supplier-time-button {
+    width: 100%;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.supplier-time-button > span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.supplier-time-dot {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    display: inline-block;
+    border: 1.5px solid #94a3b8;
+    border-radius: 50%;
+    background: #fff;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.supplier-time-dot.active {
+    border-color: var(--app-primary, #a855c7);
+}
+
+.supplier-time-dot.active::after {
+    content: "";
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    top: 2.5px;
+    left: 2.5px;
+    border-radius: 50%;
+    background: var(--app-primary, #a855c7);
+}
+
+.supplier-calendar-icon {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #334155;
+    flex: 0 0 24px;
+}
+
+.supplier-calendar-icon svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+}
+
+.supplier-time-popup {
+    position: fixed;
+    display: none;
+    z-index: 999999;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow:
+        0 18px 45px rgba(15, 23, 42, .18),
+        0 4px 12px rgba(15, 23, 42, .08);
+    color: #1e293b;
+}
+
+.supplier-time-popup.open {
+    display: block;
+}
+
+/* Bảng chọn nhanh */
+#supplierQuickTimePopup {
+    width: 710px;
+    max-width: calc(100vw - 24px);
+    padding: 20px 18px 16px;
+}
+
+.supplier-quick-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(100px, .85fr)
+        minmax(105px, .95fr)
+        minmax(150px, 1.35fr)
+        minmax(105px, .95fr)
+        minmax(120px, 1.05fr);
+    gap: 28px;
+}
+
+.supplier-quick-column h4 {
+    margin: 0 0 13px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.supplier-quick-column button {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    min-height: 33px;
+    margin: 0 0 8px;
+    padding: 6px 13px;
+    border: 1px solid #d5dce5;
+    border-radius: 18px;
+    background: #fff;
+    color: #475569;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.supplier-quick-column button:hover {
+    border-color: var(--app-primary, #a855c7);
+    color: var(--app-primary, #a855c7);
+    background: #faf5ff;
+}
+
+.supplier-quick-column button.selected {
+    color: #fff;
+    border-color: var(--app-primary, #a855c7);
+    background: var(--app-primary, #a855c7);
+    font-weight: 700;
+}
+
+/* Lịch hai tháng */
+#supplierCustomCalendarPopup {
+    width: 610px;
+    max-width: calc(100vw - 24px);
+    overflow: hidden;
+}
+
+.supplier-calendar-summary {
+    padding: 15px 17px 9px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.supplier-calendar-summary strong {
+    color: #1e293b;
+}
+
+.supplier-calendar-months {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    padding: 4px 14px 10px;
+}
+
+.supplier-calendar-month {
+    padding: 0 10px;
+}
+
+.supplier-calendar-month + .supplier-calendar-month {
+    border-left: 1px solid #edf0f4;
+}
+
+.supplier-calendar-header {
+    min-height: 42px;
+    display: grid;
+    grid-template-columns: 34px 1fr 34px;
+    align-items: center;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.supplier-calendar-header strong {
+    text-align: center;
+    font-size: 14px;
+}
+
+.supplier-calendar-nav {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #475569;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.supplier-calendar-nav:hover {
+    background: #f1f5f9;
+}
+
+.supplier-calendar-weekdays,
+.supplier-calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+}
+
+.supplier-calendar-weekdays span {
+    padding: 11px 0 6px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.supplier-calendar-day {
+    width: 34px;
+    height: 34px;
+    justify-self: center;
+    margin: 1px 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #1e293b;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.supplier-calendar-day:hover {
+    background: #f3e8ff;
+    color: var(--app-primary, #a855c7);
+}
+
+.supplier-calendar-day.other-month {
+    color: #a0aec0;
+}
+
+.supplier-calendar-day.in-range {
+    border-radius: 0;
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+.supplier-calendar-day.range-start,
+.supplier-calendar-day.range-end {
+    border-radius: 50%;
+    background: var(--app-primary, #a855c7);
+    color: #fff;
+    font-weight: 700;
+}
+
+.supplier-calendar-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 60px;
+    padding: 10px 16px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.supplier-calendar-today {
+    border: 0;
+    background: transparent;
+    color: var(--app-primary, #a855c7);
+    font: inherit;
+    cursor: pointer;
+}
+
+.supplier-calendar-footer-spacer {
+    flex: 1;
+}
+
+.supplier-calendar-cancel,
+.supplier-calendar-apply {
+    min-height: 38px;
+    padding: 0 16px;
+    border-radius: 7px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.supplier-calendar-cancel {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+}
+
+.supplier-calendar-apply {
+    border: 1px solid var(--app-primary, #a855c7);
+    background: var(--app-primary, #a855c7);
+    color: #fff;
+}
+
+.supplier-calendar-apply:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+@media (max-width: 820px) {
+    #supplierQuickTimePopup {
+        width: calc(100vw - 20px);
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+
+    .supplier-quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    #supplierCustomCalendarPopup {
+        width: calc(100vw - 20px);
+        max-height: 75vh;
+        overflow-y: auto;
+    }
+
+    .supplier-calendar-months {
+        grid-template-columns: 1fr;
+    }
+
+    .supplier-calendar-month + .supplier-calendar-month {
+        display: none;
+    }
+}

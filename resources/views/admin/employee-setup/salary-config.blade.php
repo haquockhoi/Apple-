@@ -117,87 +117,10 @@
     </div>
 </div>
 
-<style>
-    .emp-setup-page { width: 100%; margin: 0; }
-    body:has(.emp-setup-page) .kiot-topbar,
-    body:has(.emp-setup-page) .kiot-navbar,
-    main.kiot-admin-main:has(.emp-setup-page) { max-width: none !important; padding-left: 16px !important; padding-right: 16px !important; }
-    .emp-setup-head { margin-bottom: 10px; }
-    .emp-setup-head h1 { margin: 0; font-size: 20px; font-weight: 800; color: #0f172a; }
-    .emp-setup-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); background: #fff; border: 1px solid var(--kiot-border, #d6e1ef); border-radius: 8px; overflow: hidden; min-height: calc(100vh - 190px); }
-    .emp-setup-sidebar { border-right: 1px solid #eef2f7; padding: 16px 0; }
-    .emp-side-group { padding: 0 18px; margin: 16px 0 4px; color: #94a3b8; font-size: 13px; font-weight: 700; }
-    .emp-side-group:first-child { margin-top: 0; }
-    .emp-side-item { display: flex; align-items: center; gap: 11px; height: 44px; padding: 0 18px; color: #334155; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; }
-    .emp-side-item:hover { background: #f8fafc; }
-    .emp-side-item.active { background: var(--app-primary-soft); color: var(--app-primary); }
-    .emp-side-ic { width: 18px; height: 18px; flex-shrink: 0; color: #94a3b8; display: inline-flex; }
-    .emp-side-item.active .emp-side-ic { color: var(--app-primary); }
+<link rel="stylesheet" href="{{ asset('assets/split-css/admin/employee-setup/salary-config.blade-style-1-0176803f.css') }}?v=1">
 
-    .sc-main { display: flex; gap: 24px; align-items: flex-start; padding: 22px 26px; }
-    .sc-content { flex: 1; min-width: 0; }
-    .emp-main-title { margin: 0 0 8px; font-size: 16px; font-weight: 800; color: #0f172a; }
-    .sc-subnav { width: 230px; flex-shrink: 0; }
-    .sc-subnav a { display: block; padding: 6px 0; font-size: 14px; color: #64748b; text-decoration: none; }
-    .sc-subnav a:first-child { color: var(--app-primary); font-weight: 600; }
-    .sc-subnav a:hover { color: var(--app-primary); }
-
-    .sc-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid #f1f5f9; }
-    .sc-row-link { text-decoration: none; } .sc-row-link:hover { background: #f8fbff; }
-    .sc-row-title { font-size: 15px; font-weight: 700; color: #0f172a; }
-    .sc-row-sub { font-size: 13px; color: #64748b; margin-top: 3px; max-width: 720px; }
-    .sc-row-right { font-size: 14px; color: #334155; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
-    .sc-chev { color: #94a3b8; font-size: 18px; }
-    .sc-line { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 14px; color: #334155; flex-wrap: wrap; }
-    .sc-select { height: 38px; padding: 0 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; background: #fff; outline: none; }
-    .sc-select:focus { border-color: var(--app-primary); box-shadow: 0 0 0 1px var(--app-primary); }
-    .sc-btn { height: 38px; padding: 0 16px; border: 1px solid var(--app-primary); border-radius: 7px; background: #fff; color: var(--app-primary); font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-    .sc-btn:hover { background: var(--app-primary-soft); }
-    .sc-div { border: none; border-top: 1px solid #eef2f7; margin: 22px 0; }
-    .sc-block-sub { font-size: 14px; color: #334155; margin-bottom: 12px; }
-    .sc-radio { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #334155; margin: 10px 0; cursor: pointer; }
-    .sc-radio input { width: 16px; height: 16px; accent-color: var(--app-primary); }
-
-    .emp-switch { position: relative; display: inline-block; width: 42px; height: 24px; flex-shrink: 0; }
-    .emp-switch input { opacity: 0; width: 0; height: 0; }
-    .emp-switch-slider { position: absolute; inset: 0; background: #cbd5e1; border-radius: 999px; transition: .2s; cursor: pointer; }
-    .emp-switch-slider::before { content: ''; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .2s; }
-    .emp-switch input:checked + .emp-switch-slider { background: var(--app-primary); }
-    .emp-switch input:checked + .emp-switch-slider::before { transform: translateX(18px); }
-
-    @media (max-width: 1000px) { .sc-main { flex-direction: column; } .sc-subnav { width: 100%; } }
-    @media (max-width: 900px) { .emp-setup-layout { grid-template-columns: 1fr; } .emp-setup-sidebar { border-right: none; border-bottom: 1px solid #eef2f7; } }
-</style>
-
-<script>
-(function () {
-    const CSRF = "{{ csrf_token() }}";
-    const URL = "{{ route('admin.employee-setup.payroll-setting.store') }}";
-    let timer = null;
-
-    function save() {
-        const rev = document.querySelector('input[name="scRevenue"]:checked');
-        const payload = {
-            pay_start_day: +document.getElementById('scStartDay').value,
-            auto_create: document.getElementById('scAutoCreate').checked,
-            auto_update: document.getElementById('scAutoUpdate').checked,
-            revenue_basis: rev ? rev.value : 'after_discount',
-        };
-        fetch(URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': CSRF },
-            body: JSON.stringify(payload)
-        })
-        .then(function (r) { return r.json(); })
-        .then(function (d) { if (d.ok) appToast(d.message || 'Đã lưu', true); else appToast('Có lỗi xảy ra', false); })
-        .catch(function () { appToast('Không kết nối được máy chủ', false); });
-    }
-    function scheduleSave() { clearTimeout(timer); timer = setTimeout(save, 700); }
-
-    document.querySelectorAll('.sc-auto').forEach(function (el) {
-        el.addEventListener('change', scheduleSave);
-        el.addEventListener('input', scheduleSave);
-    });
-})();
-</script>
+<script
+    src="{{ asset('assets/admin/employee-setup/salary-config/manual-script-1.js') }}?v=1"
+    data-config="{{ json_encode(['e0'=>csrf_token(),'e1'=>route('admin.employee-setup.payroll-setting.store')], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
+></script>
 @endsection

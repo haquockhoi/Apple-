@@ -1,0 +1,82 @@
+/* Tách từ resources/views/layouts/admin.blade.php */
+
+#appleCuteNotice[hidden]{display:none!important}
+#appleCuteNotice{
+    position:fixed;inset:0;z-index:999999;
+    display:grid;place-items:center;padding:20px
+}
+.apple-cute-backdrop{
+    position:absolute;inset:0;
+    background:rgba(25,27,38,.52);
+    backdrop-filter:blur(4px);
+    -webkit-backdrop-filter:blur(4px)
+}
+.apple-cute-card{
+    position:relative;width:min(430px,calc(100vw - 32px));
+    overflow:hidden;border-radius:22px;background:#fff;
+    box-shadow:0 28px 90px rgba(20,18,35,.34);
+    border:1px solid rgba(155,81,224,.14);
+    transform:translateY(16px) scale(.96);opacity:0;
+    transition:.24s ease
+}
+#appleCuteNotice.is-open .apple-cute-card{
+    transform:translateY(0) scale(1);opacity:1
+}
+.apple-cute-head{
+    min-height:155px;display:grid;place-items:center;
+    background:linear-gradient(135deg,#f6e9ff,#efe0ff 55%,#fff7fc);
+    position:relative;overflow:hidden
+}
+.apple-cute-head:before,.apple-cute-head:after{
+    content:"";position:absolute;border-radius:999px
+}
+.apple-cute-head:before{
+    width:130px;height:130px;left:-55px;top:-58px;
+    background:rgba(255,190,75,.20)
+}
+.apple-cute-head:after{
+    width:120px;height:120px;right:-42px;bottom:-58px;
+    background:rgba(85,190,255,.18)
+}
+.apple-cute-icon{
+    width:78px;height:78px;border-radius:24px;
+    display:grid;place-items:center;color:#fff;
+    font-size:40px;font-weight:900;
+    background:linear-gradient(145deg,#b267eb,#8740c9);
+    box-shadow:0 15px 30px rgba(135,64,201,.30);
+    transform:rotate(-4deg)
+}
+.apple-cute-spark{
+    position:absolute;color:#f5b82e;font-size:25px;
+    animation:appleCuteSpark 1.6s ease-in-out infinite
+}
+.apple-cute-spark.s1{transform:translate(-62px,-43px)}
+.apple-cute-spark.s2{transform:translate(62px,-34px);animation-delay:.35s}
+.apple-cute-spark.s3{transform:translate(59px,43px);color:#59b9f6;animation-delay:.7s}
+@keyframes appleCuteSpark{
+    0%,100%{opacity:.55;scale:.82}
+    50%{opacity:1;scale:1.18}
+}
+.apple-cute-close{
+    position:absolute;right:13px;top:12px;z-index:3;
+    width:36px;height:36px;border:0;border-radius:50%;
+    background:rgba(255,255,255,.82);font-size:23px;
+    color:#565d6d;cursor:pointer
+}
+.apple-cute-body{padding:27px 30px 29px;text-align:center}
+.apple-cute-title{
+    margin:0;color:#202739;font-size:22px;font-weight:800
+}
+.apple-cute-message{
+    margin:10px auto 0;max-width:345px;
+    color:#6d7588;font-size:15px;line-height:1.55
+}
+.apple-cute-button{
+    width:100%;min-height:47px;margin-top:22px;
+    border:0;border-radius:13px;color:#fff;
+    font-size:15px;font-weight:800;cursor:pointer;
+    background:linear-gradient(135deg,#a457df,#8135c3);
+    box-shadow:0 11px 24px rgba(129,53,195,.25)
+}
+.apple-cute-button:hover{transform:translateY(-1px)}
+body.apple-cute-open{overflow:hidden}

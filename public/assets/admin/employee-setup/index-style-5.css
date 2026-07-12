@@ -1,0 +1,59 @@
+/* Tách từ resources/views/admin/employee-setup/index.blade.php */
+
+.emp-sched-dialog { width: min(1100px, calc(100vw - 32px)); }
+   .emp-sched-nav { display: flex; align-items: center; justify-content: flex-start; gap: 10px; margin-bottom: 14px; }
+    .emp-sched-navbtn { width: 32px; height: 32px; border: 1px solid #e2e8f0; border-radius: 7px; background: #fff; color: #334155; font-size: 18px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .emp-sched-navbtn:hover { background: #f8fafc; }
+    .emp-sched-weekbtn { height: 32px; padding: 0 16px; border: 1px solid #e2e8f0; border-radius: 7px; background: #fff; color: #0f172a; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .emp-sched-weekbtn:hover { background: #f8fafc; }
+    .emp-sched-jump { position: fixed; left: -9999px; top: 0; opacity: 0; width: 1px; height: 1px; }
+
+    .emp-sched-gridwrap { overflow-x: auto; }
+    .emp-sched-table { width: 100%; border-collapse: collapse; min-width: 820px; }
+    .emp-sched-table th { padding: 8px; border: 1px solid #eef2f7; background: #f8fafc; font-size: 13px; font-weight: 700; color: #334155; text-align: center; }
+    .emp-sched-table th.emp-sched-corner { text-align: left; width: 150px; }
+    .emp-sched-dayname { color: #64748b; font-weight: 600; }
+    .emp-sched-daynum { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; border-radius: 999px; margin-left: 2px; }
+    .emp-sched-daynum.today { background: var(--app-primary); color: #fff; }
+    .emp-sched-shift { border: 1px solid #eef2f7; padding: 10px; vertical-align: top; width: 150px; }
+    .emp-sched-shift-name { font-size: 14px; font-weight: 700; color: #0f172a; }
+    .emp-sched-shift-time { font-size: 12px; color: #64748b; margin-top: 2px; }
+    .emp-sched-cell { border: 1px solid #eef2f7; padding: 6px; vertical-align: top; height: 70px; cursor: pointer; }
+    .emp-sched-cell:hover { background: #f8fbff; }
+    .emp-sched-chip { display: inline-flex; align-items: center; gap: 4px; background: var(--app-primary-soft); color: var(--app-primary); border-radius: 6px; padding: 3px 7px; font-size: 13px; font-weight: 600; margin: 0 4px 4px 0; }
+    .emp-sched-chip-x { border: none; background: transparent; color: var(--app-primary); cursor: pointer; font-size: 15px; line-height: 1; padding: 0; }
+    .emp-sched-add-hint { display: none; color: var(--app-primary); font-size: 13px; font-weight: 600; }
+    .emp-sched-cell:hover .emp-sched-add-hint { display: inline; }
+    .emp-sched-empty { text-align: center; color: #94a3b8; padding: 24px; border: 1px solid #eef2f7; }
+
+    .emp-sched-add-sub { font-size: 13px; color: #64748b; margin-top: 3px; }
+    .emp-sched-add-label { font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 10px; }
+    .emp-sched-search input { width: 100%; height: 38px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; outline: none; margin-bottom: 10px; }
+    .emp-sched-search input:focus { border-color: var(--app-primary); }
+    .emp-sched-emplist { max-height: 220px; overflow-y: auto; border: 1px solid #eef2f7; border-radius: 8px; padding: 6px; }
+    .emp-sched-emp { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 6px; cursor: pointer; }
+    .emp-sched-emp:hover { background: #f8fafc; }
+    .emp-sched-emp input { width: 16px; height: 16px; accent-color: var(--app-primary); }
+    .emp-sched-emp-info { display: flex; flex-direction: column; }
+    .emp-sched-emp-name { font-size: 14px; color: #0f172a; }
+    .emp-sched-emp-code { font-size: 12px; color: #94a3b8; }
+    .emp-sched-emp-empty { text-align: center; color: #94a3b8; padding: 16px; font-size: 13px; }
+
+    .emp-sched-repeat-row { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; font-size: 14px; font-weight: 600; color: #0f172a; }
+    .emp-sched-repeat-sub { font-size: 13px; color: #64748b; margin-top: 2px; }
+    .emp-switch { position: relative; display: inline-block; width: 42px; height: 24px; flex-shrink: 0; }
+    .emp-switch input { opacity: 0; width: 0; height: 0; }
+    .emp-switch-slider { position: absolute; inset: 0; background: #cbd5e1; border-radius: 999px; transition: .2s; cursor: pointer; }
+    .emp-switch-slider::before { content: ''; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .2s; }
+    .emp-switch input:checked + .emp-switch-slider { background: var(--app-primary); }
+    .emp-switch input:checked + .emp-switch-slider::before { transform: translateX(18px); }
+
+    .emp-sched-days { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+    .emp-sched-days button { height: 32px; padding: 0 12px; border: 1px solid #d8e0ea; border-radius: 7px; background: #fff; color: #334155; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .emp-sched-days button.on { background: var(--app-primary); border-color: var(--app-primary); color: #fff; }
+    .emp-sched-allday { color: var(--app-primary); font-size: 13px; font-weight: 600; cursor: pointer; margin-left: 4px; }
+    .emp-sched-end-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .emp-sched-end-row label { font-size: 14px; color: #334155; }
+    .emp-sched-end-row input[type="date"] { height: 36px; padding: 0 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; }
+    .emp-sched-holiday { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .emp-sched-holiday input { width: 16px; height: 16px; accent-color: var(--app-primary); }

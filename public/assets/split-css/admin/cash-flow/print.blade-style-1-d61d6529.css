@@ -1,0 +1,13 @@
+/* Tách từ resources/views/admin/cash-flow/print.blade.php */
+
+body{font-family:Arial,sans-serif;color:#111;margin:0;background:#f3f4f6}
+        .paper{width:760px;min-height:520px;margin:24px auto;background:#fff;padding:42px 54px;box-sizing:border-box}
+        h1{text-align:center;font-size:24px;margin:0 0 6px}
+        .code{text-align:center;color:#475569;margin-bottom:30px}
+        .row{display:flex;gap:20px;margin:12px 0}
+        .label{width:180px;color:#475569}
+        .value{flex:1;font-weight:600}
+        .amount{font-size:22px}
+        .signatures{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:70px;text-align:center}
+        .signatures strong{display:block;margin-bottom:70px}
+        @media print{body{background:#fff}.paper{margin:0;width:auto;min-height:auto}}

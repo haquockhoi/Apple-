@@ -1,0 +1,14 @@
+/* Tách từ resources/views/admin/orders/index.blade.php */
+
+* { font-family: Arial, sans-serif; }
+                    body { width: 320px; margin: 0 auto; padding: 12px; color:#000; }
+                    h2 { text-align:center; margin: 4px 0; }
+                    .shop { text-align:center; font-size:12px; margin-bottom:10px; }
+                    .meta { font-size:12px; margin-bottom:8px; line-height:1.6; }
+                    table { width:100%; border-collapse:collapse; font-size:12px; }
+                    th, td { padding:4px 2px; border-bottom:1px dashed #999; }
+                    th { text-align:left; border-bottom:1px solid #000; }
+                    .totals { font-size:13px; margin-top:10px; }
+                    .totals div { display:flex; justify-content:space-between; padding:2px 0; }
+                    .totals .grand { font-weight:bold; border-top:1px solid #000; padding-top:4px; }
+                    .thanks { text-align:center; font-style:italic; font-size:12px; margin-top:14px; }

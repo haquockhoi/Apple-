@@ -1,0 +1,52 @@
+/* Tách từ resources/views/layouts/admin.blade.php */
+
+.section-title, .supplier-section-title { cursor: pointer; }
+
+    .gender-row {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+    .gender-row label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        color: #334155;
+    }
+    .gender-row input[type="radio"] {
+        width: 16px !important;
+        height: 16px !important;
+        min-width: 16px;
+        min-height: 16px;
+        margin: 0 !important;
+        padding: 0 !important;
+        flex: 0 0 auto;
+        accent-color: var(--app-primary);
+     -webkit-appearance: auto;
+        appearance: auto;
+        border-radius: 50%;
+        cursor: pointer;
+    }
+
+    .emp-status-check {
+        height: 34px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        color: #334155;
+        cursor: pointer;
+    }
+    .emp-status-check input[type="checkbox"] {
+        width: 16px !important;
+        height: 16px !important;
+        min-width: 16px;
+        min-height: 16px;
+        margin: 0 !important;
+        flex: 0 0 auto;
+        accent-color: var(--app-primary);
+        border-radius: 3px;
+        cursor: pointer;
+    }

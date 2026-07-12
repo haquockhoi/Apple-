@@ -1,0 +1,15 @@
+/* Tách từ resources/views/admin/employee-setup/index.blade.php */
+
+.emp-att-option { padding: 14px 0; border-bottom: 1px solid #f1f5f9; }
+    .emp-att-option:last-child { border-bottom: none; }
+    .emp-att-main { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
+    .emp-att-main > input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: var(--app-primary); }
+    .emp-att-title { font-size: 15px; font-weight: 700; color: #0f172a; }
+    .emp-att-desc { font-size: 13px; color: #64748b; margin-top: 3px; }
+    .emp-att-steps { padding-left: 30px; margin-top: 10px; }
+    .emp-att-step { font-size: 13px; color: #475569; margin-bottom: 8px; }
+    .emp-att-step a { color: var(--app-primary); font-weight: 600; }
+    .emp-att-stepno { color: var(--app-primary); font-weight: 700; margin-right: 6px; }
+    .emp-att-subchecks { display: flex; gap: 28px; margin: 6px 0 10px; flex-wrap: wrap; }
+    .emp-att-sub { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #334155; cursor: pointer; }
+    .emp-att-sub input { width: 16px; height: 16px; accent-color: var(--app-primary); }

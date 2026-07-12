@@ -1,0 +1,17 @@
+/* Tách từ resources/views/admin/employee-setup/device.blade.php */
+
+.dl-page-flex { display: flex; gap: 24px; align-items: flex-start; }
+    .dl-main-col { flex: 1; min-width: 0; }
+    .dl-title { margin: 0; font-size: 16px; font-weight: 800; color: #0f172a; }
+    .wd-desc { margin: 4px 0 0; font-size: 13px; color: #64748b; }
+    .dl-rail { width: 170px; flex-shrink: 0; border-left: 1px solid #eef2f7; padding-left: 16px; display: flex; flex-direction: column; gap: 4px; position: sticky; top: 16px; }
+    .dl-rail-item { font-size: 14px; color: #64748b; text-decoration: none; padding: 6px 0 6px 12px; border-left: 2px solid transparent; margin-left: -17px; }
+    .dl-rail-item.active { color: var(--app-primary); font-weight: 700; border-left-color: var(--app-primary); }
+
+    .dv-intro { margin: 22px 0 14px; font-size: 14px; color: #334155; }
+    .dv-step { display: flex; align-items: center; gap: 12px; padding: 10px 0; font-size: 14px; color: #334155; }
+    .dv-step-badge { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; background: #f1f5f9; border-radius: 6px; font-size: 13px; font-weight: 700; color: #475569; flex-shrink: 0; }
+    .dv-step a { color: var(--app-primary); text-decoration: none; font-weight: 600; }
+    .dv-step a:hover { text-decoration: underline; }
+
+    @media (max-width: 900px) { .dl-page-flex { flex-direction: column; } .dl-rail { display: none; } }

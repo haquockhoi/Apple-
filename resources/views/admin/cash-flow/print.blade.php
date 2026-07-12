@@ -4,19 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $cashFlow->direction === 'receipt' ? 'Phiếu thu' : 'Phiếu chi' }} {{ $cashFlow->code }}</title>
-    <style>
-        body{font-family:Arial,sans-serif;color:#111;margin:0;background:#f3f4f6}
-        .paper{width:760px;min-height:520px;margin:24px auto;background:#fff;padding:42px 54px;box-sizing:border-box}
-        h1{text-align:center;font-size:24px;margin:0 0 6px}
-        .code{text-align:center;color:#475569;margin-bottom:30px}
-        .row{display:flex;gap:20px;margin:12px 0}
-        .label{width:180px;color:#475569}
-        .value{flex:1;font-weight:600}
-        .amount{font-size:22px}
-        .signatures{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:70px;text-align:center}
-        .signatures strong{display:block;margin-bottom:70px}
-        @media print{body{background:#fff}.paper{margin:0;width:auto;min-height:auto}}
-    </style>
+    <link rel="stylesheet" href="{{ asset('assets/split-css/admin/cash-flow/print.blade-style-1-d61d6529.css') }}?v=1">
 </head>
 <body>
 <div class="paper">
@@ -37,8 +25,6 @@
         <div><strong>Chủ cửa hàng</strong><span>(Ký, ghi rõ họ tên)</span></div>
     </div>
 </div>
-<script>
-    window.addEventListener('load', () => window.print());
-</script>
+<script src="{{ asset('assets/admin/cash-flow/print/manual-script-1.js') }}?v=1"></script>
 </body>
 </html>

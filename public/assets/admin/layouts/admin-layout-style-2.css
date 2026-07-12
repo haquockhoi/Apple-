@@ -1,0 +1,14 @@
+/* Tách từ resources/views/layouts/admin.blade.php */
+
+#appLoadingOverlay {
+        position: fixed; inset: 0;
+        background: rgba(255, 255, 255, 0.65);
+        display: none; align-items: center; justify-content: center;
+        z-index: 99999;
+    }
+    #appLoadingOverlay.show { display: flex; }
+    #appLoadingOverlay img {
+        width: 36px; height: 36px; object-fit: contain;
+        animation: appSpin 0.8s linear infinite;
+    }
+    @keyframes appSpin { to { transform: rotate(360deg); } }
