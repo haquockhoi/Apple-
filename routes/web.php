@@ -277,6 +277,22 @@ Route::post('/admin/employee-setup/payroll', [EmployeeSetupController::class, 's
     ->name('admin.reports.end-of-day.data');
 
 
+    Route::post(
+        '/admin/reports/end-of-day/export',
+        [\App\Http\Controllers\Admin\EndOfDayReportExportController::class, 'store']
+    )->name('admin.reports.end-of-day.export.create');
+
+    Route::get(
+        '/admin/reports/end-of-day/export/{token}/status',
+        [\App\Http\Controllers\Admin\EndOfDayReportExportController::class, 'status']
+    )->name('admin.reports.end-of-day.export.status');
+
+    Route::get(
+        '/admin/reports/end-of-day/export/{token}/download',
+        [\App\Http\Controllers\Admin\EndOfDayReportExportController::class, 'download']
+    )->name('admin.reports.end-of-day.export.download');
+
+
     Route::get('/admin/reports/sales',
         [\App\Http\Controllers\Admin\ReportController::class, 'salesReport']
     )->name('admin.reports.sales');
