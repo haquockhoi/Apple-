@@ -185,6 +185,6 @@
         </div>
     </div>
 
-    <script src="{{ asset('assets/profile/edit/manual-script-1.js') }}?v=1"></script>
+    <script src="{{ asset('assets/profile/edit/manual-script-1.js') }}?v=3"></script>
 </div>
 @endsection

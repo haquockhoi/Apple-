@@ -4,7 +4,13 @@
             document.querySelectorAll('.profile-side-item').forEach(function (b) { b.classList.remove('active'); });
             if (btn) btn.classList.add('active');
             document.querySelectorAll('.profile-section').forEach(function (s) {
-                s.style.display = (s.getAttribute('data-sec') === sec) ? '' : 'none';
+                s.style.setProperty(
+                      'display',
+                      s.getAttribute('data-sec') === sec
+                          ? 'block'
+                          : 'none',
+                      'important'
+                  );
             });
         }
         function profileShowPane(pane, btn) {
@@ -13,7 +19,13 @@
             btn.classList.add('active');
             var section = btn.closest('.profile-section');
             section.querySelectorAll('.profile-pane').forEach(function (p) {
-                p.style.display = (p.getAttribute('data-pane') === pane) ? '' : 'none';
+                p.style.setProperty(
+                      'display',
+                      p.getAttribute('data-pane') === pane
+                          ? 'block'
+                          : 'none',
+                      'important'
+                  );
             });
         }
     (function () {
