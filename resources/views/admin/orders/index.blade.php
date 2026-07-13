@@ -40,20 +40,101 @@
             {{-- Filter trái --}}
             <aside class="kiot-filter-panel">
                {{-- 1. Thời gian --}}
-                <div class="filter-group">
+                <div class="filter-group orderDelivery-kiot-time-filter">
                     <h3>Thời gian</h3>
-                    <label class="kiot-radio-line">
-                        <span><input type="radio" name="order_time" value="this_month" checked> Tháng này</span>
+
+                    <input
+                        type="radio"
+                        id="orderTimeTimeAll"
+                        name="order_time"
+                        value="all"
+                        hidden
+                    >
+
+                    <input
+                        type="radio"
+                        id="orderTimeTimeCustom"
+                        name="order_time"
+                        value="custom"
+                        hidden
+                        checked
+                    >
+
+                    <button
+                        type="button"
+                        id="orderTimeQuickTimeButton"
+                        class="kiot-radio-line orderDelivery-time-button"
+                    >
+                        <span>
+                            <i
+                                id="orderTimeQuickTimeDot"
+                                class="orderDelivery-time-dot active"
+                            ></i>
+
+                            <span id="orderTimeQuickTimeLabel">
+                                Tháng này
+                            </span>
+                        </span>
+
                         <b>›</b>
-                    </label>
-                    <label class="kiot-radio-line">
-                        <span><input type="radio" name="order_time" value="custom"> Tùy chỉnh</span>
-                        <b>📅</b>
-                    </label>
-                    <div class="ia_s_03fdf88de7aa" id="orderTimeCustom">
-                        <input type="date" id="orderDateFrom" class="kiot-input ia_s_6c002e218094">
-                        <input type="date" id="orderDateTo" class="kiot-input">
-                    </div>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="orderTimeCustomTimeButton"
+                        class="kiot-radio-line orderDelivery-time-button"
+                    >
+                        <span>
+                            <i
+                                id="orderTimeCustomTimeDot"
+                                class="orderDelivery-time-dot"
+                            ></i>
+
+                            <span>Tùy chỉnh</span>
+                        </span>
+
+                        <span
+                            class="orderDelivery-calendar-icon"
+                            aria-hidden="true"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="18"
+                                height="18"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <rect
+                                    x="3"
+                                    y="5"
+                                    width="18"
+                                    height="16"
+                                    rx="2"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                />
+
+                                <path
+                                    d="M8 3V7M16 3V7M3 10H21"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                />
+                            </svg>
+                        </span>
+                    </button>
+
+                    <input
+                        type="hidden"
+                        id="orderTimeDateFrom"
+                        value=""
+                    >
+
+                    <input
+                        type="hidden"
+                        id="orderTimeDateTo"
+                        value=""
+                    >
                 </div>
 
                 {{-- 2. Loại đơn hàng --}}
@@ -335,7 +416,7 @@
     <link rel="stylesheet" href="{{ asset('assets/admin/orders/index-style-1.css') }}?v=1">
 
     <script
-    src="{{ asset('assets/admin/orders/manual-script-1.js') }}?v=1"
+    src="{{ asset('assets/admin/orders/manual-script-1.js') }}?v=5"
     data-config="{{ json_encode(['e0'=>route('admin.sales-channels.quick-store'),'e1'=>csrf_token(),'e2'=>asset('assets/admin/orders/index-style-2.css'),'e3'=>route('admin.api.orders.index')], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
 ></script>
 
@@ -405,6 +486,177 @@
 
 <!-- APPLE_ORDER_DELIVERY_TIME_BEGIN -->
 <link rel="stylesheet" href="{{ asset('assets/admin/orders/index-style-3.css') }}?v=3">
+
+<div
+    id="orderTimeQuickTimePopup"
+    class="orderDelivery-time-popup"
+>
+    <div class="orderDelivery-quick-grid">
+        <div class="orderDelivery-quick-column">
+            <h4>Theo ngày</h4>
+
+            <button
+                type="button"
+                data-preset="today"
+            >
+                Hôm nay
+            </button>
+
+            <button
+                type="button"
+                data-preset="yesterday"
+            >
+                Hôm qua
+            </button>
+        </div>
+
+        <div class="orderDelivery-quick-column">
+            <h4>Theo tuần</h4>
+
+            <button
+                type="button"
+                data-preset="this_week"
+            >
+                Tuần này
+            </button>
+
+            <button
+                type="button"
+                data-preset="last_week"
+            >
+                Tuần trước
+            </button>
+
+            <button
+                type="button"
+                data-preset="last_7_days"
+            >
+                7 ngày qua
+            </button>
+        </div>
+
+        <div class="orderDelivery-quick-column">
+            <h4>Theo tháng</h4>
+
+            <button
+                type="button"
+                data-preset="this_month"
+            >
+                Tháng này
+            </button>
+
+            <button
+                type="button"
+                data-preset="last_month"
+            >
+                Tháng trước
+            </button>
+
+            <button
+                type="button"
+                data-preset="last_30_days"
+            >
+                30 ngày qua
+            </button>
+        </div>
+
+        <div class="orderDelivery-quick-column">
+            <h4>Theo quý</h4>
+
+            <button
+                type="button"
+                data-preset="this_quarter"
+            >
+                Quý này
+            </button>
+
+            <button
+                type="button"
+                data-preset="last_quarter"
+            >
+                Quý trước
+            </button>
+        </div>
+
+        <div class="orderDelivery-quick-column">
+            <h4>Theo năm</h4>
+
+            <button
+                type="button"
+                data-preset="this_year"
+            >
+                Năm nay
+            </button>
+
+            <button
+                type="button"
+                data-preset="last_year"
+            >
+                Năm trước
+            </button>
+
+            <button
+                type="button"
+                class="selected"
+                data-preset="all"
+            >
+                Toàn thời gian
+            </button>
+        </div>
+    </div>
+</div>
+
+<div
+    id="orderTimeCustomCalendarPopup"
+    class="orderDelivery-time-popup"
+>
+    <div class="orderDelivery-calendar-summary">
+        Từ ngày:
+        <strong id="orderTimeCalendarFromText">--/--/----</strong>
+
+        &nbsp;-&nbsp; Đến ngày:
+        <strong id="orderTimeCalendarToText">--/--/----</strong>
+    </div>
+
+    <div class="orderDelivery-calendar-months">
+        <div
+            id="orderTimeCalendarMonthLeft"
+            class="orderDelivery-calendar-month"
+        ></div>
+
+        <div
+            id="orderTimeCalendarMonthRight"
+            class="orderDelivery-calendar-month"
+        ></div>
+    </div>
+
+    <div class="orderDelivery-calendar-footer">
+        <button
+            type="button"
+            class="orderDelivery-calendar-today"
+        >
+            Hôm nay
+        </button>
+
+        <span class="orderDelivery-calendar-footer-spacer"></span>
+
+        <button
+            type="button"
+            class="orderDelivery-calendar-cancel"
+        >
+            Bỏ qua
+        </button>
+
+        <button
+            type="button"
+            id="orderTimeCalendarApplyButton"
+            class="orderDelivery-calendar-apply"
+        >
+            Áp dụng
+        </button>
+    </div>
+</div>
+
 
 <div
     id="orderDeliveryQuickTimePopup"
@@ -594,6 +846,7 @@
     </div>
 </div>
 
+<script src="{{ asset('assets/admin/orders/order-time-filter.js') }}?v=1"></script>
 <script src="{{ asset('assets/admin/orders/index-script-1.js') }}?v=1"></script>
 <!-- APPLE_ORDER_DELIVERY_TIME_END -->
 

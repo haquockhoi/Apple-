@@ -44,6 +44,7 @@ const __apple_cfg_admin_orders_index_blade_php_1 = (() => {
                 const el = document.getElementById(id);
                 if (el) el.addEventListener('change', applyOrderFilters);
             });
+
             loadOrdersFromApi();
         });
 
@@ -51,7 +52,6 @@ const __apple_cfg_admin_orders_index_blade_php_1 = (() => {
             return Array.from(document.querySelectorAll('input[name="' + name + '"]:checked'))
                 .map(function (cb) { return cb.value; });
         }
-
         // APPLE_ORDER_DELIVERY_FILTER_HELPER_BEGIN
         function parseOrderDeliveryFilterDate(value) {
             if (!value) {
@@ -122,6 +122,38 @@ const __apple_cfg_admin_orders_index_blade_php_1 = (() => {
             const sellerVal = document.getElementById('orderSellerFilter')?.value || '';
             const channelVal = document.getElementById('orderChannelFilter')?.value || '';
 
+              // APPLE_ORDER_TIME_FILTER_VARS_BEGIN
+              const orderTimeMode =
+                  document.querySelector(
+                      'input[name="order_time"]:checked'
+                  )?.value || 'this_month';
+
+              const orderDateFromObject =
+                  parseOrderDeliveryFilterDate(
+                      document.getElementById(
+                          'orderTimeDateFrom'
+                      )?.value || ''
+                  );
+
+              const orderDateToObject =
+                  parseOrderDeliveryFilterDate(
+                      document.getElementById(
+                          'orderTimeDateTo'
+                      )?.value || ''
+                  );
+
+              if (orderDateFromObject) {
+                  orderDateFromObject.setHours(
+                      0, 0, 0, 0
+                  );
+              }
+
+              if (orderDateToObject) {
+                  orderDateToObject.setHours(
+                      23, 59, 59, 999
+                  );
+              }
+              // APPLE_ORDER_TIME_FILTER_VARS_END
             // APPLE_ORDER_DELIVERY_FILTER_VARS_BEGIN
             const deliveryDateFromValue =
                 document.getElementById(
@@ -178,6 +210,40 @@ const __apple_cfg_admin_orders_index_blade_php_1 = (() => {
                 if (creatorVal && String(order.user_id ?? '') !== creatorVal) return false;
                 if (sellerVal && String(order.user_id ?? '') !== sellerVal) return false;
                 if (channelVal && String(order.sale_type ?? '') !== channelVal) return false;
+                  // APPLE_ORDER_TIME_FILTER_CONDITION_BEGIN
+                  if (
+                      orderTimeMode === 'this_month' ||
+                      orderTimeMode === 'custom'
+                  ) {
+                      const orderDate =
+                          parseOrderDeliveryFilterDate(
+                              order.order_date
+                              ?? order.sale_date
+                              ?? order.created_at
+                              ?? order.date
+                          );
+
+                      if (!orderDate) {
+                          return false;
+                      }
+
+                      if (
+                          orderDateFromObject &&
+                          orderDate <
+                              orderDateFromObject
+                      ) {
+                          return false;
+                      }
+
+                      if (
+                          orderDateToObject &&
+                          orderDate >
+                              orderDateToObject
+                      ) {
+                          return false;
+                      }
+                  }
+                  // APPLE_ORDER_TIME_FILTER_CONDITION_END
                 // APPLE_ORDER_DELIVERY_FILTER_CONDITION_BEGIN
                 if (
                     deliveryDateFromObject ||
