@@ -187,4 +187,13 @@
 
 <link rel="stylesheet" href="{{ asset('assets/admin/payroll-sheets/index-style-2.css') }}?v=2">
 
+
+<script
+    src="{{ asset('assets/admin/payroll-sheets/ajax-filter.js') }}?v=1"
+    data-config="{{ json_encode([
+        'indexUrl' => route('admin.payroll-sheets.index'),
+        'exportUrl' => route('admin.payroll-sheets.export-all'),
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
+></script>
+
 @endsection
