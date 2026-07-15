@@ -3,7 +3,7 @@
 @section('title', 'Báo cáo hàng hóa')
 
 @section('content')
-<link rel="stylesheet" href="{{ asset('assets/admin/reports/products/index-style-1.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('assets/admin/reports/products/index-style-1.css') }}?v=5">
 
 <div class="pr-page">
     <h1 class="pr-title">Báo cáo hàng hóa</h1>
@@ -133,11 +133,12 @@
 </div>
 
 <script
-    src="{{ asset('assets/admin/reports/products/manual-script-1.js') }}?v=1"
+    src="{{ asset('assets/admin/reports/products/manual-script-1.js') }}?v=5"
     data-config="{{ json_encode(['e0'=>$categories,'e1'=>route('admin.reports.products.data'),'e2'=>route('admin.reports.products.export')], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
 ></script>
 
 {{-- PRODUCT_REPORT_GROUP_CHECKBOX_TOGGLE_V2 --}}
-<script src="{{ asset('assets/admin/reports/products/index-script-1.js') }}?v=1"></script>
+<script src="{{ asset('assets/admin/reports/products/index-script-1.js') }}?v=2"></script>
 
+<script src="{{ asset('assets/admin/reports/products/kiot-ui-fix-v2.js') }}?v=2"></script>
 @endsection

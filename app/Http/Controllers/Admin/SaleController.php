@@ -268,6 +268,9 @@ class SaleController extends Controller
                     $customer = Customer::find($request->customer_id);
                 }
 
+
+
+
                 $orderData = [
                     'customer_id' => $customer?->id,
                     'user_id' => auth()->id(),
@@ -309,8 +312,16 @@ class SaleController extends Controller
                     $orderData['paid_amount'] = (float) ($request->customer_payment ?? $totalAmount);
                 }
 
+                // APPLE_SALES_CHANNEL_TEST_V1
                 if (Schema::hasColumn('orders', 'sale_type')) {
-                    $orderData['sale_type'] = 'direct';
+                    $saleTypeMap = [
+                        'quick' => 'Bán nhanh',
+                        'normal' => 'Bán thường',
+                        'delivery' => 'Bán giao hàng',
+                    ];
+                
+                    $requestedSaleType = (string) $request->input('sale_type', 'quick');
+                    $orderData['sale_type'] = $saleTypeMap[$requestedSaleType] ?? 'Bán nhanh';
                 }
 
                 if ($order) {

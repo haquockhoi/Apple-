@@ -16,7 +16,58 @@
     data-view="{{ $viewMode }}"
     data-rule-id="{{ optional($activeRule)->id }}"
 >
-    <div class="cm-title">Bảng hoa hồng</div>
+
+    <div class="cm-kiot-toolbar">
+        <div class="cm-title">Bảng hoa hồng</div>
+
+        <div class="cm-top-search">
+            <span aria-hidden="true">⌕</span>
+            <input
+                id="cmKiotTopSearch"
+                type="search"
+                value="{{ $q }}"
+                autocomplete="off"
+                placeholder="{{ $viewMode === 'product'
+                    ? 'Thêm hàng hóa vào bảng hoa hồng'
+                    : 'Thêm nhân viên vào bảng hoa hồng' }}"
+            >
+        </div>
+
+        <div class="cm-kiot-actions">
+            <button
+                type="button"
+                class="cm-btn"
+                data-cm-kiot-import
+            >
+                ↪ Import
+            </button>
+
+            <a
+                class="cm-btn"
+                href="{{ route('admin.commissions.export', [
+                    'view' => $viewMode,
+                    'rule_id' => optional($activeRule)->id,
+                ]) }}"
+            >
+                ↱ Xuất file
+            </a>
+
+            <button
+                type="button"
+                class="cm-icon"
+                aria-label="Tùy chọn hiển thị"
+            >
+                ☷
+            </button>
+        </div>
+
+        <div
+            class="cm-auto-save-state"
+            id="cmAutoSaveState"
+            aria-live="polite"
+        ></div>
+    </div>
+
 
     <div class="cm-layout">
         <aside class="cm-sidebar">
@@ -658,4 +709,5 @@
     'assets/admin/commissions/rule-search-hotfix.js'
 ) }}?v=1"></script>
 
+<script src="{{ asset('assets/admin/commissions/kiot-layout-v4.js') }}?v=4"></script>
 @endsection

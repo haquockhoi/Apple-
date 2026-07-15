@@ -95,7 +95,7 @@ class CommissionController extends Controller
                     )
                 )
                 ->orderBy('name')
-                ->paginate(15)
+                ->paginate(5000)
                 ->withQueryString();
         } else {
             $rows = Product::query()
@@ -113,7 +113,7 @@ class CommissionController extends Controller
                     )
                 )
                 ->orderBy('name')
-                ->paginate(15)
+                ->paginate(5000)
                 ->withQueryString();
         }
 

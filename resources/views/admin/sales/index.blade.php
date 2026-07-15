@@ -114,6 +114,13 @@
                 <input name="note" id="orderNoteInput" type="text" placeholder="Ghi chú đơn hàng">
             </div>
 
+            <input
+                type="hidden"
+                name="sale_type"
+                id="saleTypeInput"
+                value="{{ old('sale_type', 'quick') }}"
+            >
+
             <div class="pos-mode-bar">
                 <button type="button" class="active" data-sale-mode="quick">⚡ Bán nhanh</button>
                 <button type="button" data-sale-mode="normal">🕘 Bán thường</button>
@@ -182,13 +189,13 @@
 
                 <div class="ia_s_6b99de8b696f" @if($returnMode ?? false) @endif>
                     <span>Khách thanh toán</span>
-                    <input id="customerPaymentInput" name="customer_payment" type="number" min="0" step="1000" value="0">
+                    <input id="customerPaymentInput" name="customer_payment" type="number" min="0" step="1" value="0">
                 </div>
 
                 @if ($returnMode ?? false)
                 <div>
                     <span>Phí trả hàng</span>
-                    <input id="returnFeeInput" name="return_fee" type="number" min="0" step="1000" value="0" data-ia-on-input="h_ff35c6f6e62a">
+                    <input id="returnFeeInput" name="return_fee" type="number" min="0" step="1" value="0" data-ia-on-input="h_ff35c6f6e62a">
                 </div>
                 @endif
             </div>
@@ -227,6 +234,7 @@
     src="{{ asset('assets/admin/sales/manual-script-1.js') }}?v=1"
     data-config="{{ json_encode(['e0'=>$posProducts,'e1'=>$posCustomers,'e2'=>$editingOrderData,'e3'=>(bool)($returnMode ?? false)], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
 ></script>
+<script src="{{ asset('assets/admin/sales/sale-channel-fix.js') }}?v=1"></script>
 @endsection
 
 

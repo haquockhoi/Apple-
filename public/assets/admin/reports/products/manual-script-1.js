@@ -60,12 +60,143 @@ const __apple_cfg_admin_reports_products_blade_php_1 = (() => {
 
     function renderChart(data){
         const wrap=$('#prChartWrap');
-        if(!data.charts?.length){wrap.innerHTML='<div class="pr-empty">Không có dữ liệu phù hợp</div>';return}
+
+        if(!data.charts?.length){
+            wrap.innerHTML='<div class="pr-empty">Không có dữ liệu phù hợp</div>';
+            return;
+        }
+
+        const niceAxisMax=(rawValue,format)=>{
+            const value=Math.max(0,Number(rawValue||0));
+
+            if(value<=0){
+                return format==='money'?1000000:1;
+            }
+
+            if(format!=='money'){
+                return Math.max(1,Math.ceil(value));
+            }
+
+            const power=Math.pow(
+                10,
+                Math.floor(Math.log10(value))
+            );
+
+            const normalized=value/power;
+
+            if(normalized<=1){
+                return 1*power;
+            }
+
+            if(normalized<=2){
+                return 2*power;
+            }
+
+            if(normalized<=5){
+                return 5*power;
+            }
+
+            return 10*power;
+        };
+
+        const axisLabel=(value,format)=>{
+            const amount=Number(value||0);
+
+            if(format!=='money'){
+                return number(amount);
+            }
+
+            if(amount>=1000000000){
+                const scaled=amount/1000000000;
+
+                return `${Number.isInteger(scaled)
+                    ? scaled
+                    : scaled.toFixed(1)} tỷ`;
+            }
+
+            if(amount>=1000000){
+                const scaled=amount/1000000;
+
+                return `${Number.isInteger(scaled)
+                    ? scaled
+                    : scaled.toFixed(1)} tr`;
+            }
+
+            if(amount>=1000){
+                const scaled=amount/1000;
+
+                return `${Number.isInteger(scaled)
+                    ? scaled
+                    : scaled.toFixed(1)} nghìn`;
+            }
+
+            return money(amount);
+        };
+
         wrap.innerHTML=data.charts.map(chart=>{
-            const max=Math.max(...chart.values,1);
-            const rows=chart.labels.map((label,i)=>`<div class="pr-chart-row"><div class="pr-chart-name" title="${esc(label)}">${esc(label)}</div><div class="pr-chart-bar-track"><div class="pr-chart-bar" style="width:${Math.max(1,(Number(chart.values[i]||0)/max)*100)}%"></div></div><div class="pr-chart-value">${chart.format==='money'?money(chart.values[i]):number(chart.values[i])}</div></div>`).join('');
-            return `<div class="pr-chart-card"><div class="pr-chart-title">${esc(chart.title)}</div><div class="pr-chart">${rows||'<div class="pr-empty">Không có dữ liệu phù hợp</div>'}</div></div>`
-        }).join('')
+            const values=(chart.values||[])
+                .map(value=>Number(value||0));
+
+            const rawMax=Math.max(...values,0);
+            const axisMax=niceAxisMax(rawMax,chart.format);
+            const axisMaxText=axisLabel(
+                axisMax,
+                chart.format
+            );
+
+            const rows=(chart.labels||[]).map((label,index)=>{
+                const value=Number(values[index]||0);
+
+                const percent=Math.max(
+                    value>0?1:0,
+                    Math.min(100,(value/axisMax)*100)
+                );
+
+                const valueText=chart.format==='money'
+                    ? money(value)
+                    : number(value);
+
+                return `<div class="pr-kv5-row">
+                    <div
+                        class="pr-kv5-name"
+                        title="${esc(label)}"
+                    >
+                        ${esc(label)}
+                    </div>
+
+                    <div class="pr-kv5-plot">
+                        <div
+                            class="pr-kv5-bar"
+                            style="width:${percent}%"
+                        ></div>
+
+                        <span class="pr-kv5-value">
+                            ${valueText}
+                        </span>
+                    </div>
+                </div>`;
+            }).join('');
+
+            return `<section class="pr-kv5-card">
+                <div class="pr-kv5-title">
+                    ${esc(chart.title)}
+                </div>
+
+                <div class="pr-kv5-frame">
+                    <div class="pr-kv5-body">
+                        ${rows}
+                    </div>
+
+                    <span class="pr-kv5-axis pr-kv5-axis-zero">
+                        0
+                    </span>
+
+                    <span class="pr-kv5-axis pr-kv5-axis-max">
+                        ${esc(axisMaxText)}
+                    </span>
+                </div>
+            </section>`;
+        }).join('');
     }
 
     function renderReport(data){
