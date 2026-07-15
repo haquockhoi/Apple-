@@ -486,6 +486,7 @@
 
 <!-- APPLE_ORDER_DELIVERY_TIME_BEGIN -->
 <link rel="stylesheet" href="{{ asset('assets/admin/orders/index-style-3.css') }}?v=3">
+<link rel="stylesheet" href="{{ asset('assets/admin/orders/top-time-popup-size-v2.css') }}?v=2">
 
 <div
     id="orderTimeQuickTimePopup"
@@ -848,6 +849,7 @@
 
 <script src="{{ asset('assets/admin/orders/order-time-filter.js') }}?v=1"></script>
 <script src="{{ asset('assets/admin/orders/index-script-1.js') }}?v=1"></script>
+<script src="{{ asset('assets/admin/orders/top-time-popup-size-v2.js') }}?v=2"></script>
 <!-- APPLE_ORDER_DELIVERY_TIME_END -->
 
 @endsection
