@@ -3,7 +3,8 @@
 @section('title', 'Báo cáo nhà cung cấp')
 
 @section('content')
-<link rel="stylesheet" href="{{ asset('assets/admin/reports/suppliers/index-style-1.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('assets/admin/reports/suppliers/index-style-1.css') }}?v=20260716_034103">
+<link rel="stylesheet" href="{{ asset('assets/admin/reports/suppliers/kiot-view-fix-v1.css') }}?v=20260716_034103">
 
 <div class="sr-page">
     <h1 class="sr-title">Báo cáo nhà cung cấp</h1>
@@ -150,12 +151,13 @@
 </div>
 
 <script
-    src="{{ asset('assets/admin/reports/suppliers/manual-script-1.js') }}?v=1"
+    src="{{ asset('assets/admin/reports/suppliers/manual-script-1.js') }}?v=20260716_034103"
     data-config="{{ json_encode(['e0'=>route('admin.reports.suppliers.data'),'e1'=>route('admin.reports.suppliers.export')], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
 ></script>
 
 {{-- SUPPLIER_EXPORT_VISIBILITY_FIX_START --}}
-<script src="{{ asset('assets/admin/reports/suppliers/index-script-1.js') }}?v=1"></script>
+<script src="{{ asset('assets/admin/reports/suppliers/index-script-1.js') }}?v=20260716_034103"></script>
 {{-- SUPPLIER_EXPORT_VISIBILITY_FIX_END --}}
 
+<script src="{{ asset('assets/admin/reports/suppliers/kiot-view-fix-v1.js') }}?v=20260716_034103"></script>
 @endsection

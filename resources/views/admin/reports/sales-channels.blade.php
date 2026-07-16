@@ -4,6 +4,7 @@
 
 @section('content')
 <link rel="stylesheet" href="{{ asset('assets/admin/reports/sales-channels/index-style-1.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('assets/admin/reports/sales-channels/sales-channel-kiot-view-fix-v1.css') }}?v=20260716_040034">
 
 <div class="sc-page">
     <h1 class="sc-title">Báo cáo kênh bán hàng</h1>
@@ -219,4 +220,5 @@
     src="{{ asset('assets/admin/reports/sales-channels/manual-script-1.js') }}?v=1"
     data-config="{{ json_encode(['e0'=>route('admin.reports.sales-channels.data'),'e1'=>route('admin.reports.sales-channels.export')], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
 ></script>
+<script src="{{ asset('assets/admin/reports/sales-channels/sales-channel-kiot-view-fix-v1.js') }}?v=20260716_040034"></script>
 @endsection

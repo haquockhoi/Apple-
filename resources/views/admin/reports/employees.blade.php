@@ -3,7 +3,8 @@
 @section('title', 'Báo cáo nhân viên')
 
 @section('content')
-<link rel="stylesheet" href="{{ asset('assets/admin/reports/employees/index-style-1.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('assets/admin/reports/employees/index-style-1.css') }}?v=20260716_035636">
+<link rel="stylesheet" href="{{ asset('assets/admin/reports/employees/kiot-view-fix-v2.css') }}?v=20260716_035636">
 
 <div class="er-page">
     <h1 class="er-title">Báo cáo nhân viên</h1>
@@ -46,7 +47,8 @@
 </div><div class="er-cal-footer"><button class="er-tool ia_s_27c308cd0cdc" id="erTodayBtn">Hôm nay</button><div><button class="er-secondary" id="erCancelRange">Bỏ qua</button><button class="er-primary" id="erApplyRange">Tạo báo cáo</button></div></div></div>
 
 <script
-    src="{{ asset('assets/admin/reports/employees/manual-script-1.js') }}?v=1"
+    src="{{ asset('assets/admin/reports/employees/manual-script-1.js') }}?v=20260716_035636"
     data-config="{{ json_encode(['e0'=>route('admin.reports.employees.data'),'e1'=>route('admin.reports.employees.export')], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
 ></script>
+<script src="{{ asset('assets/admin/reports/employees/kiot-view-fix-v2.js') }}?v=20260716_035636"></script>
 @endsection
