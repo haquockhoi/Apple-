@@ -11,6 +11,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class SalesChannelReportController extends Controller
 {
+    // APPLE_SALES_CHANNEL_MAPPING_V1
     public function index()
     {
         return view('admin.reports.sales-channels');
@@ -470,9 +471,27 @@ class SalesChannelReportController extends Controller
         ];
     }
 
+    /**
+     * Các giá trị sale_type được xem là nhóm Bán trực tiếp.
+     *
+     * Dữ liệu cũ của hệ thống đang tồn tại cả mã tiếng Anh lẫn tên tiếng Việt,
+     * nên cần nhận diện đầy đủ để báo cáo và bộ lọc cho kết quả thống nhất.
+     */
+    private function directSaleTypes(): array
+    {
+        return [
+            'direct',
+            'offline',
+            'direct_sale',
+            'Bán trực tiếp',
+            'Bán nhanh',
+            'Bán thường',
+        ];
+    }
+
     private function channelKey(?string $saleType): string
     {
-        return in_array((string) $saleType, ['direct', 'offline', 'direct_sale'], true)
+        return in_array(trim((string) $saleType), $this->directSaleTypes(), true)
             ? 'direct'
             : 'other';
     }
@@ -547,14 +566,16 @@ class SalesChannelReportController extends Controller
 
     private function applyChannelFilter($query, string $channel, string $alias): void
     {
+        $directSaleTypes = $this->directSaleTypes();
+
         if ($channel === 'direct') {
-            $query->whereIn($alias . '.sale_type', ['direct', 'offline', 'direct_sale']);
+            $query->whereIn($alias . '.sale_type', $directSaleTypes);
         }
 
         if ($channel === 'other') {
-            $query->where(function ($q) use ($alias) {
+            $query->where(function ($q) use ($alias, $directSaleTypes) {
                 $q->whereNull($alias . '.sale_type')
-                    ->orWhereNotIn($alias . '.sale_type', ['direct', 'offline', 'direct_sale']);
+                    ->orWhereNotIn($alias . '.sale_type', $directSaleTypes);
             });
         }
     }
