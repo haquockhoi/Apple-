@@ -674,3 +674,521 @@ body:has(.lv-page) main.kiot-admin-main {
         max-height: calc(100vh - 280px);
     }
 }
+
+
+/* APPLE_SCHEDULE_MODAL_KIOT_REAL_PAGE_V1 */
+.lv-shift-mode-tools {
+    margin-bottom: 12px;
+}
+
+.lv-modal-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: #172033;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.lv-add-shift-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 50%;
+    background: #eef2f6;
+    color: #4f5f73;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.lv-add-shift-button:hover {
+    background: #e1efff;
+    color: var(--app-primary, #1473e6);
+}
+
+.lv-create-shift-panel {
+    margin-bottom: 12px;
+    padding: 12px;
+    border: 1px solid #dce4ed;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.lv-create-shift-grid {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) 120px 120px;
+    gap: 10px;
+}
+
+.lv-create-shift-grid label > span {
+    display: block;
+    margin-bottom: 5px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.lv-create-shift-grid input {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.lv-create-shift-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.lv-mini-button {
+    height: 34px;
+    padding: 0 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
+    color: #475569;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.lv-mini-button.primary {
+    border-color: var(--app-primary, #1473e6);
+    background: var(--app-primary, #1473e6);
+    color: #fff;
+}
+
+.lv-employee-schedule-options {
+    margin-top: 14px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.lv-option-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 14px 0;
+    border-bottom: 1px solid #edf1f5;
+}
+
+.lv-option-row strong,
+.lv-option-row small {
+    display: block;
+}
+
+.lv-option-row strong {
+    color: #172033;
+    font-size: 14px;
+}
+
+.lv-option-row small {
+    margin-top: 4px;
+    color: #8492a6;
+    font-size: 12px;
+}
+
+.lv-toggle {
+    position: relative;
+    flex: 0 0 auto;
+    width: 42px;
+    height: 24px;
+}
+
+.lv-toggle input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.lv-toggle span {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: #aab5c2;
+    cursor: pointer;
+    transition: .18s ease;
+}
+
+.lv-toggle span::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .25);
+    transition: .18s ease;
+}
+
+.lv-toggle input:checked + span {
+    background: var(--app-primary, #1473e6);
+}
+
+.lv-toggle input:checked + span::after {
+    transform: translateX(18px);
+}
+
+.lv-similar-employees-panel {
+    padding-top: 12px;
+}
+
+.lv-similar-employee-list {
+    max-height: 180px;
+    margin-top: 10px;
+    overflow-y: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+}
+
+.lv-similar-employee-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-bottom: 1px solid #edf1f5;
+    cursor: pointer;
+}
+
+.lv-similar-employee-item:last-child {
+    border-bottom: 0;
+}
+
+.lv-similar-employee-item:hover {
+    background: #f7fbff;
+}
+
+.lv-similar-employee-item input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--app-primary, #1473e6);
+}
+
+.lv-similar-employee-item b,
+.lv-similar-employee-item small {
+    display: block;
+}
+
+.lv-similar-employee-item b {
+    color: #27364a;
+    font-size: 13px;
+}
+
+.lv-similar-employee-item small {
+    margin-top: 2px;
+    color: #8a98aa;
+    font-size: 11px;
+}
+
+.lv-similar-empty {
+    padding: 14px;
+    color: #8492a6;
+    text-align: center;
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+    .lv-create-shift-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .lv-create-shift-grid label:first-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* APPLE_SCHEDULE_CENTERED_SCROLL_V5_START */
+
+/*
+ * Giữ vị trí công cụ hiện tại.
+ * Chỉ khôi phục cách co giãn của port 8000:
+ * - màn hình rộng thì căn giữa;
+ * - màn hình hẹp hoặc zoom lớn thì cuộn ngang.
+ */
+body:has(.lv-page) main.kiot-admin-main {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+    padding: 18px 7.5% 30px !important;
+}
+
+.lv-page {
+    display: grid !important;
+    grid-template-columns: 250px minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    column-gap: 12px !important;
+    row-gap: 10px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+}
+
+.lv-page-head {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    align-self: center !important;
+    margin: 0 !important;
+}
+
+.lv-page-head h1 {
+    margin: 0 !important;
+    font-size: 20px !important;
+    line-height: 38px !important;
+}
+
+.lv-page-head p {
+    display: none !important;
+}
+
+.lv-card {
+    display: contents !important;
+}
+
+.lv-toolbar {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.lv-search {
+    flex: 0 0 220px !important;
+    width: 220px !important;
+}
+
+.lv-week-nav {
+    flex: 0 0 auto !important;
+}
+
+.lv-toolbar-space {
+    display: block !important;
+    flex: 1 1 auto !important;
+    min-width: 8px !important;
+}
+
+.lv-view-select {
+    flex: 0 0 182px !important;
+    width: 182px !important;
+    min-width: 182px !important;
+}
+
+.lv-action-btn {
+    flex: 1 !important;
+    display: 0 0 auto !important;
+    white-space: nowrap !important;
+}
+
+/*
+ * Bảng có chiều rộng tối thiểu 1240px.
+ * Khi vùng hiển thị nhỏ hơn, thanh cuộn ngang tự xuất hiện.
+ */
+.lv-grid-wrap {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 390px !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: auto !important;
+    border: 1px solid #e0e6ed !important;
+    border-radius: 7px !important;
+    background: #fff !important;
+}
+
+.lv-grid {
+    width: 100% !important;
+    min-width: 1240px !important;
+    table-layout: fixed !important;
+}
+
+/* Khôi phục sticky để cuộn ngang vẫn dễ xem. */
+.lv-grid thead th {
+    position: sticky !important;
+    top: 0 !important;
+}
+
+.lv-row-label {
+    position: sticky !important;
+    left: 0 !important;
+    width: 165px !important;
+    min-width: 165px !important;
+    box-shadow: 1px 0 0 #e7ecf2 !important;
+}
+
+.lv-salary-col {
+    position: sticky !important;
+    right: 0 !important;
+    width: 145px !important;
+    min-width: 145px !important;
+    box-shadow: -1px 0 0 #e7ecf2 !important;
+}
+
+@media (max-width: 1250px) {
+    body:has(.lv-page) main.kiot-admin-main {
+        padding-right: 16px !important;
+        padding-left: 16px !important;
+    }
+
+    .lv-page {
+        grid-template-columns: 210px minmax(0, 1fr) !important;
+    }
+
+    .lv-search {
+        flex-basis: 205px !important;
+        width: 205px !important;
+    }
+
+    .lv-week-label {
+        min-width: 132px !important;
+    }
+
+    .lv-view-select {
+        flex-basis: 168px !important;
+        width: 168px !important;
+        min-width: 168px !important;
+    }
+
+    .lv-action-btn {
+        padding-right: 10px !important;
+        padding-left: 10px !important;
+    }
+}
+
+@media (max-width: 1000px) {
+    .lv-page {
+        display: block !important;
+    }
+
+    .lv-page-head {
+        margin-bottom: 10px !important;
+    }
+
+    .lv-page-head h1 {
+        line-height: 1.3 !important;
+    }
+
+    .lv-card {
+        display: block !important;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    .lv-toolbar {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        margin-bottom: 10px !important;
+    }
+
+    .lv-search {
+        flex: 1 1 260px !important;
+        width: auto !important;
+    }
+
+    .lv-toolbar-space {
+        display: none !important;
+    }
+
+    .lv-view-select {
+        margin-left: auto !important;
+    }
+
+    .lv-grid-wrap {
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+    }
+
+    .lv-grid {
+        min-width: 1240px !important;
+    }
+}
+
+@media (max-width: 700px) {
+    body:has(.lv-page) main.kiot-admin-main {
+        padding: 12px     }
+
+    .lv-search {
+       8px 24px !important;
+    }
+
+    .lv-search,
+    .lv-week-nav {
+        width: 100% !important;
+        flex-basis: 100% !important;
+    }
+
+    .lv-view-select {
+        flex: 1 1 180px !important;
+        width: auto !important;
+        margin-left: 0 !important;
+    }
+}
+
+/* APPLE_SCHEDULE_CENTERED_SCROLL_V5_END */
+
+/* APPLE_SCHEDULE_SALARY_SCROLL_V6_START */
+
+/*
+ * Giữ đủ 7 ngày.
+ * Cột lương nằm cuối bảng, không ghim đè lên Chủ nhật.
+ * Zoom lớn thì kéo thanh ngang để xem cột lương.
+ */
+.lv-grid-wrap {
+    overflow-x: auto !important;
+}
+
+.lv-grid {
+    width: 100% !important;
+    min-width: 1240px !important;
+    table-layout: fixed !important;
+}
+
+.lv-grid .lv-day-th,
+.lv-grid .lv-cell {
+    width: 132px !important;
+    min-width: 132px !important;
+    max-width: 132px !important;
+    box-sizing: border-box !important;
+}
+
+.lv-grid .lv-salary-col {
+    right: auto !important;
+    width: 145px !important;
+    min-width: 145px !important;
+    max-width: 145px !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+}
+
+/* Ô lương trong thân bảng đi theo bảng, không nổi bên phải. */
+.lv-grid tbody .lv-salary-col {
+    position: static !important;
+    z-index: auto !important;
+}
+
+/* Tiêu đề vẫn bám trên khi cuộn dọc, nhưng không bám bên phải. */
+.lv-grid thead .lv-salary-col {
+    position: sticky !important;
+    top: 0 !important;
+    right: auto !important;
+    z-index: 20 !important;
+}
+
+/* APPLE_SCHEDULE_SALARY_SCROLL_V6_END */

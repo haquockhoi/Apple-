@@ -1,0 +1,120 @@
+/* APPLE_TIMESHEET_RESPONSIVE_V1 */
+
+body:has(.ts-page) main.kiot-admin-main,
+main.kiot-admin-main:has(.ts-page),
+body.ts-responsive-ready main.kiot-admin-main,
+main.kiot-admin-main.ts-responsive-main {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding-left: clamp(16px, 7vw, 132px) !important;
+    padding-right: clamp(16px, 7vw, 132px) !important;
+    box-sizing: border-box !important;
+}
+
+.ts-page,
+.ts-head,
+.ts-toolbar,
+.ts-table-wrap {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.ts-page {
+    margin: 0 auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.ts-toolbar {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+}
+
+.ts-search {
+    width: clamp(220px, 18vw, 320px) !important;
+    min-width: 210px !important;
+    max-width: 100% !important;
+    flex: 0 1 auto !important;
+}
+
+.ts-spacer {
+    flex: 1 1 28px !important;
+    min-width: 12px !important;
+}
+
+.ts-select-wrap,
+.ts-week-nav {
+    flex: 0 0 auto;
+    min-width: 0;
+}
+
+.ts-table-wrap {
+    overflow: auto !important;
+    min-height: clamp(420px, calc(100vh - 260px), 680px) !important;
+}
+
+.ts-table {
+    width: 100% !important;
+    min-width: 920px !important;
+}
+
+@media (max-width: 1280px) {
+    body:has(.ts-page) main.kiot-admin-main,
+    main.kiot-admin-main:has(.ts-page),
+    body.ts-responsive-ready main.kiot-admin-main,
+    main.kiot-admin-main.ts-responsive-main {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    .ts-search {
+        flex: 1 1 260px !important;
+        width: auto !important;
+        max-width: none !important;
+    }
+
+    .ts-spacer {
+        flex-basis: 100% !important;
+        min-width: 100% !important;
+        width: 100% !important;
+        height: 0 !important;
+    }
+}
+
+@media (max-width: 900px) {
+    body:has(.ts-page) main.kiot-admin-main,
+    main.kiot-admin-main:has(.ts-page),
+    body.ts-responsive-ready main.kiot-admin-main,
+    main.kiot-admin-main.ts-responsive-main {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    .ts-search {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .ts-table-wrap {
+        min-height: calc(100vh - 300px) !important;
+    }
+}
+
+@media (max-width: 620px) {
+    .ts-toolbar > .ts-select-wrap,
+    .ts-toolbar > .ts-week-nav {
+        flex: 1 1 auto !important;
+    }
+
+    .ts-calendar {
+        left: 0 !important;
+        width: min(330px, calc(100vw - 28px)) !important;
+    }
+}

@@ -909,3 +909,277 @@ main.kiot-admin-main:has(.cm-page) {
         grid-template-columns: 210px minmax(0, 1fr);
     }
 }
+
+
+/* APPLE_COMMISSION_NO_INNER_SCROLL_V6_START */
+
+/* Thanh đầu chỉ còn tiêu đề và nhóm nút bên phải. */
+.cm-kiot-toolbar {
+    grid-template-columns: 220px minmax(0, 1fr) !important;
+    column-gap: 12px !important;
+}
+
+.cm-top-search {
+    display: none !important;
+}
+
+.cm-kiot-actions {
+    grid-column: 2 !important;
+    justify-self: end !important;
+}
+
+.cm-auto-save-state {
+    grid-column: 2 !important;
+}
+
+/*
+ * Bỏ thanh cuộn dọc riêng bên trong bảng.
+ * Nội dung dài sẽ dùng thanh cuộn của toàn trang như Kiot.
+ */
+.cm-table-card {
+    min-height: 610px !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+}
+
+/* Không cần ghim tiêu đề trong khung cuộn dọc. */
+.cm-table thead {
+    position: static !important;
+}
+
+/* Giữ cột phần trăm hoa hồng gọn và cách mép phải. */
+.cm-table th:last-child,
+.cm-table td:last-child {
+    width: 112px !important;
+    min-width: 112px !important;
+    padding-right: 14px !important;
+    box-sizing: border-box !important;
+}
+
+.cm-percent {
+    width: 92px !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Màn hình hẹp mới xuất hiện thanh cuộn ngang. */
+@media (max-width: 1100px) {
+    .cm-kiot-toolbar {
+        grid-template-columns: 1fr auto !important;
+    }
+
+    .cm-kiot-actions {
+        grid-column: 2 !important;
+    }
+
+    .cm-auto-save-state {
+        grid-column: 1 / -1 !important;
+    }
+
+    .cm-table {
+        min-width: 1080px !important;
+    }
+}
+
+/* APPLE_COMMISSION_NO_INNER_SCROLL_V6_END */
+
+/* APPLE_COMMISSION_HIDE_PERCENT_COLUMN_V7 */
+
+/* Ẩn hoàn toàn cột % hoa hồng giống giao diện KiotViet. */
+.cm-table th:last-child,
+.cm-table td:last-child {
+    display: none !important;
+}
+
+/* Các cột còn lại tự giãn hết chiều rộng bảng. */
+.cm-table {
+    width: 100% !important;
+}
+
+.cm-table th:nth-last-child(2),
+.cm-table td:nth-last-child(2) {
+    padding-right: 18px !important;
+}
+
+/* APPLE_COMMISSION_SIDEBAR_SCROLL_V8_START */
+
+/*
+ * Cột lọc bên trái đứng độc lập.
+ * Header cao khoảng 106px; chừa thêm khoảng cách 10px.
+ */
+.cm-layout {
+    align-items: start !important;
+}
+
+.cm-sidebar {
+    position: sticky !important;
+    top: 116px !important;
+
+    width: 100% !important;
+    min-height: 0 !important;
+    max-height: calc(100vh - 128px) !important;
+
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+
+    overscroll-behavior: contain !important;
+    scrollbar-gutter: stable !important;
+    align-self: start !important;
+}
+
+/*
+ * Không tạo thanh cuộn thứ hai trong cây nhóm hàng.
+ * Cây nhóm cuộn chung với toàn bộ sidebar.
+ */
+.cm-category-tree {
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+/* Danh sách bảng hoa hồng cũng cuộn chung với sidebar. */
+.cm-rule-list {
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+/* Thanh cuộn gọn giống Kiot. */
+.cm-sidebar::-webkit-scrollbar {
+    width: 7px !important;
+}
+
+.cm-sidebar::-webkit-scrollbar-track {
+    background: transparent !important;
+}
+
+.cm-sidebar::-webkit-scrollbar-thumb {
+    border: 2px solid transparent !important;
+    border-radius: 999px !important;
+    background: #9aa7b5 !important;
+    background-clip: padding-box !important;
+}
+
+.cm-sidebar::-webkit-scrollbar-thumb:hover {
+    background: #748396 !important;
+    background-clip: padding-box !important;
+}
+
+/*
+ * Màn hình nhỏ chuyển thành một cột:
+ * sidebar trở lại luồng bình thường, không sticky.
+ */
+@media (max-width: 760px) {
+    .cm-sidebar {
+        position: static !important;
+        top: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        scrollbar-gutter: auto !important;
+    }
+}
+
+/* APPLE_COMMISSION_SIDEBAR_SCROLL_V8_END */
+
+/* APPLE_COMMISSION_ACTION_ICONS_V9_START */
+
+.cm-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    white-space: nowrap !important;
+}
+
+.cm-action-icon {
+    width: 18px !important;
+    height: 18px !important;
+    flex: 0 0 18px !important;
+
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 2 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+}
+
+.cm-btn span {
+    line-height: 1 !important;
+}
+
+/* APPLE_COMMISSION_ACTION_ICONS_V9_END */
+
+/* APPLE_COMMISSION_SIDEBAR_RULE_SEARCH_V10_START */
+
+.cm-layout {
+    align-items: start !important;
+}
+
+.cm-sidebar {
+    position: sticky !important;
+    top: 116px !important;
+
+    min-height: 0 !important;
+    height: auto !important;
+
+    max-height: var(
+        --cm-sidebar-live-height,
+        calc(100vh - 130px)
+    ) !important;
+
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+
+    overscroll-behavior: contain !important;
+    scrollbar-gutter: stable !important;
+    touch-action: pan-y !important;
+    align-self: start !important;
+}
+
+/*
+ * Chỉ sử dụng một thanh cuộn cho cả cột trái.
+ * Không để danh sách bảng và cây nhóm tự cuộn riêng.
+ */
+.cm-sidebar .cm-rule-list,
+.cm-sidebar .cm-category-tree {
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+.cm-rule-search-empty-v10 {
+    padding: 8px 9px !important;
+    color: #64748b !important;
+    font-size: 13px !important;
+}
+
+.cm-sidebar::-webkit-scrollbar {
+    width: 7px !important;
+}
+
+.cm-sidebar::-webkit-scrollbar-track {
+    background: transparent !important;
+}
+
+.cm-sidebar::-webkit-scrollbar-thumb {
+    border: 2px solid transparent !important;
+    border-radius: 999px !important;
+    background: #8f9cac !important;
+    background-clip: padding-box !important;
+}
+
+.cm-sidebar::-webkit-scrollbar-thumb:hover {
+    background: #64748b !important;
+    background-clip: padding-box !important;
+}
+
+@media (max-width: 760px) {
+    .cm-sidebar {
+        position: static !important;
+        top: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        scrollbar-gutter: auto !important;
+    }
+}
+
+/* APPLE_COMMISSION_SIDEBAR_RULE_SEARCH_V10_END */

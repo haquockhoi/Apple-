@@ -17,6 +17,8 @@ class CommissionController extends Controller
         $viewMode = $request->input('view', 'product');
         $ruleId = $request->input('rule_id');
         $q = trim((string) $request->input('q', ''));
+        $codeQ = trim((string) $request->input('code_q', ''));
+        $nameQ = trim((string) $request->input('name_q', ''));
         $categoryId = $request->input('category_id');
         $department = trim((string) $request->input('department', ''));
 
@@ -99,12 +101,22 @@ class CommissionController extends Controller
                 ->withQueryString();
         } else {
             $rows = Product::query()
-                ->when($q, function ($query) use ($q) {
-                    $query->where(function ($sub) use ($q) {
-                        $sub->where('name', 'like', "%{$q}%")
-                            ->orWhere('code', 'like', "%{$q}%");
-                    });
-                })
+                ->when(
+                    $codeQ,
+                    fn ($query) => $query->where(
+                        'code',
+                        'like',
+                        "%{$codeQ}%"
+                    )
+                )
+                ->when(
+                    $nameQ,
+                    fn ($query) => $query->where(
+                        'name',
+                        'like',
+                        "%{$nameQ}%"
+                    )
+                )
                 ->when(
                     $categoryId,
                     fn ($query) => $query->whereIn(
@@ -138,6 +150,8 @@ class CommissionController extends Controller
             'rows',
             'commissionMap',
             'q',
+            'codeQ',
+            'nameQ',
             'categoryId'
         ));
     }

@@ -390,6 +390,32 @@
             <button type="button" class="emp-modal-x" data-ia-on-click="h_93c2e806465a">&times;</button>
         </div>
         <div class="emp-modal-body">
+
+            {{-- APPLE_SCHEDULE_MULTI_SHIFT_NO_OVERLAP_V1 --}}
+            <div class="emp-sched-add-label emp-sched-shift-label">Chọn ca làm việc</div>
+            <div id="empSchedShiftList" class="emp-sched-shift-picks">
+                @forelse($shifts as $shift)
+                    <label class="emp-sched-shift-pick">
+                        <input
+                            type="checkbox"
+                            class="emp-sched-shift-cb"
+                            value="{{ $shift->id }}"
+                        >
+                        <span class="emp-sched-shift-pick-info">
+                            <strong>{{ $shift->name }}</strong>
+                            <small>
+                                {{ substr($shift->start_time, 0, 5) }}
+                                -
+                                {{ substr($shift->end_time, 0, 5) }}
+                            </small>
+                        </span>
+                    </label>
+                @empty
+                    <div class="emp-sched-shift-empty">Chưa có ca làm việc.</div>
+                @endforelse
+            </div>
+            <div id="empSchedShiftStatus" class="emp-sched-shift-status">Chưa chọn ca nào</div>
+
             <div class="emp-sched-add-label">Chọn nhân viên</div>
             <div class="emp-sched-search"><input type="text" placeholder="Tìm kiếm nhân viên" data-ia-on-input="h_29cec185abcf"></div>
             <div id="empSchedEmpList" class="emp-sched-emplist">

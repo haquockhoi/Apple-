@@ -1,3 +1,4 @@
+// APPLE_SCHEDULE_MODAL_KIOT_REAL_PAGE_V1
 // Tách thủ công từ resources/views/admin/employee-setup/schedule.blade.php - script 1
 const __apple_cfg_admin_employee_setup_schedule_blade_php_1 = (() => {
     try {
@@ -13,6 +14,7 @@ const __apple_cfg_admin_employee_setup_schedule_blade_php_1 = (() => {
     const DATA_URL = "" + __apple_cfg_admin_employee_setup_schedule_blade_php_1.e1 + "";
     const STORE_URL = "" + __apple_cfg_admin_employee_setup_schedule_blade_php_1.e2 + "";
     const DESTROY_BASE = "" + __apple_cfg_admin_employee_setup_schedule_blade_php_1.e3 + "";
+    const CREATE_SHIFT_URL = "" + __apple_cfg_admin_employee_setup_schedule_blade_php_1.e4 + "";
 
     const DOW_SHORT = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 
@@ -22,6 +24,7 @@ const __apple_cfg_admin_employee_setup_schedule_blade_php_1 = (() => {
     let searchTerm = '';
     let data = null;
     let modalCtx = null;
+    let similarEmployeeIds = new Set();
 
     const modal = document.getElementById('lvModal');
 
@@ -42,6 +45,15 @@ const __apple_cfg_admin_employee_setup_schedule_blade_php_1 = (() => {
         opts.headers = Object.assign({ 'Accept': 'application/json' }, opts.headers || {});
         if (opts.method && opts.method !== 'GET') opts.headers['X-CSRF-TOKEN'] = CSRF;
         return fetch(url, opts).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); });
+    }
+
+    function lvApiMessage(data, fallback) {
+        if (data && data.errors) {
+            const firstKey = Object.keys(data.errors)[0];
+            const firstValue = firstKey ? data.errors[firstKey] : null;
+            if (Array.isArray(firstValue) && firstValue[0]) return firstValue[0];
+        }
+        return (data && data.message) || fallback;
     }
 
     function lvLoad() {
@@ -218,6 +230,122 @@ const __apple_cfg_admin_employee_setup_schedule_blade_php_1 = (() => {
         return d ? d.label + ' ' + fmtShort(new Date(date + 'T00:00:00')) : date;
     }
 
+
+    function lvTimeToMinutes(value) {
+        const parts = String(value || '').split(':');
+        return (Number(parts[0]) || 0) * 60 + (Number(parts[1]) || 0);
+    }
+
+    function lvShiftRange(shift) {
+        const start = lvTimeToMinutes(shift.start);
+        let end = lvTimeToMinutes(shift.end);
+        if (end <= start) end += 24 * 60;
+        return { start: start, end: end };
+    }
+
+    function lvRangesOverlap(a, b) {
+        return a.start < b.end && a.end > b.start;
+    }
+
+    function lvSelectedShiftObjects() {
+        if (!modalCtx || modalCtx.type !== 'employee') return [];
+        return data.shifts.filter(function (shift) { return modalCtx.selected.has(shift.id); });
+    }
+
+    function lvSelectedShiftsOverlapMessage(shifts) {
+        for (let i = 0; i < shifts.length; i += 1) {
+            for (let k = i + 1; k < shifts.length; k += 1) {
+                if (lvRangesOverlap(lvShiftRange(shifts[i]), lvShiftRange(shifts[k]))) {
+                    return 'Ca “' + shifts[i].name + '” bị trùng giờ với ca “' + shifts[k].name + '”.';
+                }
+            }
+        }
+        return '';
+    }
+
+    function lvExistingShiftIds(employeeId, date) {
+        const ids = [];
+        data.shifts.forEach(function (shift) {
+            const list = data.cells[shift.id + '_' + date] || [];
+            if (list.some(function (item) { return Number(item.employee_id) === Number(employeeId); })) {
+                ids.push(shift.id);
+            }
+        });
+        return ids;
+    }
+
+    function lvEmployeeConflictMessage(employeeId, desiredShiftIds, preserveExisting) {
+        const employee = data.employees.find(function (item) { return Number(item.id) === Number(employeeId); });
+        const desired = data.shifts.filter(function (shift) { return desiredShiftIds.has(shift.id); });
+        const pairMessage = lvSelectedShiftsOverlapMessage(desired);
+        if (pairMessage) return (employee ? employee.name + ': ' : '') + pairMessage;
+
+        if (!preserveExisting) return '';
+
+        const existingIds = new Set(lvExistingShiftIds(employeeId, modalCtx.date));
+        const existingUnchanged = data.shifts.filter(function (shift) {
+            return existingIds.has(shift.id) && !desiredShiftIds.has(shift.id);
+        });
+
+        for (let i = 0; i < desired.length; i += 1) {
+            for (let k = 0; k < existingUnchanged.length; k += 1) {
+                if (lvRangesOverlap(lvShiftRange(desired[i]), lvShiftRange(existingUnchanged[k]))) {
+                    return (employee ? employee.name + ': ' : '')
+                        + 'ca “' + desired[i].name + '” bị trùng giờ với ca đang có “'
+                        + existingUnchanged[k].name + '”.';
+                }
+            }
+        }
+        return '';
+    }
+
+    function lvWeekdayIso(dateString) {
+        const d = new Date(dateString + 'T00:00:00');
+        return d.getDay() === 0 ? 7 : d.getDay();
+    }
+
+    function lvResetModalOptions(type) {
+        const shiftTools = document.getElementById('lvShiftModeTools');
+        const options = document.getElementById('lvEmployeeScheduleOptions');
+        const search = document.getElementById('lvModalSearch');
+        const createPanel = document.getElementById('lvCreateShiftPanel');
+        const repeat = document.getElementById('lvRepeatWeekly');
+        const similar = document.getElementById('lvSimilarEmployeesToggle');
+        const similarPanel = document.getElementById('lvSimilarEmployeesPanel');
+
+        if (shiftTools) shiftTools.hidden = type !== 'employee';
+        if (options) options.hidden = type !== 'employee';
+        if (search) search.placeholder = type === 'employee'
+            ? 'Tìm theo tên ca làm việc...'
+            : 'Tìm theo tên hoặc mã nhân viên...';
+        if (createPanel) createPanel.hidden = true;
+        if (repeat) repeat.checked = false;
+        if (similar) similar.checked = false;
+        if (similarPanel) similarPanel.hidden = true;
+        similarEmployeeIds = new Set();
+        const similarSearch = document.getElementById('lvSimilarEmployeeSearch');
+        if (similarSearch) similarSearch.value = '';
+    }
+
+    function lvRenderSimilarEmployees() {
+        const box = document.getElementById('lvSimilarEmployeeList');
+        if (!box || !modalCtx || modalCtx.type !== 'employee') return;
+        const term = (document.getElementById('lvSimilarEmployeeSearch')?.value || '').trim().toLowerCase();
+        const employees = data.employees.filter(function (employee) {
+            if (Number(employee.id) === Number(modalCtx.employeeId)) return false;
+            return !term
+                || employee.name.toLowerCase().includes(term)
+                || String(employee.code || '').toLowerCase().includes(term);
+        });
+        box.innerHTML = employees.length ? employees.map(function (employee) {
+            const checked = similarEmployeeIds.has(employee.id) ? 'checked' : '';
+            return '<label class="lv-similar-employee-item">'
+                + '<input type="checkbox" data-employee-id="' + employee.id + '" ' + checked + '>'
+                + '<span><b>' + esc(employee.name) + '</b><small>' + esc(employee.code || '') + '</small></span>'
+                + '</label>';
+        }).join('') : '<div class="lv-similar-empty">Không tìm thấy nhân viên khác</div>';
+    }
+
     window.lvOpenShiftModal = function (shiftId, date) {
         const shift = data.shifts.find(function (s) { return s.id === shiftId; });
         const list = data.cells[shiftId + '_' + date] || [];
@@ -225,6 +353,7 @@ const __apple_cfg_admin_employee_setup_schedule_blade_php_1 = (() => {
         document.getElementById('lvModalTitle').textContent = 'Gán nhân viên';
         document.getElementById('lvModalSubtitle').textContent = (shift ? shift.name : '') + ' · ' + lvDateLabel(date);
         document.getElementById('lvModalSearch').value = '';
+        lvResetModalOptions('shift');
         lvModalRenderList();
         modal.classList.add('open'); document.body.style.overflow = 'hidden';
     };
@@ -237,9 +366,10 @@ const __apple_cfg_admin_employee_setup_schedule_blade_php_1 = (() => {
             if (list.some(function (it) { return it.employee_id === employeeId; })) selected.add(s.id);
         });
         modalCtx = { type: 'employee', employeeId: employeeId, date: date, selected: selected };
-        document.getElementById('lvModalTitle').textContent = 'Gán ca làm việc';
+        document.getElementById('lvModalTitle').textContent = 'Thêm lịch làm việc';
         document.getElementById('lvModalSubtitle').textContent = (emp ? emp.name : '') + ' · ' + lvDateLabel(date);
         document.getElementById('lvModalSearch').value = '';
+        lvResetModalOptions('employee');
         lvModalRenderList();
         modal.classList.add('open'); document.body.style.overflow = 'hidden';
     };
@@ -264,8 +394,84 @@ const __apple_cfg_admin_employee_setup_schedule_blade_php_1 = (() => {
     };
 
     window.lvModalToggle = function (id) {
-        if (modalCtx.selected.has(id)) modalCtx.selected.delete(id); else modalCtx.selected.add(id);
+        if (modalCtx.selected.has(id)) {
+            modalCtx.selected.delete(id);
+        } else {
+            modalCtx.selected.add(id);
+            if (modalCtx.type === 'employee') {
+                const message = lvSelectedShiftsOverlapMessage(lvSelectedShiftObjects());
+                if (message) {
+                    modalCtx.selected.delete(id);
+                    if (typeof appToast === 'function') appToast(message, false);
+                }
+            }
+        }
         lvModalRenderList();
+    };
+
+    window.lvToggleCreateShift = function () {
+        const panel = document.getElementById('lvCreateShiftPanel');
+        if (panel) panel.hidden = !panel.hidden;
+    };
+
+    window.lvCreateShiftCancel = function () {
+        const panel = document.getElementById('lvCreateShiftPanel');
+        if (panel) panel.hidden = true;
+    };
+
+    window.lvCreateShiftSave = function () {
+        const name = (document.getElementById('lvNewShiftName')?.value || '').trim();
+        const start = document.getElementById('lvNewShiftStart')?.value || '';
+        const end = document.getElementById('lvNewShiftEnd')?.value || '';
+        const button = document.getElementById('lvCreateShiftSave');
+
+        if (!name || !start || !end) {
+            if (typeof appToast === 'function') appToast('Nhập đủ tên ca, giờ vào và giờ ra', false);
+            return;
+        }
+        if (start === end) {
+            if (typeof appToast === 'function') appToast('Giờ vào và giờ ra không được giống nhau', false);
+            return;
+        }
+
+        if (button) button.disabled = true;
+        fetchJSON(CREATE_SHIFT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: name, start_time: start, end_time: end })
+        }).then(function (result) {
+            if (!result.ok || !result.d.ok) {
+                throw new Error(lvApiMessage(result.d, 'Không tạo được ca làm việc'));
+            }
+            return fetchJSON(DATA_URL + '?week_start=' + iso(weekStart));
+        }).then(function (result) {
+            if (!result.ok) throw new Error('Đã tạo ca nhưng chưa tải lại được danh sách');
+            data = result.d;
+            const created = data.shifts.slice().reverse().find(function (shift) {
+                return shift.name === name && shift.start === start && shift.end === end;
+            });
+            if (created && modalCtx && modalCtx.type === 'employee') modalCtx.selected.add(created.id);
+            document.getElementById('lvNewShiftName').value = '';
+            document.getElementById('lvCreateShiftPanel').hidden = true;
+            lvModalRenderList();
+            if (typeof appToast === 'function') appToast('Đã thêm ca làm việc', true);
+        }).catch(function (error) {
+            if (typeof appToast === 'function') appToast(error.message || 'Không tạo được ca làm việc', false);
+        }).finally(function () {
+            if (button) button.disabled = false;
+        });
+    };
+
+    window.lvToggleRepeatWeekly = function () {
+        return Boolean(document.getElementById('lvRepeatWeekly')?.checked);
+    };
+
+    window.lvToggleSimilarEmployees = function () {
+        const enabled = Boolean(document.getElementById('lvSimilarEmployeesToggle')?.checked);
+        const panel = document.getElementById('lvSimilarEmployeesPanel');
+        if (panel) panel.hidden = !enabled;
+        if (!enabled) similarEmployeeIds = new Set();
+        lvRenderSimilarEmployees();
     };
 
     window.lvModalClose = function () { modal.classList.remove('open'); document.body.style.overflow = ''; modalCtx = null; };
@@ -287,27 +493,93 @@ const __apple_cfg_admin_employee_setup_schedule_blade_php_1 = (() => {
             return;
         }
 
-        // type === 'employee': chỉ gọi lại API cho những ca thực sự thay đổi
-        const calls = [];
-        data.shifts.forEach(function (shift) {
-            const current = (data.cells[shift.id + '_' + modalCtx.date] || []).map(function (it) { return it.employee_id; });
-            const want = modalCtx.selected.has(shift.id);
-            const has = current.indexOf(modalCtx.employeeId) !== -1;
-            if (want === has) return;
+        const desiredShiftIds = new Set(Array.from(modalCtx.selected).map(Number));
+        if (!desiredShiftIds.size) {
+            btn.disabled = false;
+            if (typeof appToast === 'function') appToast('Hãy chọn ít nhất một ca làm việc', false);
+            return;
+        }
 
-            const next = want ? current.concat([modalCtx.employeeId]) : current.filter(function (id) { return id !== modalCtx.employeeId; });
-            calls.push(fetchJSON(STORE_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ shift_id: shift.id, date: modalCtx.date, employee_ids: next }),
-            }));
+        const overlapMessage = lvEmployeeConflictMessage(modalCtx.employeeId, desiredShiftIds, false);
+        if (overlapMessage) {
+            btn.disabled = false;
+            if (typeof appToast === 'function') appToast(overlapMessage, false);
+            return;
+        }
+
+        const useSimilar = Boolean(document.getElementById('lvSimilarEmployeesToggle')?.checked);
+        const extraIds = useSimilar ? Array.from(similarEmployeeIds).map(Number) : [];
+        for (let i = 0; i < extraIds.length; i += 1) {
+            const conflict = lvEmployeeConflictMessage(extraIds[i], desiredShiftIds, true);
+            if (conflict) {
+                btn.disabled = false;
+                if (typeof appToast === 'function') appToast(conflict, false);
+                return;
+            }
+        }
+
+        const repeat = Boolean(document.getElementById('lvRepeatWeekly')?.checked);
+        const targetIds = [Number(modalCtx.employeeId)].concat(extraIds);
+        const removals = [];
+        const additions = [];
+
+        data.shifts.forEach(function (shift) {
+            const current = (data.cells[shift.id + '_' + modalCtx.date] || []).map(function (item) { return Number(item.employee_id); });
+            const next = new Set(current);
+            const wantPrimary = desiredShiftIds.has(shift.id);
+            const hasPrimary = next.has(Number(modalCtx.employeeId));
+
+            if (wantPrimary) next.add(Number(modalCtx.employeeId));
+            else next.delete(Number(modalCtx.employeeId));
+
+            if (useSimilar && wantPrimary) {
+                extraIds.forEach(function (employeeId) { next.add(employeeId); });
+            }
+
+            const nextIds = Array.from(next);
+            const changed = nextIds.length !== current.length || nextIds.some(function (id) { return current.indexOf(id) === -1; });
+            const shouldRepeat = repeat && wantPrimary;
+            if (!changed && !shouldRepeat) return;
+
+            const request = {
+                shift_id: shift.id,
+                date: modalCtx.date,
+                employee_ids: nextIds,
+                repeat: shouldRepeat,
+                weekdays: shouldRepeat ? [lvWeekdayIso(modalCtx.date)] : [],
+                end_date: null,
+                repeat_employee_ids: shouldRepeat ? targetIds : [],
+                prevent_overlap: wantPrimary
+            };
+
+            (wantPrimary ? additions : removals).push(request);
         });
 
-        Promise.all(calls).then(function () {
-            btn.disabled = false;
+        const operations = removals.concat(additions);
+        let chain = Promise.resolve();
+        operations.forEach(function (payload) {
+            chain = chain.then(function () {
+                return fetchJSON(STORE_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                }).then(function (result) {
+                    if (!result.ok || !result.d.ok) {
+                        throw new Error(lvApiMessage(result.d, 'Không lưu được lịch làm việc'));
+                    }
+                });
+            });
+        });
+
+        chain.then(function () {
             if (typeof appToast === 'function') appToast('Đã lưu lịch làm việc', true);
             lvModalClose();
             lvLoad();
+        }).catch(function (error) {
+            if (typeof appToast === 'function') appToast(error.message || 'Có lỗi xảy ra', false);
+            lvLoad();
+        }).finally(function () {
+            btn.disabled = false;
         });
     };
 
@@ -366,6 +638,19 @@ const __apple_cfg_admin_employee_setup_schedule_blade_php_1 = (() => {
         reader.readAsText(file, 'UTF-8');
         e.target.value = '';
     };
+
+    document.getElementById('lvAddShiftButton')?.addEventListener('click', window.lvToggleCreateShift);
+    document.getElementById('lvCreateShiftCancel')?.addEventListener('click', window.lvCreateShiftCancel);
+    document.getElementById('lvCreateShiftSave')?.addEventListener('click', window.lvCreateShiftSave);
+    document.getElementById('lvSimilarEmployeesToggle')?.addEventListener('change', window.lvToggleSimilarEmployees);
+    document.getElementById('lvSimilarEmployeeSearch')?.addEventListener('input', lvRenderSimilarEmployees);
+    document.getElementById('lvSimilarEmployeeList')?.addEventListener('change', function (event) {
+        const input = event.target.closest('input[data-employee-id]');
+        if (!input) return;
+        const employeeId = Number(input.getAttribute('data-employee-id'));
+        if (input.checked) similarEmployeeIds.add(employeeId);
+        else similarEmployeeIds.delete(employeeId);
+    });
 
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) lvModalClose(); });
 

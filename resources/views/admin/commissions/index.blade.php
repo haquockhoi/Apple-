@@ -20,26 +20,22 @@
     <div class="cm-kiot-toolbar">
         <div class="cm-title">Bảng hoa hồng</div>
 
-        <div class="cm-top-search">
-            <span aria-hidden="true">⌕</span>
-            <input
-                id="cmKiotTopSearch"
-                type="search"
-                value="{{ $q }}"
-                autocomplete="off"
-                placeholder="{{ $viewMode === 'product'
-                    ? 'Thêm hàng hóa vào bảng hoa hồng'
-                    : 'Thêm nhân viên vào bảng hoa hồng' }}"
-            >
-        </div>
-
         <div class="cm-kiot-actions">
             <button
                 type="button"
                 class="cm-btn"
                 data-cm-kiot-import
             >
-                ↪ Import
+                <svg
+                    class="cm-action-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                    <path d="m10 17 5-5-5-5"/>
+                    <path d="M15 12H3"/>
+                </svg>
+                <span>Import</span>
             </button>
 
             <a
@@ -49,7 +45,16 @@
                     'rule_id' => optional($activeRule)->id,
                 ]) }}"
             >
-                ↱ Xuất file
+                <svg
+                    class="cm-action-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <path d="m14 17 5-5-5-5"/>
+                    <path d="M19 12H9"/>
+                </svg>
+                <span>Xuất file</span>
             </a>
 
             <button
@@ -231,7 +236,16 @@
                     class="cm-btn"
                     id="cmOpenImport"
                 >
-                    ↪ Import
+                    <svg
+                    class="cm-action-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                    <path d="m10 17 5-5-5-5"/>
+                    <path d="M15 12H3"/>
+                </svg>
+                <span>Import</span>
                 </button>
 
                 <a
@@ -245,7 +259,16 @@
                         ]
                     ) }}"
                 >
-                    ↱ Xuất file
+                    <svg
+                    class="cm-action-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <path d="m14 17 5-5-5-5"/>
+                    <path d="M19 12H9"/>
+                </svg>
+                <span>Xuất file</span>
                 </a>
 
                 <button
@@ -302,16 +325,18 @@
                                 <td>
                                     <input
                                         class="cm-data-search"
+                                        data-search-key="code_q"
                                         placeholder="Tìm kiếm mã hàng"
-                                        value="{{ $q }}"
+                                        value="{{ $codeQ }}"
                                     >
                                 </td>
 
                                 <td>
                                     <input
                                         class="cm-data-search"
+                                        data-search-key="name_q"
                                         placeholder="Tìm kiếm tên hàng"
-                                        value="{{ $q }}"
+                                        value="{{ $nameQ }}"
                                     >
                                 </td>
 
@@ -705,9 +730,6 @@
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
 ></script>
 
-<script src="{{ asset(
-    'assets/admin/commissions/rule-search-hotfix.js'
-) }}?v=1"></script>
-
 <script src="{{ asset('assets/admin/commissions/kiot-layout-v4.js') }}?v=4"></script>
+<script src="/assets/admin/commissions/sidebar-rule-search-v10.js?v=20260717_11"></script>
 @endsection

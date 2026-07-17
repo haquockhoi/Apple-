@@ -185,9 +185,11 @@
 </div>
 
 <link rel="stylesheet" href="{{ asset('assets/admin/employee-setup/timesheet/index-style-1.css') }}?v=1">
+<link rel="stylesheet" href="/assets/admin/employee-setup/timesheet/responsive-layout-v1.css?v=20260717_2">
 
 <script
     src="{{ asset('assets/admin/employee-setup/timesheet/manual-script-1.js') }}?v=1"
+<script src="/assets/admin/employee-setup/timesheet/responsive-layout-v1.js?v=20260717_2"></script>
     data-config="{{ json_encode(['e0'=>route('admin.employee-setup.schedule.data')], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
 ></script>
 @endsection

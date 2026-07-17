@@ -1,0 +1,291 @@
+/* APPLE_SCHEDULE_ADD_SHIFT_CHILD_MODAL_V1 */
+
+/* Ẩn form tạo ca cũ được đặt trực tiếp trong modal gán lịch. */
+#lvCreateShiftPanel {
+    display: none !important;
+}
+
+.lv-shift-child-modal[hidden] {
+    display: none !important;
+}
+
+.lv-shift-child-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 12050;
+    display: grid;
+    place-items: start center;
+    padding: 120px 16px 30px;
+}
+
+.lv-shift-child-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 31, 48, 0.58);
+}
+
+.lv-shift-child-dialog {
+    position: relative;
+    width: min(680px, calc(100vw - 32px));
+    max-height: calc(100vh - 150px);
+    overflow: auto;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, 0.3);
+}
+
+.lv-shift-child-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 68px;
+    padding: 0 26px;
+    border-bottom: 1px solid #dfe6ef;
+}
+
+.lv-shift-child-head h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #172033;
+}
+
+.lv-shift-child-x {
+    border: 0;
+    background: transparent;
+    color: #4d5c70;
+    font-size: 27px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.lv-shift-child-body {
+    padding: 25px 26px;
+}
+
+.lv-shift-child-row {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.lv-shift-child-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #202a3a;
+}
+
+.lv-shift-child-control {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.lv-shift-child-control > input[type="text"] {
+    width: 100%;
+}
+
+.lv-shift-child-control input {
+    height: 40px;
+    box-sizing: border-box;
+    border: 1px solid #cfd9e7;
+    border-radius: 7px;
+    padding: 0 13px;
+    background: #fff;
+    color: #263548;
+    font-size: 15px;
+    outline: none;
+}
+
+.lv-shift-child-control input:focus {
+    border-color: #1683f8;
+    box-shadow: 0 0 0 2px rgba(22, 131, 248, 0.12);
+}
+
+.lv-shift-child-time {
+    width: 105px;
+}
+
+.lv-shift-child-between {
+    color: #273447;
+    white-space: nowrap;
+}
+
+.lv-shift-child-total {
+    min-width: 54px;
+    color: #273447;
+    white-space: nowrap;
+}
+
+.lv-shift-child-error {
+    margin: 2px 0 0 206px;
+    padding: 10px 12px;
+    border-radius: 7px;
+    background: #fff0f0;
+    color: #c52b2b;
+    font-size: 14px;
+}
+
+.lv-shift-child-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 14px 26px;
+    border-top: 1px solid #dfe6ef;
+    background: #fbfcfe;
+}
+
+.lv-shift-child-cancel,
+.lv-shift-child-save {
+    min-width: 82px;
+    height: 42px;
+    padding: 0 18px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.lv-shift-child-cancel {
+    border: 1px solid #cfd9e7;
+    background: #fff;
+    color: #263548;
+}
+
+.lv-shift-child-save {
+    border: 1px solid #087cf0;
+    background: #087cf0;
+    color: #fff;
+}
+
+.lv-shift-child-save:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+@media (max-width: 720px) {
+    .lv-shift-child-modal {
+        padding-top: 30px;
+    }
+
+    .lv-shift-child-dialog {
+        max-height: calc(100vh - 60px);
+    }
+
+    .lv-shift-child-row {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    .lv-shift-child-control {
+        flex-wrap: wrap;
+    }
+
+    .lv-shift-child-error {
+        margin-left: 0;
+    }
+}
+
+
+/* APPLE_SCHEDULE_CHILD_MODAL_ON_TOP_V2 */
+#lvShiftChildModal.lv-shift-child-modal {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 2147483000 !important;
+    isolation: isolate;
+}
+
+#lvShiftChildModal .lv-shift-child-backdrop {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+    background: rgba(20, 31, 48, 0.62) !important;
+}
+
+#lvShiftChildModal .lv-shift-child-dialog {
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+
+/* APPLE_SCHEDULE_SHIFT_SUCCESS_TOAST_V1 */
+.apple-schedule-shift-toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 2147483647;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 300px;
+    max-width: min(440px, calc(100vw - 32px));
+    min-height: 54px;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #1db954;
+    border-radius: 9px;
+    background: #effcf3;
+    color: #24723e;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+        opacity 0.22s ease,
+        transform 0.22s ease;
+}
+
+.apple-schedule-shift-toast.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.apple-schedule-shift-toast.is-hiding {
+    opacity: 0;
+    transform: translateY(12px);
+}
+
+.apple-schedule-shift-toast-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+}
+
+.apple-schedule-shift-toast-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: #15a84a;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.apple-schedule-shift-toast-text {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.apple-schedule-shift-toast-close {
+    flex: 0 0 auto;
+    padding: 2px 5px;
+    border: 0;
+    background: transparent;
+    color: #5d806a;
+    font-size: 21px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .apple-schedule-shift-toast {
+        right: 12px;
+        bottom: 12px;
+        left: 12px;
+        min-width: 0;
+        max-width: none;
+    }
+}

@@ -18,6 +18,7 @@ use App\Models\WorkBranch;
 use App\Models\Holiday;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\Hash;
 use Carbon\Carbon;
 
@@ -576,11 +577,38 @@ class EmployeeSetupController extends Controller
             'weekdays' => 'array',
             'weekdays.*' => 'integer|min:1|max:7',
             'end_date' => 'nullable|date',
+            'repeat_employee_ids' => 'array',
+            'repeat_employee_ids.*' => 'integer|exists:employees,id',
+            'prevent_overlap' => 'boolean',
         ]);
 
         $shiftId = $data['shift_id'];
         $date = Carbon::parse($data['date'])->startOfDay();
-        $empIds = $data['employee_ids'] ?? [];
+        $empIds = array_values(array_unique($data['employee_ids'] ?? []));
+        $repeatEmpIds = array_values(array_unique($data['repeat_employee_ids'] ?? $empIds));
+        $preventOverlap = !empty($data['prevent_overlap']);
+
+        $repeatDates = [];
+        if (!empty($data['repeat']) && !empty($repeatEmpIds)) {
+            $weekdays = $data['weekdays'] ?? [$date->dayOfWeekIso];
+            $endDate = !empty($data['end_date']) ? Carbon::parse($data['end_date']) : $date->copy()->addWeeks(8);
+            $cursor = $date->copy()->addDay();
+            while ($cursor->lte($endDate)) {
+                if (in_array($cursor->dayOfWeekIso, $weekdays)) {
+                    $repeatDates[] = $cursor->copy();
+                }
+                $cursor->addDay();
+            }
+        }
+
+        if ($preventOverlap && !empty($empIds)) {
+            $this->assertScheduleHasNoOverlap($shiftId, $empIds, $date);
+        }
+        if ($preventOverlap && !empty($repeatEmpIds)) {
+            foreach ($repeatDates as $repeatDate) {
+                $this->assertScheduleHasNoOverlap($shiftId, $repeatEmpIds, $repeatDate);
+            }
+        }
 
         WorkSchedule::where('work_shift_id', $shiftId)
             ->whereDate('work_date', $date->toDateString())
@@ -595,25 +623,58 @@ class EmployeeSetupController extends Controller
             ]);
         }
 
-        if (!empty($data['repeat']) && !empty($empIds)) {
-            $weekdays = $data['weekdays'] ?? [$date->dayOfWeekIso];
-            $endDate = !empty($data['end_date']) ? Carbon::parse($data['end_date']) : $date->copy()->addWeeks(8);
-            $cursor = $date->copy()->addDay();
-            while ($cursor->lte($endDate)) {
-                if (in_array($cursor->dayOfWeekIso, $weekdays)) {
-                    foreach ($empIds as $eid) {
-                        WorkSchedule::firstOrCreate([
-                            'employee_id' => $eid,
-                            'work_shift_id' => $shiftId,
-                            'work_date' => $cursor->toDateString(),
-                        ]);
-                    }
-                }
-                $cursor->addDay();
+        foreach ($repeatDates as $repeatDate) {
+            foreach ($repeatEmpIds as $eid) {
+                WorkSchedule::firstOrCreate([
+                    'employee_id' => $eid,
+                    'work_shift_id' => $shiftId,
+                    'work_date' => $repeatDate->toDateString(),
+                ]);
             }
         }
 
         return response()->json(['ok' => true, 'message' => 'Đã lưu lịch làm việc']);
+    }
+
+
+    private function assertScheduleHasNoOverlap(int $shiftId, array $employeeIds, Carbon $date): void
+    {
+        $shift = WorkShift::findOrFail($shiftId);
+        $candidate = $this->scheduleShiftRange($shift);
+
+        $existing = WorkSchedule::with(['shift:id,name,start_time,end_time', 'employee:id,name'])
+            ->whereDate('work_date', $date->toDateString())
+            ->whereIn('employee_id', $employeeIds)
+            ->where('work_shift_id', '!=', $shiftId)
+            ->get();
+
+        foreach ($existing as $schedule) {
+            if (!$schedule->shift) {
+                continue;
+            }
+
+            $current = $this->scheduleShiftRange($schedule->shift);
+            if ($candidate['start'] < $current['end'] && $candidate['end'] > $current['start']) {
+                $employeeName = $schedule->employee->name ?? ('Nhân viên #' . $schedule->employee_id);
+                throw ValidationException::withMessages([
+                    'schedule' => $employeeName . ': ca “' . $shift->name . '” bị trùng giờ với ca “' . $schedule->shift->name . '” ngày ' . $date->format('d/m/Y') . '.',
+                ]);
+            }
+        }
+    }
+
+    private function scheduleShiftRange(WorkShift $shift): array
+    {
+        $startParts = array_map('intval', explode(':', (string) $shift->start_time));
+        $endParts = array_map('intval', explode(':', (string) $shift->end_time));
+        $start = ($startParts[0] ?? 0) * 60 + ($startParts[1] ?? 0);
+        $end = ($endParts[0] ?? 0) * 60 + ($endParts[1] ?? 0);
+
+        if ($end <= $start) {
+            $end += 24 * 60;
+        }
+
+        return ['start' => $start, 'end' => $end];
     }
 
     public function destroySchedule($schedule)

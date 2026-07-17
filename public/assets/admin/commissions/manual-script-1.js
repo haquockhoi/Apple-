@@ -209,16 +209,55 @@ const COMMISSION_CONFIG = (() => {
     }
 
     function filterRules(value) {
-        const keyword = String(value || '')
-            .trim()
-            .toLowerCase();
+        const normalize = (text) =>
+            String(text || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .trim()
+                .toLowerCase();
 
-        document.querySelectorAll('.cm-rule')
-            .forEach((rule) => {
-                rule.hidden = !rule.textContent
-                    .toLowerCase()
-                    .includes(keyword);
-            });
+        const keyword = normalize(value);
+        const list = document.getElementById('cmRuleList');
+
+        if (!list) return;
+
+        const rules = Array.from(
+            list.querySelectorAll('.cm-rule')
+        );
+
+        let visibleCount = 0;
+
+        rules.forEach((rule) => {
+            const matched =
+                !keyword ||
+                normalize(rule.textContent).includes(keyword);
+
+            rule.hidden = !matched;
+
+            if (matched) {
+                visibleCount += 1;
+            }
+        });
+
+        let empty = document.getElementById(
+            'cmRuleSearchEmpty'
+        );
+
+        if (keyword && visibleCount === 0) {
+            if (!empty) {
+                empty = document.createElement('div');
+                empty.id = 'cmRuleSearchEmpty';
+                empty.className = 'cm-rule-search-empty-v11';
+                empty.textContent =
+                    'Không tìm thấy bảng hoa hồng';
+
+                list.appendChild(empty);
+            }
+
+            empty.hidden = false;
+        } else if (empty) {
+            empty.hidden = true;
+        }
     }
 
     function filterCategories(value) {
@@ -578,14 +617,40 @@ const COMMISSION_CONFIG = (() => {
         if (event.target.matches('.cm-data-search')) {
             clearTimeout(searchTimer);
 
-            const selector =
-                currentView() === 'product'
-                    ? '.cm-data-search'
-                    : '.cm-data-search';
+            const input = event.target;
+            const value = input.value.trim();
+            const view = currentView();
+
+            let params;
+            let selector;
+
+            if (view === 'product') {
+                const searchKey = input.dataset.searchKey;
+
+                if (!['code_q', 'name_q'].includes(searchKey)) {
+                    return;
+                }
+
+                params = {
+                    q: '',
+                    [searchKey]: value,
+                };
+
+                selector =
+                    `.cm-data-search[data-search-key="${searchKey}"]`;
+            } else {
+                params = {
+                    q: value,
+                    code_q: '',
+                    name_q: '',
+                };
+
+                selector = '.cm-data-search';
+            }
 
             searchTimer = setTimeout(() => {
                 loadWithParams(
-                    { q: event.target.value.trim() },
+                    params,
                     { focusSelector: selector }
                 );
             }, 350);
