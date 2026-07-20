@@ -524,7 +524,10 @@ class EmployeeSetupController extends Controller
         $cells = [];
         $hoursByEmployee = [];
         $schedules = WorkSchedule::with(['employee:id,name', 'shift:id,total_hours'])
-            ->whereBetween('work_date', [$start->toDateString(), $end->toDateString()])
+            ->whereBetween('work_date', [
+                $start->copy()->startOfDay()->format('Y-m-d H:i:s'),
+                $end->copy()->endOfDay()->format('Y-m-d H:i:s'),
+            ])
             ->get();
         foreach ($schedules as $sc) {
             $key = $sc->work_shift_id . '_' . Carbon::parse($sc->work_date)->toDateString();
@@ -616,24 +619,50 @@ class EmployeeSetupController extends Controller
             ->delete();
 
         foreach ($empIds as $eid) {
-            WorkSchedule::firstOrCreate([
-                'employee_id' => $eid,
-                'work_shift_id' => $shiftId,
-                'work_date' => $date->toDateString(),
-            ]);
+            $this->ensureScheduleExists($eid, $shiftId, $date);
         }
 
         foreach ($repeatDates as $repeatDate) {
             foreach ($repeatEmpIds as $eid) {
-                WorkSchedule::firstOrCreate([
-                    'employee_id' => $eid,
-                    'work_shift_id' => $shiftId,
-                    'work_date' => $repeatDate->toDateString(),
-                ]);
+                $this->ensureScheduleExists($eid, $shiftId, $repeatDate);
             }
         }
 
         return response()->json(['ok' => true, 'message' => 'Đã lưu lịch làm việc']);
+    }
+
+
+    private function ensureScheduleExists(int $employeeId, int $shiftId, Carbon $date): void
+    {
+        $dateString = $date->toDateString();
+
+        $query = WorkSchedule::query()
+            ->where('employee_id', $employeeId)
+            ->where('work_shift_id', $shiftId)
+            ->whereDate('work_date', $dateString);
+
+        if ($query->exists()) {
+            return;
+        }
+
+        try {
+            WorkSchedule::create([
+                'employee_id' => $employeeId,
+                'work_shift_id' => $shiftId,
+                'work_date' => $date->copy()->startOfDay(),
+            ]);
+        } catch (\Illuminate\Database\UniqueConstraintViolationException $exception) {
+            // Trường hợp hai yêu cầu lưu gần như đồng thời.
+            $alreadyExists = WorkSchedule::query()
+                ->where('employee_id', $employeeId)
+                ->where('work_shift_id', $shiftId)
+                ->whereDate('work_date', $dateString)
+                ->exists();
+
+            if (!$alreadyExists) {
+                throw $exception;
+            }
+        }
     }
 
 
