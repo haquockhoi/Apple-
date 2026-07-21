@@ -1,0 +1,499 @@
+.cf-data-row {
+    cursor: pointer;
+}
+
+.cf-code-button {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: #0876e8;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cf-data-row.active td {
+    background: #eaf4ff;
+    border-top: 2px solid #1683e8;
+    border-bottom-color: transparent;
+}
+
+.cf-data-row.active td:first-child {
+    border-left: 2px solid #1683e8;
+}
+
+.cf-data-row.active td:last-child {
+    border-right: 2px solid #1683e8;
+}
+
+.cf-detail-row {
+    display: none;
+}
+
+.cf-detail-row.show {
+    display: table-row;
+}
+
+.cf-detail-row > td {
+    padding: 0 !important;
+    background: #fff;
+    border-right: 2px solid #1683e8;
+    border-bottom: 2px solid #1683e8;
+    border-left: 2px solid #1683e8;
+}
+
+.cf-table-wrap.cf-detail-mode {
+    max-height: none !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior: contain;
+}
+
+.cf-table-wrap.cf-detail-mode .cf-data-row:not(.active),
+.cf-table-wrap.cf-detail-mode .cf-detail-row:not(.show) {
+    display: none;
+}
+
+.cf-detail-panel {
+    display: flex;
+    min-height: 390px;
+    padding: 0 22px 14px;
+    color: #1d2a3a;
+    background: #fff;
+    flex-direction: column;
+}
+
+.cf-detail-tabbar {
+    display: block;
+    border-bottom: 1px solid #e4eaf1;
+}
+
+.cf-detail-tab {
+    display: inline-flex;
+    width: max-content;
+    min-height: 48px;
+    align-items: center;
+    color: #0876e8;
+    font-size: 14px;
+    font-weight: 600;
+    border-bottom: 2px solid #0876e8;
+}
+
+.cf-detail-close,
+.cf-detail-source-note {
+    display: none !important;
+}
+
+.cf-detail-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 14px 0 8px;
+}
+
+.cf-detail-title-wrap {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 18px;
+}
+
+.cf-status-badge,
+.cf-accounting-badge {
+    display: inline-flex;
+    min-height: 26px;
+    padding: 3px 9px;
+    align-items: center;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cf-status-badge.paid {
+    color: #087443;
+    background: #dff7e9;
+}
+
+.cf-status-badge.cancelled {
+    color: #a72b2b;
+    background: #fde5e5;
+}
+
+.cf-accounting-badge {
+    color: #26384d;
+    background: #eef1f4;
+}
+
+.cf-accounting-badge.muted {
+    color: #667587;
+}
+
+.cf-branch-label {
+    white-space: nowrap;
+    color: #34485e;
+    font-size: 14px;
+}
+
+.cf-detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    padding: 4px 0 18px;
+    color: #526579;
+    font-size: 14px;
+}
+
+.cf-detail-meta b {
+    color: #25364a;
+    font-weight: 500;
+}
+
+.cf-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 26px;
+}
+
+.cf-detail-grid > div,
+.cf-detail-party {
+    min-width: 0;
+    padding: 10px 0 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.cf-detail-grid span,
+.cf-detail-party span {
+    display: block;
+    margin-bottom: 8px;
+    color: #526579;
+    font-size: 13px;
+}
+
+.cf-detail-grid strong,
+.cf-detail-party strong {
+    display: block;
+    overflow: hidden;
+    color: #1d2a3a;
+    font-size: 14px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cf-detail-party {
+    margin-top: 8px;
+}
+
+.cf-detail-party strong {
+    color: #0876e8;
+}
+
+.cf-detail-note {
+    padding: 18px 0;
+    color: #40546a;
+    font-size: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.cf-detail-actions {
+    display: flex;
+    margin-top: auto;
+    padding-top: 12px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.cf-detail-actions-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cf-detail-actions .cf-btn {
+    min-height: 36px;
+    padding: 7px 15px;
+}
+
+.cf-detail-link {
+    border: 0;
+    padding: 8px 0;
+    background: transparent;
+    color: #33475b;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cf-detail-link.danger {
+    color: #a42820;
+}
+
+.cf-cancel-modal {
+    max-width: 600px;
+}
+
+.cf-cancel-text {
+    margin: 0;
+    padding: 12px 0;
+    font-size: 15px;
+}
+
+@media (max-width: 900px) {
+    .cf-detail-panel {
+        min-height: 430px;
+    }
+
+    .cf-detail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cf-detail-head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+}
+
+@media (max-width: 600px) {
+    .cf-detail-panel {
+        min-height: 0;
+    }
+
+    .cf-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cf-detail-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .cf-detail-actions-right {
+        justify-content: flex-end;
+    }
+}
+
+
+/* V5: thao tác và modal theo phong cách KiotViet */
+.cf-action-icon {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cf-action-button,
+.cf-detail-link,
+.cf-branch-label,
+.cf-detail-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.cf-detail-link {
+    min-height: 36px;
+    padding: 7px 0;
+    font-size: 14px;
+}
+
+.cf-detail-link.danger {
+    color: #25364a;
+}
+
+.cf-detail-link.danger:hover {
+    color: #d93025;
+}
+
+.cf-action-button {
+    justify-content: center;
+}
+
+.cf-detail-actions .cf-btn {
+    min-width: 64px;
+    border-color: #cfd8e3;
+}
+
+.cf-detail-actions .cf-btn.solid {
+    min-width: 118px;
+}
+
+.cf-form-modal-actions {
+    justify-content: space-between !important;
+}
+
+.cf-modal-actions-left,
+.cf-modal-actions-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#cfFormBackdrop .cf-modal {
+    width: min(930px, calc(100vw - 32px));
+    max-width: 930px;
+}
+
+#cfFormBackdrop .cf-modal-head {
+    min-height: 58px;
+    padding: 0 24px;
+    font-size: 18px;
+}
+
+#cfFormBackdrop .cf-modal-body {
+    padding: 22px 24px 18px;
+}
+
+#cfFormBackdrop .cf-modal-actions {
+    min-height: 66px;
+    padding: 12px 24px;
+    border-top: 1px solid #e1e7ee;
+}
+
+#cfFormBackdrop .cf-form-grid {
+    column-gap: 24px;
+    row-gap: 14px;
+}
+
+#cfFormBackdrop .cf-input,
+#cfFormBackdrop .cf-select {
+    min-height: 38px;
+}
+
+#cfAmount {
+    text-align: right;
+    font-weight: 600;
+}
+
+.cf-print-backdrop {
+    z-index: 1300;
+    padding: 18px;
+}
+
+.cf-print-modal {
+    display: flex;
+    width: min(1080px, calc(100vw - 36px));
+    height: min(820px, calc(100vh - 36px));
+    overflow: hidden;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 18px 55px rgba(15, 31, 50, .28);
+    flex-direction: column;
+}
+
+.cf-print-modal-head {
+    display: flex;
+    min-height: 58px;
+    padding: 0 22px;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e1e7ee;
+}
+
+.cf-print-modal-head > div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.cf-print-modal-head strong {
+    color: #1c2a3a;
+    font-size: 17px;
+}
+
+.cf-print-modal-head span {
+    color: #6d7e90;
+    font-size: 12px;
+}
+
+.cf-print-modal-body {
+    min-height: 0;
+    padding: 12px;
+    background: #e9edf2;
+    flex: 1;
+}
+
+#cfPrintFrame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.cf-print-modal-actions {
+    display: flex;
+    min-height: 64px;
+    padding: 12px 20px;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    border-top: 1px solid #e1e7ee;
+}
+
+.cf-print-modal-actions .cf-btn {
+    min-width: 92px;
+}
+
+.cf-cancel-modal {
+    width: min(600px, calc(100vw - 32px));
+}
+
+#cfCancelBackdrop .cf-modal-head,
+#cfCancelBackdrop .cf-modal-actions {
+    padding-right: 24px;
+    padding-left: 24px;
+}
+
+@media (max-width: 720px) {
+    .cf-print-backdrop {
+        padding: 8px;
+    }
+
+    .cf-print-modal {
+        width: calc(100vw - 16px);
+        height: calc(100vh - 16px);
+    }
+
+    .cf-form-modal-actions {
+        align-items: stretch !important;
+        flex-direction: column;
+    }
+
+    .cf-modal-actions-left,
+    .cf-modal-actions-right {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+
+/* V6: in trực tiếp và cho phép cuộn trang khi trỏ chuột lên chi tiết phiếu */
+.cf-print-backdrop {
+    display: none !important;
+}
+
+.cf-direct-print-frame {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    width: 1px;
+    height: 1px;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.cf-table-wrap.cf-detail-mode {
+    max-height: none !important;
+    overflow: visible !important;
+    overscroll-behavior: auto !important;
+    touch-action: pan-y;
+}

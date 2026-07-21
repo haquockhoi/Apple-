@@ -62,27 +62,38 @@ class CashFlowController extends Controller
                 'cf.code',
                 'cf.fund_type',
                 'cf.direction',
+                'cf.category_id',
                 'cf.category_name',
                 'cf.party_type',
+                'cf.party_id',
                 'cf.party_name',
                 'cf.party_phone',
                 'cf.amount',
                 'cf.occurred_at',
+                'cf.employee_id',
                 'cf.status',
                 'cf.accounting',
                 'cf.debt_status',
                 'cf.note',
+                'cf.source_type',
+                'cf.source_id',
+                'cf.created_at',
                 'u.name as creator_name',
                 DB::raw("COALESCE(e.fullname, e.name, '') as employee_name"),
             ])
             ->map(function ($row) {
+                $sourceType = trim((string) $row->source_type);
+                $canChange = $row->status !== 'cancelled';
+
                 return [
                     'id' => (int) $row->id,
                     'code' => $row->code,
                     'fund_type' => $row->fund_type,
                     'direction' => $row->direction,
+                    'category_id' => $row->category_id ? (int) $row->category_id : null,
                     'category_name' => $row->category_name ?: ($row->direction === 'receipt' ? 'Phiếu thu' : 'Phiếu chi'),
                     'party_type' => $row->party_type,
+                    'party_id' => $row->party_id ? (int) $row->party_id : null,
                     'party_name' => $row->party_name ?: 'Khác',
                     'party_phone' => $row->party_phone,
                     'amount' => (float) $row->amount,
@@ -90,12 +101,22 @@ class CashFlowController extends Controller
                         ? -1 * (float) $row->amount
                         : (float) $row->amount,
                     'occurred_at' => Carbon::parse($row->occurred_at)->format('d/m/Y H:i'),
+                    'occurred_at_value' => Carbon::parse($row->occurred_at)->format('Y-m-d\TH:i'),
+                    'employee_id' => $row->employee_id ? (int) $row->employee_id : null,
                     'status' => $row->status,
                     'accounting' => (bool) $row->accounting,
                     'debt_status' => $row->debt_status,
                     'note' => $row->note,
+                    'source_type' => $sourceType ?: 'manual',
+                    'source_id' => $row->source_id ? (int) $row->source_id : null,
                     'creator_name' => $row->creator_name ?: '',
                     'employee_name' => $row->employee_name ?: '',
+                    'created_at' => $row->created_at
+                        ? Carbon::parse($row->created_at)->format('d/m/Y H:i')
+                        : '',
+                    'can_edit' => $canChange,
+                    'can_cancel' => $canChange,
+                    'print_url' => route('admin.cash-flow.print', $row->id),
                 ];
             });
 
@@ -177,13 +198,88 @@ class CashFlowController extends Controller
         ]);
     }
 
+    public function update(Request $request, CashFlow $cashFlow): JsonResponse
+    {
+        if ($cashFlow->status === 'cancelled') {
+            return response()->json([
+                'message' => 'Phiếu đã hủy nên không thể chỉnh sửa.',
+            ], 422);
+        }
+
+        $validated = $request->validate([
+            'direction' => ['required', Rule::in(['receipt', 'payment'])],
+            'fund_type' => ['required', Rule::in(['cash', 'bank', 'ewallet'])],
+            'category_id' => ['required', 'integer', 'exists:cash_flow_categories,id'],
+            'party_type' => ['nullable', Rule::in(['customer', 'supplier', 'employee', 'other'])],
+            'party_id' => ['nullable', 'integer'],
+            'party_name' => ['nullable', 'string', 'max:255'],
+            'party_phone' => ['nullable', 'string', 'max:50'],
+            'amount' => ['required', 'numeric', 'min:1'],
+            'occurred_at' => ['required', 'date'],
+            'employee_id' => ['nullable', 'integer'],
+            'accounting' => ['nullable', 'boolean'],
+            'debt_status' => ['nullable', Rule::in(['counted', 'not_counted', 'no_debt'])],
+            'note' => ['nullable', 'string', 'max:2000'],
+        ]);
+
+        $category = CashFlowCategory::query()->findOrFail($validated['category_id']);
+
+        if (!in_array($category->direction, [$validated['direction'], 'both'], true)) {
+            return response()->json([
+                'message' => 'Loại thu chi không phù hợp với phiếu đang chỉnh sửa.',
+            ], 422);
+        }
+
+        DB::transaction(function () use ($cashFlow, $validated, $category) {
+            $meta = is_array($cashFlow->meta) ? $cashFlow->meta : [];
+            $meta['manual_override'] = true;
+            $meta['manual_override_action'] = 'updated';
+            $meta['manual_override_at'] = now()->toDateTimeString();
+
+            $cashFlow->update([
+                'fund_type' => $validated['fund_type'],
+                'direction' => $validated['direction'],
+                'category_id' => $category->id,
+                'category_name' => $category->name,
+                'party_type' => $validated['party_type'] ?? 'other',
+                'party_id' => $validated['party_id'] ?? null,
+                'party_name' => trim((string) ($validated['party_name'] ?? '')) ?: 'Khác',
+                'party_phone' => trim((string) ($validated['party_phone'] ?? '')) ?: null,
+                'amount' => $validated['amount'],
+                'occurred_at' => Carbon::parse($validated['occurred_at']),
+                'employee_id' => $validated['employee_id'] ?? null,
+                'accounting' => (bool) ($validated['accounting'] ?? true),
+                'debt_status' => $validated['debt_status'] ?? 'no_debt',
+                'note' => trim((string) ($validated['note'] ?? '')) ?: null,
+                'meta' => $meta,
+            ]);
+        });
+
+        return response()->json([
+            'message' => 'Đã cập nhật phiếu thành công.',
+            'data' => [
+                'id' => $cashFlow->id,
+                'code' => $cashFlow->code,
+                'print_url' => route('admin.cash-flow.print', $cashFlow),
+            ],
+        ]);
+    }
+
     public function cancel(CashFlow $cashFlow): JsonResponse
     {
         if ($cashFlow->status === 'cancelled') {
             return response()->json(['message' => 'Phiếu đã được hủy trước đó.']);
         }
 
-        $cashFlow->update(['status' => 'cancelled']);
+        $meta = is_array($cashFlow->meta) ? $cashFlow->meta : [];
+        $meta['manual_override'] = true;
+        $meta['manual_override_action'] = 'cancelled';
+        $meta['manual_override_at'] = now()->toDateTimeString();
+
+        $cashFlow->update([
+            'status' => 'cancelled',
+            'meta' => $meta,
+        ]);
 
         return response()->json(['message' => 'Đã hủy phiếu thành công.']);
     }
@@ -662,6 +758,15 @@ class CashFlowController extends Controller
 
                 $occurredAt = $this->sourceDateTime($order->order_date, $order->created_at);
 
+                $existingCashFlow = DB::table('cash_flows')
+                    ->where('source_type', 'order')
+                    ->where('source_id', $order->id)
+                    ->first(['meta']);
+
+                if ($existingCashFlow && $this->hasManualOverride($existingCashFlow->meta)) {
+                    continue;
+                }
+
                 DB::table('cash_flows')->updateOrInsert(
                     [
                         'source_type' => 'order',
@@ -725,6 +830,15 @@ class CashFlowController extends Controller
                     $purchaseOrder->created_at
                 );
 
+                $existingCashFlow = DB::table('cash_flows')
+                    ->where('source_type', 'purchase_order')
+                    ->where('source_id', $purchaseOrder->id)
+                    ->first(['meta']);
+
+                if ($existingCashFlow && $this->hasManualOverride($existingCashFlow->meta)) {
+                    continue;
+                }
+
                 DB::table('cash_flows')->updateOrInsert(
                     [
                         'source_type' => 'purchase_order',
@@ -758,6 +872,24 @@ class CashFlowController extends Controller
                 );
             }
         }
+    }
+
+    private function hasManualOverride(mixed $meta): bool
+    {
+        if (is_array($meta)) {
+            $decoded = $meta;
+        } else {
+            $decoded = json_decode((string) $meta, true);
+        }
+
+        return is_array($decoded) && (bool) ($decoded['manual_override'] ?? false);
+    }
+
+    private function isManualCashFlow(CashFlow $cashFlow): bool
+    {
+        $sourceType = trim((string) $cashFlow->source_type);
+
+        return $sourceType === '' || $sourceType === 'manual';
     }
 
     private function sourceDateTime(?string $date, ?string $createdAt): string

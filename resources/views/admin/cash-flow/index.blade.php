@@ -4,6 +4,7 @@
 
 @section('content')
 <link rel="stylesheet" href="{{ asset('assets/split-css/admin/cash-flow/index.blade-style-1-7f07570f.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('assets/admin/cash-flow/detail-actions-v5.css') }}?v=6">
 
 <div class="cf-page">
     <h1 class="cf-title">Sổ quỹ tiền mặt</h1>
@@ -210,7 +211,7 @@
                 <div class="cf-form-grid">
                     <div class="cf-field">
                         <label>Mã phiếu</label>
-                        <input class="cf-input" value="Tự động" disabled>
+                        <input id="cfCodeDisplay" class="cf-input" value="Tự động" disabled>
                     </div>
                     <div class="cf-field">
                         <label>Thời gian</label>
@@ -277,10 +278,18 @@
                     </div>
                 </div>
             </div>
-            <div class="cf-modal-actions">
-                <button class="cf-btn" data-close-form type="button">Bỏ qua</button>
-                <button id="cfSavePrint" class="cf-btn" type="button">Lưu & In</button>
-                <button id="cfSave" class="cf-btn solid" type="submit">Lưu</button>
+            <div class="cf-modal-actions cf-form-modal-actions">
+                <div class="cf-modal-actions-left">
+                    <button id="cfEditCancel" class="cf-detail-link danger" type="button" hidden>
+                        <svg class="cf-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v5M14 11v5"></path></svg>
+                        <span>Hủy</span>
+                    </button>
+                </div>
+                <div class="cf-modal-actions-right">
+                    <button class="cf-btn" data-close-form type="button">Bỏ qua</button>
+                    <button id="cfSavePrint" class="cf-btn" type="button">Lưu &amp; In</button>
+                    <button id="cfSave" class="cf-btn solid" type="submit">Lưu</button>
+                </div>
             </div>
         </form>
     </div>
@@ -325,11 +334,28 @@
     </div>
 </div>
 
+<div id="cfCancelBackdrop" class="cf-modal-backdrop">
+    <div class="cf-modal small cf-cancel-modal">
+        <div class="cf-modal-head">
+            <span>Hủy phiếu</span>
+            <button class="cf-close" data-close-cancel type="button" aria-label="Đóng"><svg class="cf-icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+        </div>
+        <div class="cf-modal-body">
+            <p id="cfCancelText" class="cf-cancel-text"></p>
+        </div>
+        <div class="cf-modal-actions">
+            <button class="cf-btn" data-close-cancel type="button">Bỏ qua</button>
+            <button id="cfCancelConfirm" class="cf-btn solid" type="button">Đồng ý</button>
+        </div>
+    </div>
+</div>
+
+
 <div id="cfOverlay" class="cf-overlay"><div class="cf-spinner"></div></div>
 <div id="cfToast" class="cf-toast"></div>
 
 <script
-    src="{{ asset('assets/admin/cash-flow/manual-script-1.js') }}?v=1"
-    data-config="{{ json_encode(['e0'=>route('admin.cash-flow.data'),'e1'=>route('admin.cash-flow.store'),'e2'=>route('admin.cash-flow.parties'),'e3'=>route('admin.cash-flow.parties.store'),'e4'=>route('admin.cash-flow.export'),'e5'=>$categories,'e6'=>csrf_token()], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
+    src="{{ asset('assets/admin/cash-flow/manual-script-1.js') }}?v=7"
+    data-config="{{ json_encode(['e0'=>route('admin.cash-flow.data'),'e1'=>route('admin.cash-flow.store'),'e2'=>route('admin.cash-flow.parties'),'e3'=>route('admin.cash-flow.parties.store'),'e4'=>route('admin.cash-flow.export'),'e5'=>$categories,'e6'=>csrf_token(),'e7'=>route('admin.cash-flow.update',['cashFlow'=>'__ID__']),'e8'=>route('admin.cash-flow.cancel',['cashFlow'=>'__ID__']),'e9'=>route('admin.cash-flow.print',['cashFlow'=>'__ID__'])], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
 ></script>
 @endsection

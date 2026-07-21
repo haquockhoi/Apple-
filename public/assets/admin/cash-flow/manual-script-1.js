@@ -17,6 +17,9 @@ const __apple_cfg_admin_cash_flow_index_blade_php_1 = (() => {
         parties: __apple_cfg_admin_cash_flow_index_blade_php_1.e2,
         storeParty: __apple_cfg_admin_cash_flow_index_blade_php_1.e3,
         export: __apple_cfg_admin_cash_flow_index_blade_php_1.e4,
+        update: __apple_cfg_admin_cash_flow_index_blade_php_1.e7,
+        cancel: __apple_cfg_admin_cash_flow_index_blade_php_1.e8,
+        print: __apple_cfg_admin_cash_flow_index_blade_php_1.e9,
     };
     const categories = __apple_cfg_admin_cash_flow_index_blade_php_1.e5;
     const csrf = document.querySelector('meta[name="csrf-token"]')?.content || __apple_cfg_admin_cash_flow_index_blade_php_1.e6;
@@ -37,6 +40,12 @@ const __apple_cfg_admin_cash_flow_index_blade_php_1 = (() => {
         timer: null,
         formDateTime: new Date(),
         formCalendarMonth: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
+        rows: new Map(),
+        expandedId: null,
+        tableScrollTop: 0,
+        editingId: null,
+        cancelId: null,
+        printId: null,
     };
 
     const money = value => new Intl.NumberFormat('vi-VN').format(Number(value || 0));
@@ -44,6 +53,16 @@ const __apple_cfg_admin_cash_flow_index_blade_php_1 = (() => {
     const dmy = d => `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
     const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[ch]));
     const iconStar = '<svg class="cf-icon star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2 7.5 14 3 9.6l6.2-.9L12 3z"></path></svg>';
+    const iconTrash = '<svg class="cf-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v5M14 11v5"></path></svg>';
+    const iconEdit = '<svg class="cf-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path></svg>';
+    const iconPrint = '<svg class="cf-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"></path><rect x="6" y="14" width="12" height="8" rx="1"></rect><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M18 12h.01"></path></svg>';
+    const iconMapPin = '<svg class="cf-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2"></circle></svg>';
+    const iconNote = '<svg class="cf-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path></svg>';
+    const routeFor = (template, id) => String(template || '').replace('__ID__', encodeURIComponent(id));
+    const directionLabel = direction => direction === 'receipt' ? 'Phiếu thu' : 'Phiếu chi';
+    const fundLabel = fund => ({cash:'Tiền mặt', bank:'Ngân hàng', ewallet:'Ví điện tử'}[fund] || fund || '—');
+    const partyTypeLabel = type => ({customer:'Khách hàng', supplier:'Nhà cung cấp', employee:'Nhân viên', other:'Khác'}[type] || 'Khác');
+    const statusLabel = status => status === 'cancelled' ? 'Đã hủy' : 'Đã thanh toán';
 
     function toast(message) {
         const el = $('#cfToast');
@@ -101,26 +120,83 @@ const __apple_cfg_admin_cash_flow_index_blade_php_1 = (() => {
         }
     }
 
+    function detailHtml(row) {
+        const isReceipt = row.direction === 'receipt';
+        const cancelButton = row.can_cancel
+            ? `<button class="cf-detail-link danger" type="button" data-cancel-flow="${row.id}">${iconTrash}<span>Hủy</span></button>`
+            : '';
+        const editButton = row.can_edit
+            ? `<button class="cf-btn solid cf-action-button" type="button" data-edit-flow="${row.id}">${iconEdit}<span>Chỉnh sửa</span></button>`
+            : '';
+
+        return `
+            <tr class="cf-detail-row${state.expandedId === row.id ? ' show' : ''}" data-detail-id="${row.id}">
+                <td colspan="7">
+                    <div class="cf-detail-panel">
+                        <div class="cf-detail-tab">Thông tin</div>
+                        <div class="cf-detail-head">
+                            <div class="cf-detail-title-wrap">
+                                <strong>${directionLabel(row.direction)} ${esc(row.code)}</strong>
+                                <span class="cf-status-badge ${esc(row.status)}">${statusLabel(row.status)}</span>
+                                ${row.accounting ? '<span class="cf-accounting-badge">Có hạch toán</span>' : '<span class="cf-accounting-badge muted">Không hạch toán</span>'}
+                            </div>
+                            <span class="cf-branch-label">${iconMapPin}<span>Chi nhánh trung tâm</span></span>
+                        </div>
+                        <div class="cf-detail-meta">
+                            <span>Người tạo: <b>${esc(row.creator_name || '—')}</b></span>
+                            <span>${isReceipt ? 'Người thu' : 'Người chi'}: <b>${esc(row.employee_name || '—')}</b></span>
+                            <span>Thời gian: <b>${esc(row.occurred_at)}</b></span>
+                        </div>
+                        <div class="cf-detail-grid">
+                            <div><span>Số tiền</span><strong>${money(row.amount)}</strong></div>
+                            <div><span>${isReceipt ? 'Loại thu' : 'Loại chi'}</span><strong>${esc(row.category_name)}</strong></div>
+                            <div><span>${isReceipt ? 'Đối tượng nộp' : 'Đối tượng nhận'}</span><strong>${partyTypeLabel(row.party_type)}</strong></div>
+                            <div><span>Phương thức thanh toán</span><strong>${fundLabel(row.fund_type)}</strong></div>
+                        </div>
+                        <div class="cf-detail-party">
+                            <span>${isReceipt ? 'Người nộp' : 'Người nhận'}</span>
+                            <strong>${esc(row.party_name || 'Khác')}${row.party_phone ? ' - ' + esc(row.party_phone) : ''}</strong>
+                        </div>
+                        <div class="cf-detail-note">${iconNote}<span>Ghi chú: ${esc(row.note || 'Không có')}</span></div>
+                        <div class="cf-detail-actions">
+                            <div>${cancelButton}</div>
+                            <div class="cf-detail-actions-right">
+                                ${editButton}
+                                <button class="cf-btn cf-action-button" type="button" data-print-flow="${row.id}">${iconPrint}<span>In</span></button>
+                            </div>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        `;
+    }
+
     function renderData(data) {
         $('#cfOpening').textContent = money(data.summary.opening);
         $('#cfReceipt').textContent = money(data.summary.receipt);
         $('#cfPayment').textContent = '-' + money(data.summary.payment);
         $('#cfBalance').textContent = money(data.summary.balance);
 
+        state.rows = new Map(data.rows.map(row => [Number(row.id), row]));
+        if (state.expandedId !== null && !state.rows.has(Number(state.expandedId))) {
+            state.expandedId = null;
+        }
+
         const body = $('#cfTableBody');
         if (!data.rows.length) {
             body.innerHTML = '<tr><td class="cf-empty" colspan="7">Không có dữ liệu phù hợp</td></tr>';
         } else {
             body.innerHTML = data.rows.map(row => `
-                <tr>
-                    <td><input type="checkbox" value="${row.id}"></td>
+                <tr class="cf-data-row${state.expandedId === row.id ? ' active' : ''}" data-row-id="${row.id}">
+                    <td><input class="cf-row-check" type="checkbox" value="${row.id}"></td>
                     <td>${iconStar}</td>
-                    <td><span class="cf-code" data-print="${row.id}">${esc(row.code)}</span></td>
+                    <td><button class="cf-code cf-code-button" type="button" data-toggle-flow="${row.id}">${esc(row.code)}</button></td>
                     <td>${esc(row.occurred_at)}</td>
                     <td>${esc(row.category_name)}</td>
                     <td>${esc(row.party_name)}</td>
                     <td class="cf-value ${row.direction}">${money(row.signed_amount)}</td>
                 </tr>
+                ${detailHtml(row)}
             `).join('');
         }
 
@@ -129,12 +205,47 @@ const __apple_cfg_admin_cash_flow_index_blade_php_1 = (() => {
         $('#cfPrev').disabled = data.pagination.page <= 1;
         $('#cfNext').disabled = data.pagination.page >= data.pagination.last_page;
         $('#cfCountLabel').textContent = `${data.pagination.from}-${data.pagination.to} trong ${data.pagination.total} phiếu thu chi`;
+        syncDetailMode(false);
+    }
 
-        $$('#cfTableBody [data-print]').forEach(el => {
-            el.addEventListener('click', () => {
-                window.open(`/admin/cash-flow/${el.dataset.print}/print`, '_blank');
+    function syncDetailMode() {
+        const wrap = $('.cf-table-wrap');
+        const card = $('.cf-card');
+        const isOpen = state.expandedId !== null;
+
+        wrap?.classList.toggle('cf-detail-mode', isOpen);
+        card?.classList.toggle('cf-detail-card-open', isOpen);
+
+        if (!wrap) return;
+
+        if (isOpen) {
+            wrap.scrollTop = 0;
+        } else {
+            requestAnimationFrame(() => {
+                wrap.scrollTop = Number(state.tableScrollTop || 0);
             });
+        }
+    }
+
+    function toggleDetail(id) {
+        const numericId = Number(id);
+        const wrap = $('.cf-table-wrap');
+        const isOpening = state.expandedId !== numericId;
+
+        if (isOpening && wrap) {
+            state.tableScrollTop = wrap.scrollTop;
+        }
+
+        state.expandedId = isOpening ? numericId : null;
+
+        $$('#cfTableBody .cf-data-row').forEach(row => {
+            row.classList.toggle('active', Number(row.dataset.rowId) === state.expandedId);
         });
+        $$('#cfTableBody .cf-detail-row').forEach(row => {
+            row.classList.toggle('show', Number(row.dataset.detailId) === state.expandedId);
+        });
+
+        syncDetailMode(isOpening);
     }
 
     function debounceLoad() {
@@ -504,13 +615,20 @@ const __apple_cfg_admin_cash_flow_index_blade_php_1 = (() => {
         closeFormDateTimePopups();
     });
 
-    function openForm(direction) {
+    function parseOccurredAt(value) {
+        const match = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+        if (!match) return new Date();
+        return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), Number(match[4]), Number(match[5]), 0);
+    }
+
+    function openForm(direction, row = null) {
         state.currentDirection = direction;
+        state.editingId = row ? Number(row.id) : null;
         state.selectedParty = null;
         $('#cfForm').reset();
         $('#cfAccounting').checked = true;
         $('#cfFormFund').value = $('input[name="cf_fund"]:checked').value === 'all' ? 'cash' : $('input[name="cf_fund"]:checked').value;
-        state.formDateTime = new Date();
+        state.formDateTime = row ? parseOccurredAt(row.occurred_at_value) : new Date();
         state.formCalendarMonth = new Date(
             state.formDateTime.getFullYear(),
             state.formDateTime.getMonth(),
@@ -519,7 +637,10 @@ const __apple_cfg_admin_cash_flow_index_blade_php_1 = (() => {
         syncOccurredAt();
 
         const isReceipt = direction === 'receipt';
-        $('#cfFormTitle').textContent = isReceipt ? 'Tạo phiếu thu tiền mặt' : 'Tạo phiếu chi tiền mặt';
+        $('#cfFormTitle').textContent = row
+            ? (isReceipt ? 'Sửa phiếu thu tiền mặt' : 'Sửa phiếu chi tiền mặt')
+            : (isReceipt ? 'Tạo phiếu thu tiền mặt' : 'Tạo phiếu chi tiền mặt');
+        $('#cfCodeDisplay').value = row?.code || 'Tự động';
         $('#cfCategoryLabel').textContent = isReceipt ? 'Loại thu' : 'Loại chi';
         $('#cfUserLabel').textContent = isReceipt ? 'Người thu' : 'Người chi';
         $('#cfPartyTypeLabel').textContent = isReceipt ? 'Đối tượng nộp' : 'Đối tượng nhận';
@@ -531,7 +652,30 @@ const __apple_cfg_admin_cash_flow_index_blade_php_1 = (() => {
             categories.filter(c => c.direction === direction || c.direction === 'both')
                 .map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
 
-        $('#cfFormPartyType').value = isReceipt ? 'customer' : 'supplier';
+        if (row) {
+            $('#cfFormCategory').value = row.category_id ?? '';
+            $('#cfFormEmployee').value = row.employee_id ?? '';
+            $('#cfFormPartyType').value = row.party_type || 'other';
+            $('#cfFormPartySearch').value = row.party_name || '';
+            $('#cfAmount').value = Number(row.amount || 0);
+            $('#cfFormFund').value = row.fund_type || 'cash';
+            $('#cfNote').value = row.note || '';
+            $('#cfAccounting').checked = Boolean(row.accounting);
+            state.selectedParty = {
+                id: row.party_id || null,
+                type: row.party_type || 'other',
+                name: row.party_name || 'Khác',
+                phone: row.party_phone || '',
+            };
+        } else {
+            $('#cfFormPartyType').value = isReceipt ? 'customer' : 'supplier';
+        }
+
+        const editCancelButton = $('#cfEditCancel');
+        if (editCancelButton) {
+            editCancelButton.hidden = !row || row.status === 'cancelled';
+        }
+
         $('#cfFormBackdrop').classList.add('show');
     }
 
@@ -539,6 +683,7 @@ const __apple_cfg_admin_cash_flow_index_blade_php_1 = (() => {
         $('#cfFormBackdrop').classList.remove('show');
         $('#cfPartyResults').classList.remove('show');
         closeFormDateTimePopups();
+        state.editingId = null;
     }
 
     $('#cfReceiptBtn').addEventListener('click', () => openForm('receipt'));
@@ -618,6 +763,7 @@ const __apple_cfg_admin_cash_flow_index_blade_php_1 = (() => {
     async function submitFlow(printAfter = false) {
         setLoading(true);
         try {
+            const editingId = state.editingId;
             const payload = {
                 direction:state.currentDirection,
                 fund_type:$('#cfFormFund').value,
@@ -633,8 +779,8 @@ const __apple_cfg_admin_cash_flow_index_blade_php_1 = (() => {
                 debt_status:'no_debt',
                 note:$('#cfNote').value.trim(),
             };
-            const response = await fetch(urls.store, {
-                method:'POST',
+            const response = await fetch(editingId ? routeFor(urls.update, editingId) : urls.store, {
+                method: editingId ? 'PUT' : 'POST',
                 headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':csrf},
                 body:JSON.stringify(payload)
             });
@@ -643,7 +789,15 @@ const __apple_cfg_admin_cash_flow_index_blade_php_1 = (() => {
             closeForm();
             toast(data.message);
             await loadData();
-            if (printAfter && data.data?.print_url) window.open(data.data.print_url,'_blank');
+            if (printAfter && data.data?.id) {
+                const printRow = state.rows.get(Number(data.data.id)) || {
+                    id: Number(data.data.id),
+                    code: data.data.code || '',
+                    direction: state.currentDirection,
+                    print_url: data.data.print_url || routeFor(urls.print, data.data.id),
+                };
+                openPrint(printRow);
+            }
         } catch (error) {
             toast(error.message);
         } finally {
@@ -656,6 +810,161 @@ const __apple_cfg_admin_cash_flow_index_blade_php_1 = (() => {
         submitFlow(false);
     });
     $('#cfSavePrint').addEventListener('click', () => submitFlow(true));
+
+    function ensureDirectPrintFrame() {
+        let frame = $('#cfDirectPrintFrame');
+
+        if (!frame) {
+            frame = document.createElement('iframe');
+            frame.id = 'cfDirectPrintFrame';
+            frame.className = 'cf-direct-print-frame';
+            frame.setAttribute('aria-hidden', 'true');
+            frame.setAttribute('tabindex', '-1');
+            document.body.appendChild(frame);
+        }
+
+        return frame;
+    }
+
+    function openPrint(row) {
+        if (!row) return;
+
+        const baseUrl = row.print_url || routeFor(urls.print, row.id);
+        const separator = String(baseUrl).includes('?') ? '&' : '?';
+        const frame = ensureDirectPrintFrame();
+        let printed = false;
+
+        frame.onload = () => {
+            if (printed || !frame.contentWindow || frame.src === 'about:blank') return;
+            printed = true;
+
+            window.setTimeout(() => {
+                try {
+                    frame.contentWindow.focus();
+                    frame.contentWindow.print();
+                } catch (error) {
+                    toast('Không thể mở hộp thoại in.');
+                } finally {
+                    window.setTimeout(() => {
+                        frame.onload = null;
+                        frame.src = 'about:blank';
+                    }, 800);
+                }
+            }, 120);
+        };
+
+        frame.src = `${baseUrl}${separator}embed=1&autoprint=0&_=${Date.now()}`;
+    }
+
+    function closePrint() {}
+
+    function printCurrentFlow() {}
+
+    function openCancel(row) {
+        state.cancelId = Number(row.id);
+        $('#cfCancelText').textContent = `Bạn chắc chắn muốn hủy phiếu ${row.code}?`;
+        $('#cfCancelBackdrop').classList.add('show');
+    }
+
+    function closeCancel() {
+        state.cancelId = null;
+        $('#cfCancelBackdrop').classList.remove('show');
+    }
+
+    async function cancelFlow() {
+        const row = state.rows.get(Number(state.cancelId));
+        if (!row) return closeCancel();
+
+        setLoading(true);
+        try {
+            const response = await fetch(routeFor(urls.cancel, row.id), {
+                method:'POST',
+                headers:{'Accept':'application/json','X-CSRF-TOKEN':csrf},
+            });
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.message || 'Không thể hủy phiếu.');
+            closeCancel();
+            state.expandedId = row.id;
+            toast(data.message);
+            await loadData();
+        } catch (error) {
+            toast(error.message);
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    $('#cfTableBody').addEventListener('click', event => {
+        const checkbox = event.target.closest('input[type="checkbox"]');
+        if (checkbox) return;
+
+        const collapseButton = event.target.closest('[data-collapse-flow]');
+        if (collapseButton) {
+            toggleDetail(collapseButton.dataset.collapseFlow);
+            return;
+        }
+
+
+        const editButton = event.target.closest('[data-edit-flow]');
+        if (editButton) {
+            const row = state.rows.get(Number(editButton.dataset.editFlow));
+            if (row?.can_edit) openForm(row.direction, row);
+            return;
+        }
+
+        const cancelButton = event.target.closest('[data-cancel-flow]');
+        if (cancelButton) {
+            const row = state.rows.get(Number(cancelButton.dataset.cancelFlow));
+            if (row?.can_cancel) openCancel(row);
+            return;
+        }
+
+        const printButton = event.target.closest('[data-print-flow]');
+        if (printButton) {
+            const row = state.rows.get(Number(printButton.dataset.printFlow));
+            if (row) openPrint(row);
+            return;
+        }
+
+        const detailButton = event.target.closest('[data-toggle-flow]');
+        const dataRow = event.target.closest('.cf-data-row');
+        if (detailButton || dataRow) {
+            toggleDetail(detailButton?.dataset.toggleFlow || dataRow?.dataset.rowId);
+        }
+    });
+
+    document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+
+        if ($('#cfCancelBackdrop')?.classList.contains('show')) {
+            closeCancel();
+            return;
+        }
+
+        if ($('#cfPartyBackdrop')?.classList.contains('show')) {
+            $('#cfPartyBackdrop').classList.remove('show');
+            return;
+        }
+
+        if ($('#cfFormBackdrop')?.classList.contains('show')) {
+            closeForm();
+            return;
+        }
+
+        if (state.expandedId !== null) {
+            toggleDetail(state.expandedId);
+        }
+    });
+
+    $('#cfEditCancel')?.addEventListener('click', () => {
+        const row = state.rows.get(Number(state.editingId));
+        if (!row) return;
+        closeForm();
+        openCancel(row);
+    });
+
+    $$('[data-close-cancel]').forEach(button => button.addEventListener('click', closeCancel));
+    $('#cfCancelConfirm').addEventListener('click', cancelFlow);
 
     $$('input[name="cf_fund"],.cf-dir,.cf-status,.cf-debt').forEach(input => input.addEventListener('change', () => {
         state.page = 1;
@@ -703,5 +1012,82 @@ const __apple_cfg_admin_cash_flow_index_blade_php_1 = (() => {
         }
     });
 
+
+    const cashFlowTableWrap = $('.cf-table-wrap');
+    cashFlowTableWrap?.addEventListener('wheel', event => {
+        if (state.expandedId === null) return;
+        if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+
+        event.preventDefault();
+        window.scrollBy({
+            top: event.deltaY,
+            left: 0,
+            behavior: 'auto',
+        });
+    }, {passive:false});
+
     loadData();
 })();
+
+
+/* APPLE_CASH_FLOW_STICKY_FILTER_V7 */
+document.addEventListener('DOMContentLoaded', () => {
+    const normalize = value => String(value || '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toLowerCase();
+
+    const candidates = Array.from(document.querySelectorAll(
+        '.cf-sidebar, .cf-filter-sidebar, .cf-filter-panel, .cf-filters, aside, [class*="sidebar"], [class*="filter"]'
+    ));
+
+    let sidebar = candidates.find(element => {
+        const text = normalize(element.textContent);
+        const rect = element.getBoundingClientRect();
+
+        return text.includes('quỹ tiền')
+            && text.includes('thời gian')
+            && rect.width > 150
+            && rect.width < 420;
+    });
+
+    if (!sidebar) {
+        sidebar = Array.from(document.querySelectorAll('div, section, aside'))
+            .find(element => {
+                const text = normalize(element.textContent);
+                const rect = element.getBoundingClientRect();
+
+                return text.includes('quỹ tiền')
+                    && text.includes('loại chứng từ')
+                    && rect.width > 150
+                    && rect.width < 420;
+            });
+    }
+
+    if (!sidebar) return;
+
+    sidebar.classList.add('cf-sticky-filter-v7');
+
+    const setStickyTop = () => {
+        const header = document.querySelector('.kiot-admin-header');
+        let top = 12;
+
+        if (header) {
+            const style = getComputedStyle(header);
+            const rect = header.getBoundingClientRect();
+
+            if (style.position === 'fixed' || style.position === 'sticky') {
+                top = Math.max(12, Math.round(rect.bottom + 10));
+            }
+        }
+
+        sidebar.style.setProperty('--cf-sticky-filter-top', `${top}px`);
+        sidebar.style.setProperty(
+            '--cf-sticky-filter-height',
+            `calc(100vh - ${top + 12}px)`
+        );
+    };
+
+    setStickyTop();
+    window.addEventListener('resize', setStickyTop, { passive: true });
+});

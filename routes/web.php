@@ -382,6 +382,8 @@ Route::get('/admin/payroll-sheets/export/all', [PayrollSheetController::class, '
 
     Route::get('/admin/cash-flow/{cashFlow}/print', [CashFlowController::class, 'print'])
         ->name('admin.cash-flow.print');
+Route::put('/admin/cash-flow/{cashFlow}', [CashFlowController::class, 'update'])
+        ->name('admin.cash-flow.update');
 
 });
 
